@@ -111,14 +111,14 @@
 
 이 단계는 Phase 1 뒤 언제든 프런트엔드 단계와 나란히 진행할 수 있다(plan.md Subagent decision). rule·스킬 본문은 영어로 쓰고, 고칠 때 `codi-rule-authoring` 스킬의 절차를 따른다.
 
-- [ ] T021 [P] [US4] 평가 9~12번의 prompt·기대 항목을 `SKILL/evals/evals.json`에, 합성 fixture 네 개를 `SKILL/evals/fixtures/08-*.json`~`11-*.json`에 쓴다(작성 계약 §7, 스킬 본문은 아직 고치지 않는다). 검사: `python3 -m json.tool` 다섯 파일 성공, 평가 id가 1~12
-- [ ] T022 [US4] 고치기 전 스킬로 9~12번을 격리된 임시 작업 공간에서 실행해 기준 결과와 놓친 기대 항목을 `VER`에 적는다. 검사: 네 평가마다 기준 결과와 미충족 항목이 `VER`에 있음
-- [ ] T023 [P] [US4] `.harness/rules-local/portfolio-editorial-standard.md`를 세 유형과 회고형 불변 조건으로 고친다(작성 계약 §1·§3·§4·§5의 요약만). 검사: `grep -c "third type"` 0, `grep -c "retrospective"` 1 이상
-- [ ] T024 [P] [US4] `SKILL/references/retrospective-contract.md`를 새로 쓴다(작성 계약 §2~§6: 의미 계약, 근거 규칙, 연결과 연재, 이미지 공개 확인 절차, 검토 행렬과 작성 질문). 검사: 작성 계약 §2 표의 다섯 의미와 §6 검토 행렬 아홉 행이 파일에 모두 있음
-- [ ] T025 [US4] `SKILL/SKILL.md`와 `SKILL/references/`의 `insight-contract.md`, `visual-evidence.md`, `evidence-and-linking.md`, `project-detail-contract.md`를 최소로 고친다(세 유형, 회고형 갈래와 새 reference 안내, 도식 필요성 판정의 적용 범위, 연결 규칙과 공개 검증 행렬의 회고형 행). 검사: 다섯 파일에서 두 유형만 허용한다는 문장 0건, 각 파일에 `retrospective` 1건 이상
-- [ ] T026 [US4] quickstart §4의 미러·발견 명령을 실행한다. 검사: 세 미러 경로의 `grep retrospective`가 각각 1건 이상, `context-check`·`rule-check`·`doctor` 결과를 `VER`에 기록, `git status --short .harness/skills`에 이 작업이 만든 변경 없음
-- [ ] T027 [US4] 고친 스킬로 9~12번과 1~8번을 다시 실행해 채점하고 기준 결과와 쌍으로 `VER`에 적는다. 미충족이 있으면 해당 스킬 파일만 고쳐 다시 실행한다. 검사: 9~12번 기대 항목 100% 충족(감정 추측 0건, 사실 불일치 0건, 연재 번호 오류 차단, 승인 없는 이미지 차단), 1~8번 충족 수 감소 0
-- [ ] T028 [P] [US4] `specs/007-portfolio-content-authoring/contracts/portfolio-insight-contract.md` 맨 위에 016 계약이 유형 수와 시각 자료 범위를 대신한다는 한 줄을 더한다(research R12). 검사: `git diff --stat` 해당 파일이 1줄 추가만
+- [x] T021 [P] [US4] 평가 9~12번의 prompt·기대 항목을 `SKILL/evals/evals.json`에, 합성 fixture 네 개를 `SKILL/evals/fixtures/08-*.json`~`11-*.json`에 쓴다(작성 계약 §7, 스킬 본문은 아직 고치지 않는다). 검사: `python3 -m json.tool` 다섯 파일 성공, 평가 id가 1~12
+- [x] T022 [US4] 고치기 전 스킬로 9~12번을 격리된 임시 작업 공간에서 실행해 기준 결과와 놓친 기대 항목을 `VER`에 적는다. 검사: 네 평가마다 기준 결과와 미충족 항목이 `VER`에 있음
+- [x] T023 [P] [US4] `.harness/rules-local/portfolio-editorial-standard.md`를 세 유형과 회고형 불변 조건으로 고친다(작성 계약 §1·§3·§4·§5의 요약만). 검사: `grep -c "third type"` 0, `grep -c "retrospective"` 1 이상
+- [x] T024 [P] [US4] `SKILL/references/retrospective-contract.md`를 새로 쓴다(작성 계약 §2~§6: 의미 계약, 근거 규칙, 연결과 연재, 이미지 공개 확인 절차, 검토 행렬과 작성 질문). 검사: 작성 계약 §2 표의 다섯 의미와 §6 검토 행렬 아홉 행이 파일에 모두 있음
+- [x] T025 [US4] `SKILL/SKILL.md`와 `SKILL/references/`의 `insight-contract.md`, `visual-evidence.md`, `evidence-and-linking.md`, `project-detail-contract.md`를 최소로 고친다(세 유형, 회고형 갈래와 새 reference 안내, 도식 필요성 판정의 적용 범위, 연결 규칙과 공개 검증 행렬의 회고형 행). 검사: 다섯 파일에서 두 유형만 허용한다는 문장 0건, 각 파일에 `retrospective` 1건 이상
+- [x] T026 [US4] quickstart §4의 미러·발견 명령을 실행한다. 검사: 세 미러 경로의 `grep retrospective`가 각각 1건 이상, `context-check`·`rule-check`·`doctor` 결과를 `VER`에 기록, `git status --short .harness/skills`에 이 작업이 만든 변경 없음
+- [x] T027 [US4] 고친 스킬로 9~12번과 1~8번을 다시 실행해 채점하고 기준 결과와 쌍으로 `VER`에 적는다. 미충족이 있으면 해당 스킬 파일만 고쳐 다시 실행한다. 검사: 9~12번 기대 항목 100% 충족(감정 추측 0건, 사실 불일치 0건, 연재 번호 오류 차단, 승인 없는 이미지 차단), 1~8번 충족 수 감소 0
+- [x] T028 [P] [US4] `specs/007-portfolio-content-authoring/contracts/portfolio-insight-contract.md` 맨 위에 016 계약이 유형 수와 시각 자료 범위를 대신한다는 한 줄을 더한다(research R12). 검사: `git diff --stat` 해당 파일이 1줄 추가만
 
 **Checkpoint**: SC-001과 SC-002를 충족한다.
 
@@ -141,11 +141,11 @@
 
 **Purpose**: 전체 검증과 017 인계.
 
-- [ ] T031 quickstart §5의 정적 검사와 빌드를 실행한다. 검사: `tsc --noEmit` 오류가 기준선보다 늘지 않음, `vitest run` 전체 통과, 변경 파일 `eslint` 0건, `./harness comment-check` 통과, `build` 성공, 결과를 `VER`에 기록
-- [ ] T032 quickstart §6의 1~2번대로 별도 포트에서 `apps/front/e2e` 전체(새 spec과 기존 아홉 spec)를 실행한다. 검사: 전체 통과(이번 변경과 무관한 기존 실패는 T002 기준선과 대조해 분리), 기존 E2E 파일 `git diff --stat -- apps/front/e2e` 출력에 새 spec만 있음, 임시 설정 삭제와 포트 해제를 `VER`에 기록
-- [ ] T033 quickstart §6의 3번대로 흐름 표시를 켜고 `mise run e2e:changed`를 한 번 실행한다. 검사: stamp 기록 또는 거부 사유(하네스 drift)가 `VER`에 있음
-- [ ] T034 시험 고정 데이터, 평가 fixture, `VER`와 이번 diff 전체를 spec "공개 저장소 경계" 목록과 대조하고 하네스 drift가 섞이지 않았는지 확인한다. 검사: 경계 항목 0건과 `git diff --stat`의 경로가 plan.md Change Map 안에 있음을 `VER`에 기록
-- [ ] T035 `VER`에 SC-001~SC-007 대조표와 017 인계 항목(quickstart §7)을 적고 `ROADMAP.md`에 016 한 줄을 더한 뒤 `speckit-converge`를 실행한다. 검사: 대조표의 모든 행에 증거 또는 인계 대상이 있고 converge 결과가 `Converged`
+- [x] T031 quickstart §5의 정적 검사와 빌드를 실행한다. 검사: `tsc --noEmit` 오류가 기준선보다 늘지 않음, `vitest run` 전체 통과, 변경 파일 `eslint` 0건, `./harness comment-check` 통과, `build` 성공, 결과를 `VER`에 기록
+- [x] T032 quickstart §6의 1~2번대로 별도 포트에서 `apps/front/e2e` 전체(새 spec과 기존 아홉 spec)를 실행한다. 검사: 전체 통과(이번 변경과 무관한 기존 실패는 T002 기준선과 대조해 분리), 기존 E2E 파일 `git diff --stat -- apps/front/e2e` 출력에 새 spec만 있음, 임시 설정 삭제와 포트 해제를 `VER`에 기록
+- [x] T033 quickstart §6의 3번대로 흐름 표시를 켜고 `mise run e2e:changed`를 한 번 실행한다. 검사: stamp 기록 또는 거부 사유(하네스 drift)가 `VER`에 있음
+- [x] T034 시험 고정 데이터, 평가 fixture, `VER`와 이번 diff 전체를 spec "공개 저장소 경계" 목록과 대조하고 하네스 drift가 섞이지 않았는지 확인한다. 검사: 경계 항목 0건과 `git diff --stat`의 경로가 plan.md Change Map 안에 있음을 `VER`에 기록
+- [x] T035 `VER`에 SC-001~SC-007 대조표와 017 인계 항목(quickstart §7)을 적고 `ROADMAP.md`에 016 한 줄을 더한 뒤 `speckit-converge`를 실행한다. 검사: 대조표의 모든 행에 증거 또는 인계 대상이 있고 converge 결과가 `Converged`
 
 ---
 

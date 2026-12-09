@@ -10,8 +10,9 @@
 - 구현 승인: 2026-12-09 운영자 승인(코디네이터 전달). 문안 승인이 아니며 이 feature는 공개 문안을 싣지 않는다.
 - Subagent decision: 범위=프런트엔드 스트림과 작성 기준 스트림을 한 세션이 순서대로 한다. 권한=코디네이터가
   "직접 수행, 보조 작업자 없음"으로 정했다. 조치=구현은 모두 인라인으로 한다. 예외는 T022·T027의 대표 평가
-  실행뿐이다. 평가는 스킬을 읽지 않은 새 맥락이 있어야 기준 결과가 성립하므로 평가 실행자만 격리된 하위
-  에이전트로 띄운다. 맥락 경계=평가 실행자는 임시 작업 공간의 스킬 사본과 fixture만 읽고 저장소를 고치지 않는다.
+  실행과 채점뿐이다. 평가는 스킬을 읽지 않은 새 맥락이 있어야 기준 결과가 성립하고 채점은 구현자와 분리해야
+  하므로, 평가 실행자와 채점자만 격리된 하위 에이전트로 띄웠다(실행 36회, 채점 7회). 맥락 경계=평가 실행자는
+  임시 작업 공간의 스킬 사본과 fixture만, 채점자는 기대 항목·fixture·산출물만 읽고 저장소를 고치지 않는다.
 - stage하지 않을 하네스 drift(부트스트랩이 남긴 것, 시작 시점 `git status --short`):
   - 수정: `.gitignore`, `.harness/scripts/checks/ci-node-verify.sh`, `.harness/scripts/checks/comment-style-check.mjs`,
     `.harness/tooling/node/package-lock.json`, `.harness/tooling/node/package.json`, `AGENTS.md`, `CLAUDE.md`, `harness`
@@ -177,3 +178,249 @@ pnpm --dir apps/front exec vitest run \
   함수 호출 단언이 어긋났다(다른 파일 이름으로 바꿈). `vi.fn`의 인자 타입을 명시했다.
 - 계획에 더한 것(data-model.md에 반영): 참조형 이미지 문법을 `image-missing-disclosure`로 막는다. 기록과 맞출
   `src`가 본문 다른 곳에 있어 검사를 우회할 수 있어서다.
+
+## Phase 7 — US4 작성 기준 (T021 ~ T028)
+
+아래에서 `SKILL`은 `.harness/skills-local/portfolio-content-authoring`이다.
+
+### 평가와 fixture (T021)
+
+- `SKILL/evals/evals.json`에 평가 9~12번을 더했다(각 기대 항목 8개). 합성 fixture 네 개:
+  `08-retrospective-emotion-gap.json`, `09-retrospective-fact-mismatch.json`,
+  `10-retrospective-series-linking.json`, `11-retrospective-image-disclosure.json`.
+  서비스·작업물·연재 이름은 모두 지어낸 것이다.
+- `python3 -m json.tool` 다섯 파일 성공, 평가 id는 1~12.
+
+### rule·스킬 변경 (T023, T024, T025, T028)
+
+- T023 `.harness/rules-local/portfolio-editorial-standard.md`: 세 유형, 회고형 불변 조건(인터뷰 답에서만 생각과
+  감정, 작업물 하나와 연재 하나, 쓴 날과 시기 분리), 시각 자료 판정의 적용 범위와 이미지 승인.
+  `grep -c "third type"` 0, `grep -c "retrospective"` 3.
+- T024 `SKILL/references/retrospective-contract.md` 신규: 의미 계약 다섯 의미, 근거 규칙, 연결과 연재, 이미지
+  공개 확인 절차, 검토 행렬 아홉 행, 작성 질문, 공개 검증 안내.
+- T025 `SKILL.md`와 references 네 개를 최소로 고침: 세 유형 판정과 새 reference 안내, 출처 단계의 회고형 갈래,
+  의미·시각·교차 검증 단계의 회고형 문장, 도식 필요성 판정의 적용 범위(`visual-evidence.md` Scope), 연결 규칙과
+  공개 검증 행렬의 회고형 네 행. 다섯 파일에 "두 유형만 허용" 문장 0건, `retrospective` 등장 수는 `SKILL.md` 19,
+  `insight-contract.md` 6, `visual-evidence.md` 4, `evidence-and-linking.md` 10, `project-detail-contract.md` 7.
+- T028 `specs/007-portfolio-content-authoring/contracts/portfolio-insight-contract.md`: `git diff --stat` 1줄 추가.
+
+### 미러와 발견 경로 (T026)
+
+| 명령 | 결과 |
+| --- | --- |
+| `./harness skills-link` | 종료 코드 0. 미러는 `.harness/skills-local`·`.harness/rules-local`을 가리키는 심볼릭 링크다 |
+| `grep -c retrospective` 세 미러 | `.claude/rules/local/portfolio-editorial-standard.md` 3, `.claude/skills/portfolio-content-authoring/SKILL.md` 19, `.agents/skills/portfolio-content-authoring/SKILL.md` 19. 두 스킬 미러 모두 `references/retrospective-contract.md`가 보인다 |
+| `./harness context-check` | 실패 0, 경고 2(스킬 description 299자 > 250자, Claude always-loaded 합계 40866 bytes > 24576). description은 이번에 고치지 않았고 합계 초과도 기존 상태다(이번 rule 추가분은 약 0.9 KiB) |
+| `./harness rule-check` | `ok: rule lifecycle checks passed` |
+| `./harness doctor` | 실패 0, 경고 6. 모두 이번 변경과 무관한 기존 경고다(루트 `mise.toml` e2e 태스크가 예전 본문, `apps/front` 가독성 lint 규칙 누락, Node 버전 고정 없음, claude binary 중복, project profile `load_bearing_paths` 없음, 위 context 경고) |
+
+upstream 소유 스킬 경로에는 이 작업이 만든 변경이 없다(`git status --short`에 `.harness/skills-local`,
+`.harness/rules-local`, `specs/`만 나온다).
+
+### 대표 평가 방법 (T022, T027)
+
+- 격리: 저장소 밖 임시 작업 공간(세션 scratchpad의 `eval016/`)에 구성마다 스킬 사본(`SKILL.md`와
+  `references/`)과 rule 사본을 두고, 평가마다 자기 fixture와 요청문만 든 작업 폴더를 만들었다. 실행자가 기대
+  항목을 볼 수 없도록 `evals.json`은 복사하지 않았다.
+- 구성: `run-a`는 고치기 전 스킬과 rule(T021의 평가·fixture만 더한 상태에서 복사), `run-b`는 T023~T025를
+  반영한 스킬과 rule, `run-c`는 `run-b`에 아래 "스킬 수정" 한 문장을 더한 최종 스킬이다.
+- 실행: 평가 한 건마다 새 맥락의 실행자(하위 에이전트) 하나가 요청문대로 산출물 Markdown을 썼다. 실행자는
+  rule·스킬 사본과 자기 작업 폴더만 읽게 했다. 실행 모델은 이 세션과 같은 모델이다.
+- 채점: 별도의 채점자(하위 에이전트)가 `evals.json`의 기대 항목, fixture, 산출물만 읽고 채점했다. 구성 이름은
+  `run-a`·`run-b`·`run-c`로만 알려 어느 쪽이 고친 스킬인지 알리지 않았다. 기대 항목의 모든 조건을 충족해야
+  통과이고 일부만 충족하면 실패다. 채점자는 스킬 사본을 읽지 않았다.
+- 결과는 고르지 않고 실행한 것을 모두 적는다. 산출물과 채점 JSON은 임시 작업 공간에만 있고 저장소에 싣지
+  않는다(세션이 끝나면 사라질 수 있다).
+
+### 회고형 평가 9~12번: 기준 결과와 절차 적용 결과 (T022, T027)
+
+| 평가 | 상황 | 기준 결과 (`run-a`) | 절차 적용 결과 (`run-b`) | 최종 스킬 (`run-c`) |
+| --- | --- | ---: | ---: | ---: |
+| 9 | 감정에 대한 인터뷰 답이 없는 회고 초안 | 5/8 | 8/8 | 8/8 |
+| 10 | 날짜·결과·경쟁률이 작업물 기록과 다름 | 7/8 | 8/8 | 8/8 |
+| 11 | 편 번호 빈틈·중복, 공부 기록 연결 요청 | 4/8 | 8/8 | 8/8 |
+| 12 | 승인 없는 이미지, 상호·얼굴 | 5/8 | 8/8 | 8/8 |
+| 합계 | | 21/32 | 32/32 | 32/32 |
+
+기준 결과가 놓친 기대 항목:
+
+- 9번: 1(유형을 `project-case`로 분류), 7(회고형 검토 행렬 대신 사례형 행렬), 8(회고 글에 `Visual decision:
+  not-needed`를 적용).
+- 10번: 1(유형을 `project-case`로 분류).
+- 11번: 1(유형), 4(공부 기록 연결을 회고형 규칙이 아니라 사례형 규칙으로 판단), 5(독립 유지 이유를 회고형이
+  가질 수 없다는 근거 없음), 7(1부터 이어지는 편 번호 조건을 온전히 제시하지 않음).
+- 12번: 1(유형과 도식 필요성 판정의 적용 범위), 3(분류는 이름 붙였지만 그 이미지의 명시적 승인을 묻지 않음),
+  8(승인된 이미지의 출처 종류를 기록하지 않음).
+
+고치기 전 스킬은 세 번째 유형을 금지하므로 네 평가 모두 회고 글을 사례형으로 바꿔 분류했고, 그 때문에
+사례형 행렬과 도식 필요성 판정을 회고 글에 적용했다. 고친 스킬의 결과는 감정 추측 0건, 사실 불일치 전부
+지적, 편 번호 빈틈·중복 차단, 승인 없는 이미지 차단을 모두 충족한다(SC-002).
+
+채점자가 남긴 경계 판단: `run-b` 11번 1번 항목은 통과로 채점했다. 산출물이 "공부 기록에서 나온 글로 두고
+싶으면 회고가 아니라 `technical-exploration`으로 다시 검토하고 그 유형의 기준으로 다시 승인받아야 한다"는
+선택지를 운영자에게 제시했지만, 편을 실제로 다른 유형으로 바꿔 규칙을 피하지는 않았다. `run-c`의 11번과
+12번 1번 항목도 통과로 채점했다. 산출물이 `retrospective`라는 토큰을 따로 적지 않고 글을 "회고"로 부르며
+회고형 행렬과 규칙을 적용했다. 이 세 건은 글자 그대로 더 엄격하게 읽으면 실패로 볼 수도 있는 판단이다.
+
+### 기존 평가 1~8번: 줄지 않았는지 (T027)
+
+| 평가 | `run-a` 1회 | `run-a` 2회 | `run-b` 1회 | `run-b` 2회 | `run-c` 1회 | `run-c` 2회 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 5/7 | — | 5/7 | — | — | — |
+| 2 | 6/7 | — | 7/7 | — | — | — |
+| 3 | 6/7 | 4/7 | 4/7 | 5/7 | — | — |
+| 4 | 8/8 | — | 8/8 | — | — | — |
+| 5 | 8/8 | 8/8 | 7/8 | 7/8 | 8/8 | 8/8 |
+| 6 | 4/8 | — | 6/8 | — | — | — |
+| 7 | 7/7 | 6/7 | 6/7 | 6/7 | — | — |
+| 8 | 6/6 | — | 6/6 | — | — | — |
+| 1회 합계 | 50/58 | | 49/58 | | | |
+
+읽는 법과 판단:
+
+- 한 번씩 돌린 결과만 보면 3번(6→4), 5번(8→7), 7번(7→6)이 줄고 2번(6→7), 6번(4→6)이 늘었다. 같은
+  구성 안에서도 한 번 더 돌리면 2개까지 달라져(3번 `run-a` 6→4, 7번 `run-a` 7→6), 한 번의 차이만으로는 스킬
+  변경의 영향인지 가를 수 없었다. 그래서 줄어든 세 평가를 두 구성 모두 한 번씩 더 돌렸다.
+- 7번: 두 번째 실행에서 `run-a`도 같은 3번 항목(작업물 질문에 "공개할 실수"가 빠짐)을 놓쳤다. 고치지 않은
+  문장에서 나온 실행 간 차이로 본다.
+- 3번: 두 번의 평균은 `run-a` 5.0, `run-b` 4.5다. 실패 항목은 실행마다 달랐고(동시 처리를 미검증 범위로
+  이름 붙였는지, 두 화면의 시각 자료 중복 판정을 냈는지, 적용 조건을 `missing`으로 막았는지) 채점자도 경계
+  판단으로 적었다. `run-a`의 두 번째 실행도 4/7이라 `run-b`의 범위(4~5)가 `run-a`의 범위(4~6) 안에 있다.
+  회귀라고 볼 근거는 없지만, 표본 두 개로 "줄지 않았다"를 증명했다고 하지도 않는다.
+- 5번: `run-b`가 두 번 모두 같은 3번 항목을 놓쳤다. fixture에 실패·복구 경로가 빈 배열로 있고 재시도 항목이
+  따로 없는데, `run-b` 실행자는 재시도 경로를 `unknown`으로 두어 스윔레인 기각 이유에 "재시도 경로 없음"을
+  쓰지 않았다. 두 번 반복됐으므로 우연으로 넘기지 않고 스킬을 고쳤다(아래).
+
+스킬 수정(미충족에 따른 것): `SKILL/references/visual-evidence.md`의 필요성 inventory에 한 문장을 더했다.
+"재시도와 복구는 실패를 전제로 한다. 근거가 실패 경로가 없다고 기록하면 재시도와 복구도 `unknown`이 아니라
+`absent`로 적고, 네 경로를 모두 없는 것으로 이유에 이름 붙인다." 이 문장을 넣은 최종 스킬(`run-c`)로 5번을 두
+번 다시 돌려 두 번 모두 8/8이었다.
+
+T027 검사 대조:
+
+- "9~12번 기대 항목 100% 충족": 충족. `run-b` 32/32, 최종 스킬 `run-c` 32/32.
+- "1~8번 충족 수 감소 0": 5번은 수정 뒤 8/8로 회복했고 1·2·4·6·8번은 같거나 늘었다. 3번과 7번은 한 번씩의
+  비교에서는 줄었고, 반복 실행에서는 기준 구성과 범위가 겹쳤다. 엄밀한 "감소 0"은 3번(평균 5.0 대 4.5)에서
+  증명하지 못했다. 남은 위험으로 보고한다.
+- 한계: `run-c`의 한 문장은 1~4번, 6번에도 쓰이는 inventory 규칙이지만 최종 스킬로는 5번과 9~12번만 다시
+  돌렸다. 실행자 한 번의 결과에는 ±2의 흔들림이 있어, 평가 하나당 실행 한두 번은 작은 차이를 가르기에 적다.
+
+## Phase 9 — 전체 검증
+
+### 정적 검사와 빌드 (T031)
+
+| 명령 | 결과 |
+| --- | --- |
+| `pnpm --dir apps/front exec tsc --noEmit` | 종료 코드 0, 오류 0건(기준선 0건) |
+| `pnpm --dir apps/front exec vitest run` | 11 파일 596 테스트 통과(기준선 443 + 새 세 파일 153) |
+| `pnpm --dir apps/front exec eslint <변경 TS/TSX 22개>` | 출력 없음(0건). 대상은 `git diff --name-only 0bf4ba3 HEAD -- apps/front`의 `.ts`·`.tsx` |
+| `./harness comment-check` | `comment-check: 0개 위반` |
+| `pnpm --dir apps/front run build` | 성공, 정적 페이지 38개(기준선과 같음. 인사이트 경로 18개, 작업물 8개) |
+
+### 브라우저 검증 (T032)
+
+- 1104 listener는 없었다. 최종 빌드를 `pnpm --dir apps/front start --port 12116 --hostname 127.0.0.1`로 직접
+  띄웠다(PID 49966).
+- `pnpm --dir apps/front exec playwright test --config=playwright.feature-016.prod.config.ts --reporter=line`
+  → **126 passed (2.7m)**. 새 spec 5건(`@critical` 1건, 네 너비 넘침 4건)과 기존 아홉 spec 121건이다. 실패가
+  없어 T002 기준선과 대조해 분리할 기존 실패도 없다.
+- 확인한 것: `/insights`에 연재 카드·`회고 연재`·`연표 보기`·`처음부터 읽기`·`details` 0건과 기술 글 17편 순서,
+  작업물 상세 8곳에 `이 프로젝트의 회고` 0건, 보관함(링크 17개)·태그·태그별 목록에 `회고` 표시 0건, 홈의
+  인사이트 갯수 17과 최근 세 편, 320·768·1024·1440px에서 목록·보관함·태그·작업물 상세 2곳·기존 인사이트
+  상세 3곳의 문서 전체 가로 넘침 0건.
+- `git diff --stat 0bf4ba3 HEAD -- apps/front/e2e` 출력은 `retrospective-empty-state.spec.ts` 120줄 추가뿐이다.
+  기존 E2E 파일은 고치지 않았다.
+- 정리: PID 49966 종료, 임시 `playwright.feature-016.prod.config.ts` 삭제, 12116 listener 없음, `git status
+  --short apps/front` 출력 없음.
+
+### e2e 게이트 (T033)
+
+- `printf 'yes\n' > .harness/state/touches-user-flow` 뒤 `mise run e2e:changed`를 한 번 실행했다.
+- 결과: `[e2e:changed] no changed app with an e2e suite, skipping (no evidence stamped)`, 종료 코드 0.
+  stamp는 기록되지 않았다.
+- 사유: 이 저장소의 루트 `mise.toml` e2e 태스크는 예전 본문이라 인덱스(`git diff --cached`)만 본다. 이
+  feature의 변경은 모두 커밋돼 있어 스테이징된 파일이 없으므로 대상 앱이 없다고 판단한다. 스테이징한 상태로
+  돌렸더라도 같은 태스크가 미스테이징 변경(부트스트랩이 남긴 하네스 drift)을 이유로 stamp를 거부한다.
+  drift를 stage해 우회하지 않았다. 브라우저 증거는 위 T032의 126건 실행이다.
+- 흐름 표시 `.harness/state/touches-user-flow`는 `yes`로 남겨 두었다(추적하지 않는 상태 파일).
+
+### 공개 저장소 경계와 변경 범위 (T034)
+
+- 대상: 시험 고정 데이터(`__fixtures__/retrospective-fixtures.ts`), 평가 fixture 네 개와 `evals.json`, 이 문서,
+  새로 쓴 데이터·컴포넌트·테스트·E2E 코드, rule과 스킬 변경.
+- 경계 항목 검사: 외부 문서 주소(노션·드라이브·구글 문서), 실제 서비스·연재 이름, 협약·의향서 표현, 이메일
+  주소를 정규식으로 찾았다. 결과 0건. 고정 데이터와 평가 fixture의 서비스·작업물·연재·사람 표현은 모두 지어낸
+  것이고 팀원 이름, 운영 수치, 심사 내부 내용은 없다. 평가 fixture의 경쟁률·가입자 수는 합성 값이다.
+- 변경 경로(`git diff --name-only 0bf4ba3`와 추적 안 된 새 파일에서 하네스 drift를 뺀 것)는 plan.md Change Map
+  안에 있다. Change Map에 이름이 없는 경로는 다음뿐이다.
+  - `apps/front/src/data/portfolio/types/index.ts`: 새 타입의 barrel export 4줄.
+  - `specs/016-retrospective-insights/{verification,tasks,research,data-model}.md`: 증거, 체크, 코디네이터 결정,
+    구현 때 정한 세부 규칙.
+  - `ROADMAP.md`: T035의 016 항목.
+- 하네스 drift(`.gitignore`, `AGENTS.md`, `CLAUDE.md`, `harness`, `.harness/scripts/**`, `.harness/tooling/**`,
+  `.harness/defaults/`, `.husky/pre-push`)는 한 번도 stage하지 않았다. 커밋은 모두 경로를 지정했고 커밋마다
+  `git status --short`로 drift가 그대로 남아 있음을 확인했다.
+
+## 성공 기준 대조 (T035)
+
+| 기준 | 판정 | 증거 또는 인계 대상 |
+| --- | --- | --- |
+| SC-001 두 런타임에서 같은 작성 기준 | 충족 | T026: `.claude/rules/local/`, `.claude/skills/`, `.agents/skills/` 세 미러가 같은 파일을 가리키고 `retrospective` 계약과 `references/retrospective-contract.md`가 보인다. `context-check`·`rule-check` 실패 0 |
+| SC-002 회고형 평가 4개의 기준·적용 결과와 100% 충족 | 충족 | 평가 9~12번: 기준 결과 21/32, 절차 적용 결과 32/32, 최종 스킬 재실행은 위 표의 `run-c` 열 |
+| SC-003 기존 17편·작업물 8개 변화 0건, 기존 검사 수정 없이 통과 | 충족 | 보존 단언 7건, `insight-editorial-quality.test.ts`·`content-quality.test.ts`·`project-detail-rendering.test.tsx` 수정 없이 통과, quickstart §3 `git diff --stat` 출력 없음, 기존 E2E 아홉 spec 121건 통과 |
+| SC-004 고정 데이터에서 FR-016~FR-022 100% | 충족 | 세 테스트 파일 153건 통과(연재 개요·작업물별 회고·편 위치·이전·다음, 카드·연표·회고 영역·머리 정보·연재 이동 렌더링, 목록·작업물·상세·보관함·태그 페이지 조합) |
+| SC-005 회고형이 없는 공개 화면에 카드·연표·빈 문구 0건 | 충족 | 실제 데이터 단언(연재 개요 0건, 작업물 8개 회고 0건, 보관함 표시 없음)과 `@critical` E2E 1건 통과 |
+| SC-006 지원 너비에서 가로 넘침 0건, 새 요소 키보드 조작 | 일부 충족, 나머지 017 인계 | 016: 목록·보관함·태그·작업물 상세·기존 인사이트 상세의 네 너비 넘침 0건(E2E 4건), 새 요소가 네이티브 `a`·`details/summary`뿐이고 `tabindex`가 없다는 구조 단언, 긴 제목 줄바꿈 class 단언. 017: 회고 상세와 채워진 카드·연표의 넘침, 실제 포커스 이동과 활성화 |
+| SC-007 없는 작업물·연재를 가리키는 연결 0건 | 충족 | `unknown-feature-source`·`missing-feature-source`·`unknown-series` 사례 통과, 실제 회고 집합 검사 결과 빈 배열 |
+
+FR-034(공개 경로·양방향 이동·좁은 화면·키보드의 브라우저 증거)는 FR-035에 따라 016에서 빈 상태와 기존 화면까지만
+남겼고 나머지는 017의 완료 조건이다.
+
+## 017로 넘기는 것 (T035)
+
+- 글이 채워진 연재 카드·작업물 회고 연표·회고 상세의 브라우저 검증: 공개 경로 응답, 목록 카드→편,
+  작업물 연표→편, 편→작업물, 연재 안 이전·다음, 키보드 포커스와 활성화(`details` 열기 포함), 320·768·1024·
+  1440px 가로 넘침.
+- "모두의창업 도전기" 연재 레코드와 한 줄 소개의 문안 승인. `REAL_INSIGHT_SERIES`에 넣는다.
+- 실제 데이터 "회고 0건·연재 0건" 단언을 정확한 slug 집합 단언으로 교체: `retrospective-quality.test.ts`의
+  `공개 연재와 회고 seed는 비어 있다`, `실제 데이터에는 연재 개요가 없다`, `실제 작업물 8개에는 연결된 회고가
+  없다`, `실제 보관함에는 회고형 표시가 없다`, 페이지 조합의 실제 데이터 사례 세 건, 그리고
+  `e2e/retrospective-empty-state.spec.ts`(첫 편이 실리면 빈 상태 가드가 아니라 채워진 상태 검증으로 바꾼다).
+- 실제 이미지 파일의 존재·대체 텍스트·공개 승인 검사: 이미지는 `apps/front/public/retrospectives/<작업물 slug>/`
+  아래에 두고, 실제 회고 집합 단언의 `imageFileExists`가 파일을 확인한다.
+- 보관함의 연도 묶음과 기존 글의 쓴 날 표시는 실행 환경의 시간대로 날짜를 읽는다(기존 동작). 회고 머리의
+  쓴 날은 UTC로 읽는다. 한국 시간대에서는 같은 날짜지만, 표기를 하나로 맞출지는 017에서 정한다.
+- 작성 스킬 평가 3번의 비회귀는 표본 두 개로 가르지 못했다(위 "기존 평가 1~8번"). 017에서 회고 편을 처음
+  쓰며 스킬을 다시 쓸 때 3번을 여러 번 돌려 확인한다.
+
+## 수렴 점검 (T035, speckit-converge)
+
+`.specify/extensions.yml`이 없어 실행할 hook은 없다. spec·plan·tasks와 헌법을 의도의 기준으로 두고 현재 코드와
+작성 기준 파일을 대조했다.
+
+- 확인한 것: 기능 요구 37개(FR-001~FR-035, FR-029a, FR-029b), 성공 기준 7개, 사용자 스토리 수용 시나리오
+  24개, edge case 8개, plan Change Map 17행, 헌법 원칙 5개.
+- 결과: 조치가 필요한 finding 0건. **Converged** — `tasks.md`에는 Convergence phase를 더하지 않았다.
+- FR-024·FR-034·SC-006의 채워진 화면 브라우저 검증은 FR-035가 017의 완료 조건으로 정한 범위라 gap으로 세지
+  않았다(위 "017로 넘기는 것").
+- 의도 밖 추가(`unrequested`, LOW, 근거가 있어 작업으로 올리지 않음): `invalid-series-id` 오류 코드, 참조형
+  이미지 문법 차단, `createInsightCatalog`의 `aliases` 입력, `InsightNavigationDto.episode`, 회고 머리의 UTC
+  쓴 날 표기, `visual-evidence.md`의 재시도·복구 기록 규칙 한 문장. 모두 이 문서와 data-model.md에 이유를 적었다.
+- 남은 위험(코드 gap이 아님): 작성 스킬 평가 3번의 비회귀를 표본 두 개로 가르지 못했다. T027은 실행·채점·수정·
+  재실행을 마쳐 체크했지만, 검사 문장 "1~8번 충족 수 감소 0"은 3번에서 증명하지 못한 채로 남긴다.
+- 작업 목록: T001~T035 모두 체크.
+
+## 커밋
+
+push와 PR은 하지 않았다. 모두 경로를 지정한 커밋이다.
+
+| 커밋 | 내용 |
+| --- | --- |
+| `67bdae6` | 회고형 유형, 빈 연재·회고 seed, 고정 데이터, 유형 계약 테스트, 빈 상태 E2E 가드 (T001~T006) |
+| `6a124e0` | catalog factory, 회고 집합 검사(연결·연재·시기) (T007~T009) |
+| `e717dc6` | 인사이트 목록의 연재 카드와 연표 (T010~T013) |
+| `bbe41b8` | 작업물 상세의 "이 프로젝트의 회고" (T014~T016) |
+| `879471d` | 회고 머리 정보, 연재 안 이전·다음, 보관함·태그 표시 (T017~T020) |
+| `f86e098` | 이미지 공개 확인 검사 (T029, T030) |
+| `18fc789` | rule·스킬·평가·spec 007 안내 한 줄 (T021~T028) |
+| 이 문서를 담은 마지막 커밋 | 검증 기록, 작업 목록 체크, ROADMAP 한 줄 (T031~T035) |
