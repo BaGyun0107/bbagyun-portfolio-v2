@@ -161,6 +161,14 @@
 - [x] T041 `VER`에 review-input 형식의 `RED:` 기록(새 테스트 파일 네 개)과 base 복원 관측을 적고, plan Change Map에 `.gitignore`의 `.superpowers/`와 새 파일을 더한다. 검사: `RED:` 줄이 새 테스트 파일을 모두 덮음
 - [x] T042 `tsc --noEmit`, `vitest run`, 변경 파일 eslint, `comment-check`, build, `./harness gates --level fast --app front`를 다시 실행해 `VER`에 적는다. 검사: 결과와 실패 사유 기록
 
+## Phase 11: 확인 리뷰 REJECT 수정
+
+확인 리뷰(`b8b0968`)가 낸 finding 두 건을 고친다. 실패하는 테스트를 먼저 쓴다.
+
+- [x] T043 [US5] 데이터 테스트에 굵은 글씨 띄어쓰기 뒤에야 정의와 맞는 참조형(`![figure][ref**a**]`)과 굵은 글씨가 든 대체 텍스트 사례를 먼저 쓰고, `MarkdownViewer`의 굵은 글씨 치환을 `apps/front/src/lib/markdown-source.ts`의 `toRenderedMarkdownSource`로 옮겨 `MarkdownViewer`와 `scanBodyImages`가 함께 부르게 한다. 검사: 새 사례가 구현 전 실패, 구현 뒤 통과, 기존 테스트 수정 없이 통과
+- [x] T044 [US6] 데이터 테스트에 날짜로 읽히는 문자열 사례를 먼저 쓰고 쓴 날을 유효한 `Date` 인스턴스로만 받게 고친다. 검사: 새 사례가 구현 전 실패, 구현 뒤 통과
+- [x] T045 `vitest run`, `tsc --noEmit`, 변경 파일 eslint, build, `./harness gates --level fast --app front`를 다시 실행하고 `RED:` 기록과 함께 `VER`에 적는다. 검사: 결과와 실패 사유 기록
+
 ## Dependencies & Execution Order
 
 - Phase 1 → Phase 2 → Phase 3(US6) → Phase 4(US1) → Phase 5(US2) → Phase 6(US3) → Phase 8(US5) → Phase 9 순서다. US1~US3은 같은 catalog 파일과 테스트 파일을 고치므로 차례로 한다.

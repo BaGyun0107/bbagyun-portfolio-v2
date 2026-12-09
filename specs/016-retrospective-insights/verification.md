@@ -518,7 +518,8 @@ parser 확인: `.harness/scripts/lib/red-record.mjs`의 `parseBlocks`·`bind`로
     오류와 함께 날 수 있다.
 - 남는 한계: `MarkdownViewer`는 본문을 parser에 넘기기 전에 굵은 글씨 앞뒤에 띄어쓰기를 넣는 치환을 한다. 검사는
   치환 전 본문을 읽는다. 치환은 띄어쓰기를 더할 뿐이라 이미지 문법을 새로 만들지 못하지만, 두 경로가 같은 문자열을
-  읽는다고 보장하지는 않는다. 화면과 검사의 대조는 위 17 사례가 덮는 범위까지다.
+  읽는다고 보장하지는 않는다. 화면과 검사의 대조는 위 17 사례가 덮는 범위까지다. (확인 리뷰가 이 틈으로
+  통과하는 참조형 이미지를 찾았고 "두 번째 리뷰 수정"에서 없앴다. 이제 두 경로가 같은 함수를 거친 본문을 읽는다.)
 - `scanBodyImages`는 `react-markdown`의 `Markdown`을 그리지 않고 함수로 불러 remark plugin 자리에서 구문 트리를
   읽는다. `react-markdown`은 parser를 따로 내보내지 않고, `unified`·`remark-parse`는 `apps/front`에서 직접
   import할 수 없다(pnpm, 직접 의존성 아님). 패키지를 올릴 때 이 호출이 깨지면 이미지 사례가 모두 실패한다.
@@ -583,6 +584,69 @@ T027 검사 대조(갱신): "1~8번 충족 수 감소 0"은 3번에서 감소가
   `retrospective-quality.test.ts`, 컴포넌트 두 개, `visual-evidence.md`, `specs/016-retrospective-insights/{data-model,plan,tasks,verification}.md`다.
   기존 E2E 파일, `MarkdownViewer`, 보존 파일은 고치지 않았다. 하네스 drift는 stage하지 않았다. T034의 "Change Map에
   이름이 없는 경로"에서 `.gitignore`의 `.superpowers/` 줄(`b73e5ae`에 실림)이 빠져 있었고 이번에 Change Map에 넣었다.
+
+## 두 번째 리뷰 수정 (확인 리뷰 REJECT 뒤, T043~T045)
+
+확인 리뷰가 `b8b0968`을 REJECT했다(표준·명세 두 축 모두). 조치가 필요한 finding 두 건을 고쳤고 나머지 low 네
+건은 확인 기록이라 조치가 없다. 고치는 방법은 사용자가 승인한 1번 안(치환을 함수 하나로 두고 화면과 검사가
+함께 부른다)이다. 이 절의 수치가 "리뷰 수정" 절의 같은 항목보다 나중 것이다.
+
+| # | 심각도 | finding | 조치 | 커밋 |
+| --- | --- | --- | --- | --- |
+| 1 | high | `![figure][ref**a**]`와 정의 `[ref **a** ]: …`가 공개 확인 기록 없이 검사를 통과하는데 화면은 그림을 그린다 | 굵은 글씨 치환을 `toRenderedMarkdownSource`로 옮겨 `MarkdownViewer`와 `scanBodyImages`가 함께 부른다. 실패 테스트 먼저 | `45f990f` |
+| 2 | medium | 쓴 날이 `2031-08-01` 같은 문자열이면 검사를 통과하고 DTO로 바꿀 때 `seed.date.toISOString is not a function`이 난다 | 쓴 날을 유효한 시각을 가진 `Date` 인스턴스로만 받는다. 실패 테스트 먼저 | `45f990f` |
+
+### RED 기록
+
+데이터 테스트에 4건을 더했다. 구현 전 `pnpm --dir apps/front exec vitest run src/data/portfolio/retrospective-quality.test.ts`
+→ `Tests 4 failed | 135 passed (139)`, 구현 뒤 같은 명령 → `Tests 139 passed (139)`. 넷 모두 단언에서 실패했다.
+
+review-input이 읽는 형식(`45f990f` 커밋 본문에도 같은 블록이 있다):
+
+```text
+RED: apps/front/src/data/portfolio/retrospective-quality.test.ts
+  확인 리뷰 수정 T043·T044 (구현 전, 2026-12-09): 4 failed | 135 passed (139)
+  invalid-written-date 날짜로 읽히는 문자열('2031-08-01'), ISO 문자열: expected [] to deeply equal [ Array(1) ]
+  굵은 글씨 띄어쓰기 뒤에 정의와 맞는 참조형(`![figure][ref**a**]`): 화면은 img 1개를 그리는데 검사가 [] 를 돌려줌
+  굵은 글씨가 든 대체 텍스트: 화면에 나오는 값으로 적은 기록에 image-alt-mismatch 를 냄(expected [ Array(1) ] to deeply equal [])
+```
+
+### 고친 것과 달라진 동작
+
+- `apps/front/src/lib/markdown-source.ts`(새 파일)의 `toRenderedMarkdownSource`가 `MarkdownViewer`에 있던 치환을
+  그대로 갖는다(같은 정규식, 같은 빈 값 처리). `MarkdownViewer`는 그 식을 함수 호출로 바꾼 한 줄과 import만
+  달라졌고, 기존 테스트는 고치지 않고 모두 통과한다. `scanBodyImages`는 같은 함수를 거친 본문을 parser에 넘긴다.
+- 리뷰의 사례는 화면에 그려지는 이미지 수와 검사를 견주는 표에 열여덟 번째 사례로 넣었다. 화면은 `<img>` 하나를
+  그리고 검사는 `image-missing-disclosure`를 낸다.
+- 대체 텍스트도 화면에 나오는 값으로 맞춘다. `![합성 **앱** 화면](…)`은 화면에 `합성  앱  화면`(띄어쓰기 두 칸)으로
+  나오므로 기록의 `alt`도 그 값이어야 하고, 한 칸으로 적은 기록은 `image-alt-mismatch`다. 대체 텍스트에 굵은
+  글씨 표시를 쓰지 않으면 달라지는 것이 없다.
+- 쓴 날은 `Date` 인스턴스이고 시각이 유효할 때만 받는다. 날짜로 읽히는 문자열(`2031-08-01`,
+  `2031-08-01T00:00:00.000Z`)도 `invalid-written-date`다. seed 타입(`SeedRetrospective.date: Date`)과 DTO 변환
+  (`retrospectiveSeedToDto`의 `toISOString`)이 받는 것과 같아졌다.
+- data-model.md 오류 코드 표와 본문 이미지 문단, plan.md Change Map(`lib/markdown-source.ts`, `MarkdownViewer.tsx`
+  행), tasks.md Phase 11을 함께 고쳤다. 작성 스킬 평가는 다시 돌리지 않았다(이번 수정은 스킬과 rule을 건드리지 않는다).
+- 남는 한계: `scanBodyImages`와 `MarkdownViewer`는 같은 본문과 같은 remark plugin(`remark-gfm`)을 쓰지만 호출은
+  따로다. `MarkdownViewer`에 remark plugin이나 본문 치환을 더하면 `scanBodyImages`에도 더해야 하고, 화면과 검사를
+  견주는 18 사례가 그 차이를 잡는 범위다. E2E는 이번에 다시 돌리지 않았다(지시 범위 밖, 화면 표시 변화 없음).
+
+### 다시 돌린 검사 (T045)
+
+| 명령 | 결과 |
+| --- | --- |
+| `pnpm --dir apps/front exec vitest run` | 11 파일 628 테스트 통과(앞 624 + 새 4) |
+| `pnpm --dir apps/front exec tsc --noEmit` | 종료 코드 0, 오류 0건 |
+| `pnpm --dir apps/front exec eslint <이번에 바꾼 TS/TSX 5개>` | 출력 없음(0건) |
+| `pnpm --dir apps/front exec prettier --check <같은 5개>` | `All matched files use Prettier code style!` |
+| `./harness comment-check` | `comment-check: 0개 위반` |
+| `pnpm --dir apps/front run build` | 성공, 정적 페이지 38개(앞과 같음) |
+| `./harness gates --level fast --app front` | `HARNESS_GATES: level=fast status=GREEN passed=2 failed=0 failing=- skipped=front:typecheck weakening=0` (lint pass, unit pass) |
+
+- gates는 `front:typecheck`를 건너뛴다(앱에 `typecheck` 스크립트가 없다). 타입 검사는 위 `tsc --noEmit`으로 따로 돌렸다.
+- 위 gates 줄은 코드 커밋(`45f990f`) 뒤의 실행 결과다. 이 문서를 커밋한 뒤 마지막으로 한 번 더 실행한다.
+- 변경 범위: `apps/front/src/lib/markdown-source.ts`(새 파일), `apps/front/src/components/ui/MarkdownViewer.tsx`,
+  `apps/front/src/data/portfolio/{retrospective-body-images,insight-retrospective}.ts`, `retrospective-quality.test.ts`,
+  `specs/016-retrospective-insights/{data-model,plan,tasks,verification}.md`. 하네스 drift는 stage하지 않았다.
 
 ## 커밋
 
