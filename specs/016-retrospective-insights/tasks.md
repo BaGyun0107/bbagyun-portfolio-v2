@@ -25,10 +25,10 @@
 
 **Purpose**: 기준선과 보존 경계를 구현 전에 고정한다.
 
-- [ ] T001 `VER`를 만들고 branch, stage하지 않을 하네스 drift 목록, 기준선 인벤토리(작업물 8·공부 기록 1·인사이트 17·별칭 1), Size, Subagent decision을 기록한다. 검사: `test -f specs/016-retrospective-insights/verification.md` 성공, 인벤토리 수치가 `pnpm --dir apps/front exec vitest run src/data/portfolio/insight-editorial-quality.test.ts` 통과 결과와 일치
-- [ ] T002 quickstart 사전 조건대로 `apps/front` 의존성을 lockfile 그대로 설치한 뒤 quickstart §1의 기준선 명령 두 개를 실행해 결과와 이번 변경과 무관한 기존 실패를 `VER`에 분리해 적는다. 검사: `git status --short apps/front/pnpm-lock.yaml` 출력 없음, 두 명령의 종료 코드와 실패 목록이 `VER`에 있음
-- [ ] T003 [P] 합성 시험 고정 데이터를 `DATA/__fixtures__/retrospective-fixtures.ts`에 만든다(data-model.md §4, 처음에는 자체 구조 타입만 쓰고 운영 모듈을 import하지 않는다). 검사: 파일의 모든 slug·id가 `fixture-`로 시작, `grep -rl "__fixtures__" apps/front/src`가 테스트 파일만 출력
-- [ ] T004 [P] 빈 상태 가드 `apps/front/e2e/retrospective-empty-state.spec.ts`를 쓴다(`@critical` 1개: 목록·작업물 상세 8곳·보관함·태그·홈에 연재 카드·회고 연표·`회고` 표시 0건과 기술 글 17편 순서·홈 숫자, 그리고 네 너비 가로 넘침). 검사: 구현 전 상태에서 quickstart §6의 방법으로 이 spec만 실행해 통과, 결과를 `VER`에 기록
+- [x] T001 `VER`를 만들고 branch, stage하지 않을 하네스 drift 목록, 기준선 인벤토리(작업물 8·공부 기록 1·인사이트 17·별칭 1), Size, Subagent decision을 기록한다. 검사: `test -f specs/016-retrospective-insights/verification.md` 성공, 인벤토리 수치가 `pnpm --dir apps/front exec vitest run src/data/portfolio/insight-editorial-quality.test.ts` 통과 결과와 일치
+- [x] T002 quickstart 사전 조건대로 `apps/front` 의존성을 lockfile 그대로 설치한 뒤 quickstart §1의 기준선 명령 두 개를 실행해 결과와 이번 변경과 무관한 기존 실패를 `VER`에 분리해 적는다. 검사: `git status --short apps/front/pnpm-lock.yaml` 출력 없음, 두 명령의 종료 코드와 실패 목록이 `VER`에 있음
+- [x] T003 [P] 합성 시험 고정 데이터를 `DATA/__fixtures__/retrospective-fixtures.ts`에 만든다(data-model.md §4, 처음에는 자체 구조 타입만 쓰고 운영 모듈을 import하지 않는다). 검사: 파일의 모든 slug·id가 `fixture-`로 시작, `grep -rl "__fixtures__" apps/front/src`가 테스트 파일만 출력
+- [x] T004 [P] 빈 상태 가드 `apps/front/e2e/retrospective-empty-state.spec.ts`를 쓴다(`@critical` 1개: 목록·작업물 상세 8곳·보관함·태그·홈에 연재 카드·회고 연표·`회고` 표시 0건과 기술 글 17편 순서·홈 숫자, 그리고 네 너비 가로 넘침). 검사: 구현 전 상태에서 quickstart §6의 방법으로 이 spec만 실행해 통과, 결과를 `VER`에 기록
 
 ---
 
@@ -38,8 +38,8 @@
 
 **⚠️ CRITICAL**: T005의 실패를 확인하기 전에는 타입·seed를 만들지 않는다.
 
-- [ ] T005 데이터 테스트에 유형 계약 단언(세 유형 label, `회고` 표시 상수, 빈 `REAL_INSIGHT_SERIES`·`REAL_RETROSPECTIVES`, 운영 코드의 `__fixtures__` import 0건)을 쓰고 실패를 확인한다. 검사: 데이터 테스트 실행 → label·seed 모듈 부재 단언으로 실패, 실패 이유를 `VER`에 기록
-- [ ] T006 `DATA/types/insight.dto.ts`에 data-model.md의 `InsightType`, `InsightSeries.id`·`InsightSeries.title`·`InsightSeries.summary`, `InsightRetrospectiveMetadata.seriesId`·`.episode`·`.period`·`.images`, `InsightImageDisclosure.src`·`.alt`·`.sourceKind`·`.ownerApproved`, `SeedRetrospective.featureSlug`, `InsightDto.retrospective`, `InsightArchiveDto.isRetrospective`를 더하고, `DATA/insight-editorial-labels.ts`에 label 두 상수, `DATA/retrospectives.ts`에 빈 seed 배열, `DATA/index.ts`에 타입 export를 더한 뒤 고정 데이터 타입을 운영 타입으로 조인다. 검사: T005 통과, `pnpm --dir apps/front exec tsc --noEmit`의 오류가 T002 기준선보다 늘지 않음
+- [x] T005 데이터 테스트에 유형 계약 단언(세 유형 label, `회고` 표시 상수, 빈 `REAL_INSIGHT_SERIES`·`REAL_RETROSPECTIVES`, 운영 코드의 `__fixtures__` import 0건)을 쓰고 실패를 확인한다. 검사: 데이터 테스트 실행 → label·seed 모듈 부재 단언으로 실패, 실패 이유를 `VER`에 기록
+- [x] T006 `DATA/types/insight.dto.ts`에 data-model.md의 `InsightType`, `InsightSeries.id`·`InsightSeries.title`·`InsightSeries.summary`, `InsightRetrospectiveMetadata.seriesId`·`.episode`·`.period`·`.images`, `InsightImageDisclosure.src`·`.alt`·`.sourceKind`·`.ownerApproved`, `SeedRetrospective.featureSlug`, `InsightDto.retrospective`, `InsightArchiveDto.isRetrospective`를 더하고, `DATA/insight-editorial-labels.ts`에 label 두 상수, `DATA/retrospectives.ts`에 빈 seed 배열, `DATA/index.ts`에 타입 export를 더한 뒤 고정 데이터 타입을 운영 타입으로 조인다. 검사: T005 통과, `pnpm --dir apps/front exec tsc --noEmit`의 오류가 T002 기준선보다 늘지 않음
 
 **Checkpoint**: 세 유형과 회고·연재 타입이 있고 공개 데이터는 비어 있다.
 

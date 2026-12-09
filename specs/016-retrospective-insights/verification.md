@@ -1,0 +1,99 @@
+# Verification: 회고형 인사이트와 연재 화면
+
+**Feature**: `016-retrospective-insights`
+**Date**: 2026-12-09
+**Size**: Large
+
+## 실행 기준선 (T001)
+
+- 작업 브랜치: `feat/016-retrospective-insights`, 시작 HEAD `0bf4ba3`. worktree는 이 feature 전용이다.
+- 구현 승인: 2026-12-09 운영자 승인(코디네이터 전달). 문안 승인이 아니며 이 feature는 공개 문안을 싣지 않는다.
+- Subagent decision: 범위=프런트엔드 스트림과 작성 기준 스트림을 한 세션이 순서대로 한다. 권한=코디네이터가
+  "직접 수행, 보조 작업자 없음"으로 정했다. 조치=구현은 모두 인라인으로 한다. 예외는 T022·T027의 대표 평가
+  실행뿐이다. 평가는 스킬을 읽지 않은 새 맥락이 있어야 기준 결과가 성립하므로 평가 실행자만 격리된 하위
+  에이전트로 띄운다. 맥락 경계=평가 실행자는 임시 작업 공간의 스킬 사본과 fixture만 읽고 저장소를 고치지 않는다.
+- stage하지 않을 하네스 drift(부트스트랩이 남긴 것, 시작 시점 `git status --short`):
+  - 수정: `.gitignore`, `.harness/scripts/checks/ci-node-verify.sh`, `.harness/scripts/checks/comment-style-check.mjs`,
+    `.harness/tooling/node/package-lock.json`, `.harness/tooling/node/package.json`, `AGENTS.md`, `CLAUDE.md`, `harness`
+  - 추적 안 됨: `.harness/defaults/`, `.harness/scripts/checks/{app-quality-check.mjs,eslint-ignored-filter.cjs,message-style-check.mjs,node-runtime-check.mjs,node-version-resolve.sh,protected-branch-push-check.mjs}`,
+    `.harness/scripts/deploy/server-deploy.sh`, `.harness/scripts/lib/`, `.husky/pre-push`
+- 커밋은 `git commit -F <file> -- <paths>`로 이 feature가 바꾼 경로만 지정한다. push와 PR은 하지 않는다.
+
+### 기준선 인벤토리
+
+`getAllFeatures()`, `getAllStudies()`, `getAllInsights()`, `INSIGHT_ALIASES`를 임시 테스트로 읽어 확인했다(임시
+파일은 지웠다).
+
+| 대상 | 수 | 비고 |
+| --- | ---: | --- |
+| 작업물 | 8 | `codi-harness-dx-platform` 외 7 |
+| 공부 기록 | 1 | `ai-dx-harness-starter-kit` |
+| 인사이트 | 17 | 사례형 15, 탐구형 1, 유형 없는 예전 글 1(`ai-vibe-coding`) |
+| 별칭 경로 | 1 | `enterprise-bff-architecture-and-cors` → `nextjs-nestjs-domain-separation-and-bff` |
+
+정적 경로 slug는 18개(17 + 별칭 1), 보관함은 2026년 한 묶음 17편, 태그는 45개다.
+`pnpm --dir apps/front exec vitest run src/data/portfolio/insight-editorial-quality.test.ts`는 T002의 전체 실행에
+포함되어 통과했고 위 수치와 일치한다.
+
+## 코디네이터 결정 (research.md 열린 질문)
+
+| 질문 | 결정 |
+| --- | --- |
+| Q1 | 016 브라우저 범위는 빈 상태와 기존 스위트 회귀뿐이다. 채워진 화면 검증은 017로 넘긴다 |
+| Q2 | 유형 이름은 `회고형`, 머리·보관함·태그의 짧은 표시는 `회고`다 |
+| Q3 | 실제 연재 레코드와 한 줄 소개는 017에서 싣는다. 공개 배열은 비워 둔다 |
+| Q4 | 회고 대상 시기는 양쪽 모두 연월로 쓴다(`2026.04 – 2026.05`) |
+
+research.md "열린 질문"에 같은 내용을 결정으로 적었다.
+
+## 기준선 명령 (T002)
+
+| 명령 | 결과 |
+| --- | --- |
+| `pnpm --dir apps/front install --frozen-lockfile` | 성공(695 패키지). `git status --short apps/front/pnpm-lock.yaml` 출력 없음 |
+| `pnpm --dir apps/front exec tsc --noEmit` | 종료 코드 0, 오류 0건 |
+| `pnpm --dir apps/front exec vitest run` | 종료 코드 0, 8 파일 443 테스트 통과 |
+
+이번 변경과 무관한 기존 실패는 없다. Vitest가 `vitest.config.ts`의 CommonJS 로딩 경고를 한 번 내지만 기존 환경
+경고이고 실패가 아니다.
+
+## 시험 고정 데이터와 빈 상태 가드 (T003, T004)
+
+- T003: `apps/front/src/data/portfolio/__fixtures__/retrospective-fixtures.ts`. 연재 2개(편 5개·편 0개), 합성
+  작업물 2개, 회고 5편(한 달·여러 달 시기, 이미지 있는 편 2개, 쓴 날이 편 번호와 다른 순서, 띄어쓰기 없는 긴
+  제목), 기술 글 3편(사례형·탐구형·유형 없는 글). slug와 id는 모두 `fixture-`로 시작한다.
+- T004: `apps/front/e2e/retrospective-empty-state.spec.ts`. `@critical` 1개와 네 너비 넘침 검사 4개.
+  구현 전 빌드를 12116 포트에 직접 띄워 이 spec만 실행했다.
+
+| 명령 | 결과 |
+| --- | --- |
+| `pnpm --dir apps/front run build` (구현 전) | 성공 |
+| `pnpm --dir apps/front start --port 12116 --hostname 127.0.0.1` | PID 31990, 127.0.0.1:12116 listen. 1104 listener는 없었다 |
+| `pnpm --dir apps/front exec playwright test e2e/retrospective-empty-state.spec.ts --config=playwright.feature-016.prod.config.ts --reporter=line` | 5 passed (9.3s) |
+
+첫 실행은 Playwright 1.62.1이 요구하는 chromium headless shell(1234)이 없어 5건 모두 브라우저 실행 단계에서
+실패했다. quickstart 사전 조건대로 `pnpm --dir apps/front exec playwright install chromium`을 실행한 뒤 다시
+돌려 통과했다. 실행 뒤 PID 31990을 종료하고 임시 설정 파일을 지웠으며 12116 listener가 없음을 확인했다.
+
+## RED → GREEN 기록
+
+스토리마다 테스트를 먼저 쓰고 아래 명령으로 실패 이유를 확인한 뒤 구현했다.
+
+```bash
+pnpm --dir apps/front exec vitest run \
+  src/data/portfolio/retrospective-quality.test.ts \
+  src/components/insights/retrospective-rendering.test.tsx \
+  src/components/insights/retrospective-page-composition.test.tsx
+```
+
+### Phase 2 — 유형 계약 (T005 → T006)
+
+- RED (T005): 데이터 테스트만 실행. `3 failed | 1 passed (4)`.
+  - `유형 label은 ... 세 개다`: `INSIGHT_TYPE_LABELS`에 `retrospective` 키가 없다.
+  - `짧은 표시는 회고다`: `RETROSPECTIVE_BADGE_LABEL`이 `undefined`다.
+  - `공개 연재와 회고 seed는 비어 있다`: `회고 seed 모듈이 아직 없습니다.`
+  - `운영 코드는 시험 고정 데이터를 import하지 않는다`는 처음부터 통과하는 가드다.
+- GREEN (T006): `InsightType` 세 값, `InsightSeriesDto`, `InsightImageDisclosure`, `InsightRetrospectiveMetadata`,
+  `InsightDto.retrospective`, `InsightArchiveDto`의 `isRetrospective`, label 두 상수, 빈 seed 모듈을 더하고 고정
+  데이터를 운영 타입(`SeedInsightSeries`, `SeedRetrospective`, `InsightDto`)으로 조였다. 같은 명령 `4 passed (4)`,
+  `pnpm --dir apps/front exec tsc --noEmit` 오류 0건(기준선과 같음).

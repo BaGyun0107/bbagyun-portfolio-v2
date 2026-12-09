@@ -50,8 +50,13 @@ export type {
   InsightDataFlowEdgeOutcome,
   InsightArchitecturePanel,
   InsightArchitectureActor,
-  InsightArchitectureConnection
+  InsightArchitectureConnection,
+  InsightSeriesDto,
+  InsightImageSourceKind,
+  InsightImageDisclosure,
+  InsightRetrospectiveMetadata
 } from './types/insight.dto';
+export type { SeedInsightSeries, SeedRetrospective } from './retrospectives';
 export type { StudyDto, StudyCategory, StudyStatus } from './types/study.dto';
 export {
   FEATURE_RELATIONSHIP_ARCHIFY_TARGETS,
@@ -220,7 +225,8 @@ export const getInsightArchive = (): InsightArchiveDto[] => {
         slug: i.slug,
         title: i.title,
         date: i.date,
-        tags: i.tags
+        tags: i.tags,
+        isRetrospective: false
       }))
     }));
 };

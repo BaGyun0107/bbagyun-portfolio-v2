@@ -1,7 +1,7 @@
 /**
  * 인사이트 정보에 대한 DTO 인터페이스
  */
-export type InsightType = 'project-case' | 'technical-exploration';
+export type InsightType = 'project-case' | 'technical-exploration' | 'retrospective';
 
 export type InsightVisualKind =
   | 'swimlane'
@@ -116,6 +116,41 @@ export interface InsightBeforeAfterVisual extends InsightVisualBase {
 
 export type InsightVisual = InsightDataFlowVisual | InsightBeforeAfterVisual;
 
+/**
+ * 회고형 글을 편 번호 순서로 묶는 연재다.
+ * `id`는 영문 소문자·숫자·하이픈이고 연재 사이에서 유일하다.
+ */
+export interface InsightSeriesDto {
+  id: string;
+  title: string;
+  summary: string;
+}
+
+export type InsightImageSourceKind = 'app-screen' | 'user-flow' | 'document' | 'figjam' | 'photo';
+
+/**
+ * 회고형 본문 이미지 한 장의 공개 확인 기록이다.
+ * 공개 여부 필드를 따로 두지 않으므로 데이터 파일에 있는 기록의 `ownerApproved`는 늘 `true`여야 한다.
+ */
+export interface InsightImageDisclosure {
+  /** `/retrospectives/<featureSlug>/<file>` 형태의 공개 경로 */
+  src: string;
+  /** 본문 Markdown 이미지의 대체 텍스트와 같아야 한다 */
+  alt: string;
+  sourceKind: InsightImageSourceKind;
+  ownerApproved: boolean;
+}
+
+export interface InsightRetrospectiveMetadata {
+  seriesId: string;
+  /** 연재 안에서 1부터 빈틈과 중복 없이 이어지는 편 번호 */
+  episode: number;
+  /** 글이 돌아보는 기간. `YYYY-MM`이고 한 달이면 시작과 끝이 같다. 쓴 날(`date`)과 구분된다 */
+  period: { start: string; end: string };
+  /** 이미지가 없으면 빈 배열 */
+  images: InsightImageDisclosure[];
+}
+
 export interface InsightDto {
   id: string;
   title: string;
@@ -133,6 +168,8 @@ export interface InsightDto {
   studySlug?: string | null;
   editorial?: InsightEditorialMetadata | null;
   visual?: InsightVisual | null;
+  /** 회고형 글에만 있다. 있으면 `editorial`, `visual`, `studySlug`는 비어 있다 */
+  retrospective?: InsightRetrospectiveMetadata | null;
   createdAt: Date | string;
   updatedAt: Date | string;
 }
@@ -153,6 +190,8 @@ export type UpdateInsightDto = Partial<CreateInsightDto>;
 export interface InsightNavigationDto {
   slug: string;
   title: string;
+  /** 회고형 편 사이의 이동일 때만 있다 */
+  episode?: number;
 }
 
 /**
@@ -160,7 +199,7 @@ export interface InsightNavigationDto {
  */
 export interface InsightArchiveDto {
   year: string;
-  insights: Pick<InsightDto, 'id' | 'slug' | 'title' | 'date' | 'tags'>[];
+  insights: (Pick<InsightDto, 'id' | 'slug' | 'title' | 'date' | 'tags'> & { isRetrospective: boolean })[];
 }
 
 /**
