@@ -130,8 +130,8 @@
 
 **Independent Test**: 고정 데이터의 이미지 사례를 한 필드씩 바꾸면 해당 오류 코드가 나온다.
 
-- [ ] T029 [US5] 데이터 테스트에 data-model.md §2 표의 `image-` 여덟 행과 `raw-html-image` 행의 통과·실패 사례를, 렌더링 테스트에 회고 본문 이미지가 기존 Markdown 표시로 대체 텍스트와 함께 나오는 사례를 쓴다. 검사: quickstart §2 명령 → 이미지 규칙 사례는 실패, 기존 표시 사례는 통과, `VER`에 기록
-- [ ] T030 [US5] `DATA/insight-retrospective.ts`의 `validateRetrospectiveSet`에 이미지 규칙(data-model.md `InsightRetrospectiveMetadata.images`, `InsightImageDisclosure.src`·`.alt`·`.sourceKind`·`.ownerApproved`)을 구현하고, 실제 데이터 검사 단언에 `apps/front/public` 기준 파일 존재 확인을 넣는다. 검사: T029 통과, 실제 회고 집합 검사 결과 빈 배열
+- [x] T029 [US5] 데이터 테스트에 data-model.md §2 표의 `image-` 여덟 행과 `raw-html-image` 행의 통과·실패 사례를, 렌더링 테스트에 회고 본문 이미지가 기존 Markdown 표시로 대체 텍스트와 함께 나오는 사례를 쓴다. 검사: quickstart §2 명령 → 이미지 규칙 사례는 실패, 기존 표시 사례는 통과, `VER`에 기록
+- [x] T030 [US5] `DATA/insight-retrospective.ts`의 `validateRetrospectiveSet`에 이미지 규칙(data-model.md `InsightRetrospectiveMetadata.images`, `InsightImageDisclosure.src`·`.alt`·`.sourceKind`·`.ownerApproved`)을 구현하고, 실제 데이터 검사 단언에 `apps/front/public` 기준 파일 존재 확인을 넣는다. 검사: T029 통과, 실제 회고 집합 검사 결과 빈 배열
 
 **Checkpoint**: FR-025~FR-029a가 검사와 스킬 절차 양쪽에 있다.
 

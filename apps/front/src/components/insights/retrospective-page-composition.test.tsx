@@ -349,3 +349,15 @@ describe('보관함과 태그 페이지 조합', () => {
     expect(tagged.match(RETROSPECTIVE_BADGE)).toBeNull();
   });
 });
+
+describe('회고 상세의 본문 이미지', () => {
+  it('구조화 도식 없이 기존 Markdown 표시로 대체 텍스트와 함께 그린다', async () => {
+    const html = await renderInsightDetailPage(createFixtureCatalog(), 'fixture-retro-2');
+    const figures = html.match(/<figure[\s\S]*?<\/figure>/g) ?? [];
+
+    expect(figures).toHaveLength(1);
+    expect(figures[0]).toMatch(/<img[^>]*src="\/retrospectives\/fixture-project-a\/fixture-screen-list\.png"/);
+    expect(figures[0]).toMatch(/<img[^>]*alt="합성 앱 화면의 목록"/);
+    expect(figures[0]).toMatch(/<figcaption[^>]*>합성 앱 화면의 목록<\/figcaption>/);
+  });
+});

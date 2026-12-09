@@ -160,3 +160,20 @@ pnpm --dir apps/front exec vitest run \
   `content-quality.test.ts`는 수정 없이 통과했고 `git diff --stat` 출력이 없다.
 - 구현 메모: 회고형 이전·다음 결과에는 편 번호가 함께 들어간다(`InsightNavigationDto.episode`, 선택 필드).
   이동 링크의 접근 가능한 이름에 편 번호를 넣기 위해서다. 쓴 날은 UTC 기준 `YYYY.MM.DD`로 쓴다.
+
+### Phase 8 — US5 공개해도 되는 시각 자료만 (T029 → T030)
+
+- RED (T029): 세 파일 `24 failed | 129 passed (153)`.
+  - 실패 24건은 모두 이미지 규칙 사례다. 검사 함수가 `[]`를 돌려줘 `image-missing-alt`,
+    `image-missing-disclosure`, `image-not-owner-approved`, `image-alt-mismatch`, `image-disclosure-orphan`,
+    `image-invalid-source-kind`, `image-src-outside-feature-folder`, `image-file-missing`, `raw-html-image` 기대와
+    어긋나고, 파일 존재 확인 함수가 한 번도 불리지 않는다.
+  - 기존 표시 사례 2건(`MarkdownViewer`의 `figure`·`img alt`·`figcaption`, 회고 상세 페이지의 본문 이미지)은
+    처음부터 통과한다.
+- GREEN (T030): `validateRetrospectiveSet`에 이미지 규칙과 `imageFileExists` 입력을 구현하고, 실제 회고 집합
+  단언에 `apps/front/public` 기준 `existsSync` 확인을 넣었다. 같은 명령 `153 passed (153)`, 전체 `vitest run`
+  11 파일 596 통과, `tsc --noEmit` 오류 0건. 실제 회고 집합 검사 결과는 빈 배열이다.
+- 구현 중 고친 테스트 2건: "다른 작업물의 회고 폴더" 사례가 4편이 정당하게 쓰는 파일 이름을 빌려 써 파일 확인
+  함수 호출 단언이 어긋났다(다른 파일 이름으로 바꿈). `vi.fn`의 인자 타입을 명시했다.
+- 계획에 더한 것(data-model.md에 반영): 참조형 이미지 문법을 `image-missing-disclosure`로 막는다. 기록과 맞출
+  `src`가 본문 다른 곳에 있어 검사를 우회할 수 있어서다.

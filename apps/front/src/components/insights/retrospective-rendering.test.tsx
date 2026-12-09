@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 import { beforeAll, describe, expect, it } from 'vitest';
 
+import { MarkdownViewer } from '@/components/ui/MarkdownViewer';
 import {
   createFixtureCatalog,
   FIXTURE_LONG_TITLE,
@@ -334,5 +335,20 @@ describe('연재 안 이전·다음 이동', () => {
 
     expect(openingTags(html, 'a')[0]).toContain('min-w-0');
     expect(html).toMatch(/\[overflow-wrap:anywhere\][^>]*>[^<]*띄어쓰기없이/);
+  });
+});
+
+describe('회고 본문 이미지', () => {
+  it('기존 Markdown 표시가 대체 텍스트를 그림 설명으로 함께 보인다', () => {
+    const insight = createFixtureCatalog().getInsightBySlug('fixture-retro-4');
+    const html = renderToStaticMarkup(createElement(MarkdownViewer, { content: insight?.content ?? '' }));
+    const figures = html.match(/<figure[\s\S]*?<\/figure>/g) ?? [];
+
+    expect(figures).toHaveLength(2);
+    expect(figures[0]).toMatch(/<img[^>]*src="\/retrospectives\/fixture-project-b\/fixture-user-flow\.png"/);
+    expect(figures[0]).toMatch(/<img[^>]*alt="합성 사용자 흐름"/);
+    expect(figures[0]).toMatch(/<figcaption[^>]*>합성 사용자 흐름<\/figcaption>/);
+    expect(figures[1]).toMatch(/<img[^>]*alt="합성 회의 보드"/);
+    expect(figures[1]).toMatch(/<figcaption[^>]*>합성 회의 보드<\/figcaption>/);
   });
 });

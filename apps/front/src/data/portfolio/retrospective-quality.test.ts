@@ -2,11 +2,12 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { beforeAll, describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 
 import {
   createFixtureCatalog,
   FIXTURE_FEATURES,
+  FIXTURE_IMAGE_SOURCES,
   FIXTURE_LONG_TITLE,
   FIXTURE_RETROSPECTIVE_INSIGHTS,
   FIXTURE_RETROSPECTIVES,
@@ -81,6 +82,7 @@ const loadOptionalModule = async <T>(relativePath: string): Promise<T | null> =>
 };
 
 const SOURCE_ROOT = fileURLToPath(new URL('../../', import.meta.url));
+const PUBLIC_ROOT = fileURLToPath(new URL('../../../public', import.meta.url));
 
 const listProductionSources = (directory: string): string[] =>
   readdirSync(directory).flatMap((entry) => {
@@ -225,7 +227,8 @@ describe('기존 인사이트 보존', () => {
         retrospectives: (seedModule?.REAL_RETROSPECTIVES ?? []) as RetrospectiveCandidate[],
         series: (seedModule?.REAL_INSIGHT_SERIES ?? []) as SeriesCandidate[],
         featureSlugs: new Set(portfolio.getAllFeatures().map(({ slug }) => slug)),
-        takenInsightSlugs: new Set([...REAL_TECHNICAL_SLUGS, ...Object.keys(portfolio.INSIGHT_ALIASES)])
+        takenInsightSlugs: new Set([...REAL_TECHNICAL_SLUGS, ...Object.keys(portfolio.INSIGHT_ALIASES)]),
+        imageFileExists: (src) => existsSync(join(PUBLIC_ROOT, src))
       })
     ).toEqual([]);
   });
@@ -759,5 +762,160 @@ describe('회고형을 포함하는 조회', () => {
 
     expect(items).toHaveLength(17);
     expect(items.filter(({ isRetrospective }) => isRetrospective !== false)).toEqual([]);
+  });
+});
+
+describe('회고 집합 검사: 이미지 공개 확인', () => {
+  const IMAGE_SLUG = 'fixture-retro-2';
+  const IMAGE_SRC = '/retrospectives/fixture-project-a/fixture-screen-list.png';
+  const IMAGE_ALT = '합성 앱 화면의 목록';
+  const approvedRecord = { src: IMAGE_SRC, alt: IMAGE_ALT, sourceKind: 'app-screen', ownerApproved: true };
+
+  /** 그림 한 장이 있는 2편의 본문과 공개 확인 기록을 바꾼 집합을 만든다. */
+  const withImages = (content: string, images: unknown, slug = IMAGE_SLUG): RetrospectiveCandidate[] =>
+    withChangedEpisode(slug, (retrospective) => ({
+      ...retrospective,
+      content,
+      retrospective: { ...retrospective.retrospective, images }
+    }));
+
+  const markdownImage = (alt: string, src: string) => `합성 본문입니다.\n\n![${alt}](${src})`;
+
+  it('대체 텍스트와 승인된 기록이 본문 이미지와 일대일로 맞으면 통과한다', () => {
+    expect(validate({ imageFileExists: () => true })).toEqual([]);
+    expect(validate({ retrospectives: withImages(markdownImage(IMAGE_ALT, IMAGE_SRC), [approvedRecord]) })).toEqual([]);
+  });
+
+  it('제목이 붙은 Markdown 이미지도 src로 기록과 맞춘다', () => {
+    expect(
+      validate({
+        retrospectives: withImages(`![${IMAGE_ALT}](${IMAGE_SRC} "합성 제목")`, [approvedRecord])
+      })
+    ).toEqual([]);
+  });
+
+  it('코드 블록과 인라인 코드 안의 이미지 문법은 이미지로 세지 않는다', () => {
+    const content = [
+      '합성 본문입니다.',
+      '```md',
+      '![코드 예시](/retrospectives/fixture-project-a/fixture-code.png)',
+      '<img src="/fixture.png">',
+      '```',
+      '문장 안의 `![인라인](/fixture-inline.png)` 예시입니다.'
+    ].join('\n');
+
+    expect(validate({ retrospectives: withImages(content, []) })).toEqual([]);
+  });
+
+  it('image-missing-alt: 본문 이미지의 대체 텍스트가 비었다', () => {
+    expect(
+      validate({ retrospectives: withImages(markdownImage('', IMAGE_SRC), [{ ...approvedRecord, alt: '' }]) })
+    ).toEqual([`image-missing-alt:${IMAGE_SLUG}`]);
+    expect(validate({ retrospectives: withImages(markdownImage('  ', IMAGE_SRC), [approvedRecord]) })).toEqual([
+      `image-missing-alt:${IMAGE_SLUG}`
+    ]);
+  });
+
+  it.each([
+    ['기록이 없다', []],
+    ['기록 배열이 없다', undefined],
+    ['같은 src의 기록이 둘이다', [approvedRecord, approvedRecord]]
+  ])('image-missing-disclosure: 본문 이미지의 %s', (_label, images) => {
+    expect(validate({ retrospectives: withImages(markdownImage(IMAGE_ALT, IMAGE_SRC), images) })).toEqual([
+      `image-missing-disclosure:${IMAGE_SLUG}`
+    ]);
+  });
+
+  it('image-missing-disclosure: 참조형 이미지 문법은 기록과 맞출 수 없다', () => {
+    const content = `![${IMAGE_ALT}][fixture-ref]\n\n[fixture-ref]: ${IMAGE_SRC}`;
+
+    expect(validate({ retrospectives: withImages(content, []) })).toEqual([`image-missing-disclosure:${IMAGE_SLUG}`]);
+  });
+
+  it.each([[false], [undefined], ['true'], [1]])('image-not-owner-approved: ownerApproved가 %s', (ownerApproved) => {
+    expect(
+      validate({
+        retrospectives: withImages(markdownImage(IMAGE_ALT, IMAGE_SRC), [{ ...approvedRecord, ownerApproved }])
+      })
+    ).toEqual([`image-not-owner-approved:${IMAGE_SLUG}`]);
+  });
+
+  it('image-alt-mismatch: 기록의 대체 텍스트가 본문과 다르다', () => {
+    expect(
+      validate({
+        retrospectives: withImages(markdownImage(IMAGE_ALT, IMAGE_SRC), [{ ...approvedRecord, alt: '다른 설명' }])
+      })
+    ).toEqual([`image-alt-mismatch:${IMAGE_SLUG}`]);
+  });
+
+  it('image-disclosure-orphan: 본문에 없는 src의 기록이 있다', () => {
+    expect(
+      validate({
+        retrospectives: withImages(
+          '그림이 없는 합성 본문입니다.',
+          [{ ...approvedRecord, src: '/retrospectives/fixture-project-a/fixture-unused.png' }],
+          'fixture-retro-1'
+        )
+      })
+    ).toEqual(['image-disclosure-orphan:fixture-retro-1']);
+  });
+
+  it.each([['screenshot'], [undefined], ['']])('image-invalid-source-kind: sourceKind가 %s', (sourceKind) => {
+    expect(
+      validate({
+        retrospectives: withImages(markdownImage(IMAGE_ALT, IMAGE_SRC), [{ ...approvedRecord, sourceKind }])
+      })
+    ).toEqual([`image-invalid-source-kind:${IMAGE_SLUG}`]);
+  });
+
+  it.each([
+    ['외부 주소', 'https://example.com/fixture.png'],
+    ['작업물 도식 폴더', '/diagrams/fixture-project-a/fixture-flow.png'],
+    ['다른 작업물의 회고 폴더', '/retrospectives/fixture-project-b/fixture-borrowed.png'],
+    ['폴더를 벗어나는 상대 경로', '/retrospectives/fixture-project-a/../fixture-project-b/fixture.png'],
+    ['파일 이름 없는 폴더 경로', '/retrospectives/fixture-project-a/']
+  ])('image-src-outside-feature-folder: src가 %s다', (_label, src) => {
+    const imageFileExists = vi.fn<(src: string) => boolean>(() => true);
+
+    expect(
+      validate({
+        retrospectives: withImages(markdownImage(IMAGE_ALT, src), [{ ...approvedRecord, src }]),
+        imageFileExists
+      })
+    ).toEqual([`image-src-outside-feature-folder:${IMAGE_SLUG}`]);
+    expect(imageFileExists).not.toHaveBeenCalledWith(src);
+  });
+
+  it('image-file-missing: 파일 존재 확인 함수가 거짓을 돌려준다', () => {
+    expect(validate({ imageFileExists: (src) => src !== IMAGE_SRC })).toEqual([`image-file-missing:${IMAGE_SLUG}`]);
+  });
+
+  it('파일 존재 확인 함수는 본문 이미지마다 한 번씩 불린다', () => {
+    const imageFileExists = vi.fn<(src: string) => boolean>(() => true);
+
+    expect(validate({ imageFileExists })).toEqual([]);
+    expect(imageFileExists.mock.calls.map(([src]) => src).sort()).toEqual([...FIXTURE_IMAGE_SOURCES].sort());
+  });
+
+  it.each([
+    ['<img src="/retrospectives/fixture-project-a/fixture-screen-list.png" alt="합성">'],
+    ['<IMG\n  src="/retrospectives/fixture-project-a/fixture-screen-list.png" />']
+  ])('raw-html-image: 본문에 HTML img가 있다', (html) => {
+    expect(validate({ retrospectives: withImages(`합성 본문입니다.\n\n${html}`, []) })).toEqual([
+      `raw-html-image:${IMAGE_SLUG}`
+    ]);
+  });
+
+  it('한 글의 여러 이미지가 같은 규칙을 어겨도 오류는 한 번만 낸다', () => {
+    const second = '/retrospectives/fixture-project-a/fixture-second.png';
+
+    expect(
+      validate({
+        retrospectives: withImages(`${markdownImage(IMAGE_ALT, IMAGE_SRC)}\n\n![두 번째 합성 화면](${second})`, [
+          { ...approvedRecord, ownerApproved: false },
+          { src: second, alt: '두 번째 합성 화면', sourceKind: 'document', ownerApproved: false }
+        ])
+      })
+    ).toEqual([`image-not-owner-approved:${IMAGE_SLUG}`]);
   });
 });

@@ -1,3 +1,5 @@
+import type { InsightImageSourceKind } from './types/insight.dto';
+
 const PERIOD_PATTERN = /^\d{4}-(0[1-9]|1[0-2])$/;
 const SERIES_ID_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
@@ -15,7 +17,29 @@ export type RetrospectiveValidationInput = {
   featureSlugs: ReadonlySet<string>;
   /** 기존 인사이트 slug와 별칭. 회고 slug는 이들과 겹칠 수 없다 */
   takenInsightSlugs: ReadonlySet<string>;
+  /**
+   * 공개 폴더에 이미지 파일이 있는지 확인한다. 주면 본문 이미지마다 부르고, 안 주면 파일은 확인하지 않는다.
+   * 작업물 폴더 밖의 `src`로는 부르지 않는다.
+   */
+  imageFileExists?: (src: string) => boolean;
 };
+
+const IMAGE_SOURCE_KINDS: ReadonlySet<unknown> = new Set<InsightImageSourceKind>([
+  'app-screen',
+  'user-flow',
+  'document',
+  'figjam',
+  'photo'
+]);
+
+// 대체 텍스트, src, 선택적인 제목 순서다. src는 꺾쇠로 감쌀 수 있다.
+const MARKDOWN_IMAGE_PATTERN = /!\[([^\]]*)\]\(\s*<?([^\s)>]*)>?(?:\s+(?:"[^"]*"|'[^']*'|\([^)]*\)))?\s*\)/g;
+const REFERENCE_IMAGE_PATTERN = /!\[[^\]]*\]\[[^\]]*\]/;
+const HTML_IMAGE_PATTERN = /<img\b/i;
+
+/** 코드 예시로 적은 이미지 문법은 화면에 그림으로 나오지 않으므로 검사 대상에서 뺀다. */
+const stripCode = (content: string): string =>
+  content.replace(/^(```|~~~)[\s\S]*?^\1[^\n]*$/gm, '').replace(/`[^`\n]*`/g, '');
 
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null;
 
@@ -71,6 +95,56 @@ const validatePeriod = (slug: string, period: unknown, date: unknown): string[] 
 };
 
 /**
+ * 본문 Markdown 이미지와 공개 확인 기록이 `src`로 일대일로 맞는지 본다.
+ * 한 글의 여러 이미지가 같은 규칙을 어겨도 오류 코드는 글마다 한 번만 낸다.
+ */
+const validateImages = (
+  candidate: RetrospectiveCandidate,
+  images: unknown,
+  imageFileExists: RetrospectiveValidationInput['imageFileExists']
+): string[] => {
+  const { slug } = candidate;
+  const errors = new Set<string>();
+  const content = stripCode(typeof candidate.content === 'string' ? candidate.content : '');
+  const bodyImages = Array.from(content.matchAll(MARKDOWN_IMAGE_PATTERN), ([, alt, src]) => ({ alt, src }));
+  const records = Array.isArray(images) ? images.filter(isRecord) : [];
+  const folder = isFilledText(candidate.featureSlug) ? `/retrospectives/${candidate.featureSlug}/` : null;
+
+  // 작업물 도식 폴더나 다른 작업물의 그림을 그대로 다시 쓰지 못하게 그 작업물의 회고 폴더로 묶는다.
+  const isInsideFeatureFolder = (src: unknown): src is string =>
+    typeof src === 'string' &&
+    folder !== null &&
+    src.startsWith(folder) &&
+    src.length > folder.length &&
+    !src.split('/').includes('..');
+
+  if (HTML_IMAGE_PATTERN.test(content)) errors.add(`raw-html-image:${slug}`);
+  // 참조형 이미지는 src가 본문 다른 곳에 있어 기록과 맞출 수 없다.
+  if (REFERENCE_IMAGE_PATTERN.test(content)) errors.add(`image-missing-disclosure:${slug}`);
+
+  for (const { alt, src } of bodyImages) {
+    const matched = records.filter((record) => record.src === src);
+
+    if (alt.trim().length === 0) errors.add(`image-missing-alt:${slug}`);
+    else if (matched.length === 1 && matched[0].alt !== alt) errors.add(`image-alt-mismatch:${slug}`);
+    if (matched.length !== 1) errors.add(`image-missing-disclosure:${slug}`);
+
+    if (!isInsideFeatureFolder(src)) errors.add(`image-src-outside-feature-folder:${slug}`);
+    else if (imageFileExists && !imageFileExists(src)) errors.add(`image-file-missing:${slug}`);
+  }
+
+  const bodySources = new Set(bodyImages.map(({ src }) => src));
+  for (const record of records) {
+    if (record.ownerApproved !== true) errors.add(`image-not-owner-approved:${slug}`);
+    if (!IMAGE_SOURCE_KINDS.has(record.sourceKind)) errors.add(`image-invalid-source-kind:${slug}`);
+    if (typeof record.src !== 'string' || !bodySources.has(record.src)) errors.add(`image-disclosure-orphan:${slug}`);
+    if (!isInsideFeatureFolder(record.src)) errors.add(`image-src-outside-feature-folder:${slug}`);
+  }
+
+  return [...errors];
+};
+
+/**
  * 회고 집합을 기존 인사이트 이관 집합과 따로 검사한다. 빈 배열이 통과다.
  * 오류는 `<code>:<회고 slug 또는 연재 id>` 모양이다.
  */
@@ -78,7 +152,8 @@ export const validateRetrospectiveSet = ({
   retrospectives,
   series,
   featureSlugs,
-  takenInsightSlugs
+  takenInsightSlugs,
+  imageFileExists
 }: RetrospectiveValidationInput): string[] => {
   const errors = validateSeries(series);
   const seriesIds = new Set(series.map(({ id }) => id).filter(isFilledText));
@@ -113,6 +188,7 @@ export const validateRetrospectiveSet = ({
     }
 
     errors.push(...validatePeriod(slug, metadata.period, candidate.date));
+    errors.push(...validateImages(candidate, metadata.images, imageFileExists));
   }
 
   errors.push(...Array.from(duplicatedSlugs, (slug) => `duplicate-insight-slug:${slug}`));

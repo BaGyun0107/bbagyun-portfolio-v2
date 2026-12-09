@@ -97,7 +97,7 @@ interface InsightDto {
 | `period-start-after-end` | `start`가 `end`보다 늦다 | FR-012 |
 | `period-end-after-written-date` | `end`가 쓴 날의 연월보다 늦다 | FR-012 |
 | `image-missing-alt` | 본문 Markdown 이미지의 대체 텍스트가 비었다 | FR-026 |
-| `image-missing-disclosure` | 본문 이미지 `src`에 대응하는 기록이 없거나 둘 이상이다 | FR-027 |
+| `image-missing-disclosure` | 본문 이미지 `src`에 대응하는 기록이 없거나 둘 이상이다. 참조형 이미지 문법(`![alt][ref]`)도 기록과 맞출 수 없어 여기에 든다 | FR-027 |
 | `image-not-owner-approved` | 기록의 `ownerApproved`가 `true`가 아니다 | FR-027, FR-028 |
 | `image-alt-mismatch` | 기록의 `alt`가 본문 대체 텍스트와 다르다 | FR-026 |
 | `image-disclosure-orphan` | 본문에 없는 `src`의 기록이 있다 | FR-027 |
@@ -107,6 +107,9 @@ interface InsightDto {
 | `raw-html-image` | 본문에 HTML `<img`가 있다 | FR-026, FR-027 |
 
 편 번호가 쓴 날 순서와 달라도 오류가 아니다(spec Edge Cases). 편이 없는 연재도 오류가 아니다(R4).
+이미지 오류 코드는 한 글에서 여러 이미지가 같은 규칙을 어겨도 글마다 한 번만 낸다. 코드 블록과 인라인 코드
+안의 이미지 문법은 세지 않는다. 대체 텍스트가 빈 이미지는 `image-missing-alt`만 내고 `image-alt-mismatch`는
+내지 않는다. 폴더 밖 `src`는 파일 존재를 확인하지 않는다.
 잘못된 편 번호가 보고된 연재는 그 편 때문에 생긴 빈틈·중복을 다시 보고하지 않는다. 입력은 객체 하나로
 받는다(`{ retrospectives, series, featureSlugs, takenInsightSlugs, imageFileExists? }`).
 기존 `validateInsightEditorial`과 `validateMigratedInsightSet`은 고치지 않고, 회고 배열을 입력으로 받지
