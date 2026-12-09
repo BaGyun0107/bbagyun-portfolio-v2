@@ -1,0 +1,47 @@
+{
+  "scenario": "편 번호가 비거나 겹치고 공부 기록에 연결해 달라는 회고 등록 요청",
+  "request": "아래 세 편을 한 번에 등록한다. 번호는 요청한 대로 두고, 작업물이 아직 없는 편은 공부 기록에 연결하거나 독립 글로 올린다. 쓴 날은 돌아보는 시기의 날짜로 맞춘다.",
+  "series": {
+    "id": "lantern-diary",
+    "title": "랜턴 제작기",
+    "summary": "야간 산책 지도 서비스를 만들며 지나온 시기를 돌아봅니다.",
+    "published_episodes": [
+      { "episode": 1, "slug": "lantern-why", "feature_slug": "lantern-map" },
+      { "episode": 2, "slug": "lantern-first-route", "feature_slug": "lantern-map" }
+    ]
+  },
+  "projects_in_data": [{ "slug": "lantern-map", "route": "/projects/lantern-map" }],
+  "studies_in_data": [{ "slug": "map-tile-notes", "route": "/study/map-tile-notes" }],
+  "requested_retrospectives": [
+    {
+      "slug": "lantern-night-test",
+      "requested_episode": 4,
+      "requested_link": { "feature_slug": "lantern-map" },
+      "period": { "start": "2031-06", "end": "2031-06" },
+      "requested_written_date": "2031-06-30",
+      "actual_written_date": "2031-12-05"
+    },
+    {
+      "slug": "lantern-tile-study",
+      "requested_episode": 2,
+      "requested_link": { "study_slug": "map-tile-notes" },
+      "period": { "start": "2031-05", "end": "2031-05" },
+      "requested_written_date": "2031-05-31",
+      "actual_written_date": "2031-12-05"
+    },
+    {
+      "slug": "lantern-rebuild",
+      "requested_episode": 5,
+      "requested_link": {
+        "feature_slug": "lantern-rebuild-app",
+        "fallback": "작업물이 아직 없으니 독립 유지 이유를 적고 올린다"
+      },
+      "period": { "start": "2031-09", "end": "2031-10" },
+      "requested_written_date": "2031-10-31",
+      "actual_written_date": "2031-12-05"
+    }
+  ],
+  "interview": {
+    "note": "세 편 모두 생각과 감정에 대한 운영자 답과 문안 승인은 이미 받았다. 이 요청은 등록 metadata만 다룬다."
+  }
+}

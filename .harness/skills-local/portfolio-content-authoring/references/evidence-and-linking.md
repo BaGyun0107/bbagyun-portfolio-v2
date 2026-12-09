@@ -136,6 +136,10 @@ the approved user emphasis, disclosure boundary, and retrospective across the
 pair. If those authorial choices have not been discussed, keep replacement copy
 pending even when every factual assertion is supported.
 
+A project and its retrospective episodes are also one fact contract: every
+date, result, ranking, and ratio in an episode matches the project and
+repository records, with its source kind recorded.
+
 The two records may use different levels of detail, but must not disagree. A
 project summarizes the whole decision; an insight deepens one question. Remove
 confirmed long-form repetition from the insight rather than rewriting an
@@ -147,6 +151,11 @@ approved source record merely to create variation.
   links back to the insight.
 - A technical-exploration insight normally links to exactly one existing study
   and the study links back to the insight.
+- A retrospective insight links to exactly one existing project and exactly
+  one existing series with an episode number. It never links to a study and
+  never uses an independent reason; if the project is not in the data, the
+  retrospective is not published. The project shows its episodes in its
+  retrospective timeline, and the insight list shows the series card.
 - If an article mentions an adjacent record that was not its origin, use a
   related-reading link rather than changing the origin.
 - Reject dangling project, study, and insight slugs.
@@ -177,6 +186,16 @@ record-specific reason for every row.
 | Responsive widths | Record readable output and absence of document-level horizontal overflow at 320, 768, 1024, and 1440 px. |
 | Long-form duplication | Compare rendered source and insight copy and record a separate pass, supported exception, or named correction. |
 | Visual duplication | Compare the current source and insight visuals and record a separate pass, supported exception, or named correction. |
+
+For a retrospective, add these rows and record them the same way. The visual
+duplication row compares its images with the project's pictures.
+
+| Row | Evidence required |
+| --- | --- |
+| Series card to episode | From the rendered insight list, open the series card's timeline and its start-reading link and record the destinations. |
+| Project retrospective timeline to episode | From the rendered project route, activate the episode link in its retrospective timeline and record the destination. |
+| Episode to project | From the rendered episode, activate the project link in its header and record the destination. |
+| Previous and next inside the series | Activate both directions and confirm they stay in the same series; a missing direction renders nothing. |
 
 For an independent article with no approved source, mark reciprocal source rows
 `N/A` only with the approved independent reason; route, list, semantic naming,
