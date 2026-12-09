@@ -1,3 +1,5 @@
+import { scanBodyImages } from './retrospective-body-images';
+
 import type { InsightImageSourceKind } from './types/insight.dto';
 
 const PERIOD_PATTERN = /^\d{4}-(0[1-9]|1[0-2])$/;
@@ -31,15 +33,6 @@ const IMAGE_SOURCE_KINDS: ReadonlySet<unknown> = new Set<InsightImageSourceKind>
   'figjam',
   'photo'
 ]);
-
-// 대체 텍스트, src, 선택적인 제목 순서다. src는 꺾쇠로 감쌀 수 있다.
-const MARKDOWN_IMAGE_PATTERN = /!\[([^\]]*)\]\(\s*<?([^\s)>]*)>?(?:\s+(?:"[^"]*"|'[^']*'|\([^)]*\)))?\s*\)/g;
-const REFERENCE_IMAGE_PATTERN = /!\[[^\]]*\]\[[^\]]*\]/;
-const HTML_IMAGE_PATTERN = /<img\b/i;
-
-/** 코드 예시로 적은 이미지 문법은 화면에 그림으로 나오지 않으므로 검사 대상에서 뺀다. */
-const stripCode = (content: string): string =>
-  content.replace(/^(```|~~~)[\s\S]*?^\1[^\n]*$/gm, '').replace(/`[^`\n]*`/g, '');
 
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null;
 
@@ -75,6 +68,10 @@ const validateSeries = (series: readonly SeriesCandidate[]): string[] => {
 };
 
 const validatePeriod = (slug: string, period: unknown, date: unknown): string[] => {
+  const writtenMonth = toYearMonth(date);
+  // 쓴 날을 읽을 수 없으면 시기와 견줄 수 없고 DTO로 바꿀 때 예외가 난다.
+  const errors = writtenMonth ? [] : [`invalid-written-date:${slug}`];
+
   if (
     !isRecord(period) ||
     typeof period.start !== 'string' ||
@@ -82,16 +79,14 @@ const validatePeriod = (slug: string, period: unknown, date: unknown): string[] 
     !PERIOD_PATTERN.test(period.start) ||
     !PERIOD_PATTERN.test(period.end)
   ) {
-    return [`invalid-period-format:${slug}`];
+    return [...errors, `invalid-period-format:${slug}`];
   }
 
   // 'YYYY-MM'은 자릿수가 고정이라 문자열 비교가 시간 순서와 같다.
-  if (period.start > period.end) return [`period-start-after-end:${slug}`];
-
-  const writtenMonth = toYearMonth(date);
+  if (period.start > period.end) return [...errors, `period-start-after-end:${slug}`];
   if (writtenMonth && period.end > writtenMonth) return [`period-end-after-written-date:${slug}`];
 
-  return [];
+  return errors;
 };
 
 /**
@@ -105,8 +100,8 @@ const validateImages = (
 ): string[] => {
   const { slug } = candidate;
   const errors = new Set<string>();
-  const content = stripCode(typeof candidate.content === 'string' ? candidate.content : '');
-  const bodyImages = Array.from(content.matchAll(MARKDOWN_IMAGE_PATTERN), ([, alt, src]) => ({ alt, src }));
+  const scan = scanBodyImages(typeof candidate.content === 'string' ? candidate.content : '');
+  const bodyImages = scan.inlineImages;
   const records = Array.isArray(images) ? images.filter(isRecord) : [];
   const folder = isFilledText(candidate.featureSlug) ? `/retrospectives/${candidate.featureSlug}/` : null;
 
@@ -118,9 +113,9 @@ const validateImages = (
     src.length > folder.length &&
     !src.split('/').includes('..');
 
-  if (HTML_IMAGE_PATTERN.test(content)) errors.add(`raw-html-image:${slug}`);
-  // 참조형 이미지는 src가 본문 다른 곳에 있어 기록과 맞출 수 없다.
-  if (REFERENCE_IMAGE_PATTERN.test(content)) errors.add(`image-missing-disclosure:${slug}`);
+  if (scan.hasHtmlImage) errors.add(`raw-html-image:${slug}`);
+  // 참조형 이미지는 src를 본문 다른 곳에 적으므로 기록이 있어도 받지 않는다. 그림은 인라인 문법으로만 넣는다.
+  if (scan.hasReferenceImage) errors.add(`image-missing-disclosure:${slug}`);
 
   for (const { alt, src } of bodyImages) {
     const matched = records.filter((record) => record.src === src);

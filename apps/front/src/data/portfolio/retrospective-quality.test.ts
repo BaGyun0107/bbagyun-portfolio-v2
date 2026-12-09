@@ -1,8 +1,13 @@
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { beforeAll, describe, expect, it, vi } from 'vitest';
+
+import { MarkdownViewer } from '@/components/ui/MarkdownViewer';
 
 import {
   createFixtureCatalog,
@@ -421,6 +426,39 @@ describe('회고 집합 검사: 연결·연재·시기', () => {
     ).toEqual(['period-end-after-written-date:fixture-retro-3']);
   });
 
+  it.each([
+    ['잘못된 Date', new Date('fixture-not-a-date')],
+    ['날짜로 읽을 수 없는 문자열', 'fixture-not-a-date'],
+    ['빈 값', undefined],
+    ['null', null],
+    ['숫자', 20310801]
+  ])('invalid-written-date: 쓴 날이 %s다', (_label, date) => {
+    expect(
+      validate({
+        retrospectives: withChangedEpisode('fixture-retro-1', (retrospective) => ({ ...retrospective, date }))
+      })
+    ).toEqual(['invalid-written-date:fixture-retro-1']);
+  });
+
+  it('쓴 날이 잘못됐으면 시기 형식 오류와 함께 돌려준다', () => {
+    expect(
+      validate({
+        retrospectives: withChangedEpisode('fixture-retro-1', (retrospective) => ({
+          ...retrospective,
+          date: new Date(Number.NaN),
+          retrospective: { ...retrospective.retrospective, period: { start: '2031-13', end: '2031-13' } }
+        }))
+      })
+    ).toEqual(['invalid-written-date:fixture-retro-1', 'invalid-period-format:fixture-retro-1']);
+  });
+
+  it('검사를 통과한 고정 회고는 DTO로 바꿀 때 쓴 날에서 실패하지 않는다', () => {
+    expect(validate()).toEqual([]);
+    expect(FIXTURE_RETROSPECTIVE_INSIGHTS.map(({ date }) => new Date(date).toISOString())).toEqual(
+      FIXTURE_RETROSPECTIVES.map(({ date }) => date.toISOString())
+    );
+  });
+
   it('끝이 쓴 날과 같은 달이면 통과한다', () => {
     expect(
       validate({
@@ -830,6 +868,55 @@ describe('회고 집합 검사: 이미지 공개 확인', () => {
     const content = `![${IMAGE_ALT}][fixture-ref]\n\n[fixture-ref]: ${IMAGE_SRC}`;
 
     expect(validate({ retrospectives: withImages(content, []) })).toEqual([`image-missing-disclosure:${IMAGE_SLUG}`]);
+  });
+
+  it.each([
+    ['전체 참조형', `![${IMAGE_ALT}][fixture-ref]\n\n[fixture-ref]: ${IMAGE_SRC}`],
+    ['빈 참조형', `![${IMAGE_ALT}][]\n\n[${IMAGE_ALT}]: ${IMAGE_SRC}`],
+    ['짧은 참조형', `![${IMAGE_ALT}]\n\n[${IMAGE_ALT}]: ${IMAGE_SRC}`]
+  ])('image-missing-disclosure: %s 이미지는 같은 src의 기록이 있어도 막는다', (_label, content) => {
+    expect(validate({ retrospectives: withImages(content, []) })).toEqual([`image-missing-disclosure:${IMAGE_SLUG}`]);
+    expect(validate({ retrospectives: withImages(content, [approvedRecord]) })).toEqual([
+      `image-missing-disclosure:${IMAGE_SLUG}`,
+      `image-disclosure-orphan:${IMAGE_SLUG}`
+    ]);
+  });
+
+  it('대체 텍스트의 대괄호와 꺾쇠로 감싼 src도 화면에 나오는 값으로 기록과 맞춘다', () => {
+    const alt = '합성 [앱] 화면';
+    const src = '/retrospectives/fixture-project-a/fixture screen (1).png';
+    const content = `합성 본문입니다.\n\n![${alt}](<${src}>)`;
+
+    expect(validate({ retrospectives: withImages(content, [{ ...approvedRecord, alt, src }]) })).toEqual([]);
+    expect(validate({ retrospectives: withImages(content, []) })).toEqual([`image-missing-disclosure:${IMAGE_SLUG}`]);
+  });
+
+  // 검사가 화면과 다른 것을 이미지로 세면 공개 확인 없는 그림이 통과한다. 실제 화면 컴포넌트로 그려 맞춘다.
+  it.each([
+    ['인라인', `![${IMAGE_ALT}](${IMAGE_SRC})`, 1],
+    ['제목이 붙은 인라인', `![${IMAGE_ALT}](${IMAGE_SRC} '합성 제목')`, 1],
+    ['전체 참조형', `![${IMAGE_ALT}][fixture-ref]\n\n[fixture-ref]: ${IMAGE_SRC}`, 1],
+    ['빈 참조형', `![${IMAGE_ALT}][]\n\n[${IMAGE_ALT}]: ${IMAGE_SRC}`, 1],
+    ['짧은 참조형', `![${IMAGE_ALT}]\n\n[${IMAGE_ALT}]: ${IMAGE_SRC}`, 1],
+    ['대체 텍스트에 대괄호', `![합성 [앱] 화면](${IMAGE_SRC})`, 1],
+    ['꺾쇠로 감싼 띄어쓰기 있는 src', '![합성 화면](</retrospectives/fixture-project-a/fixture screen.png>)', 1],
+    ['괄호가 든 src', '![합성 화면](/retrospectives/fixture-project-a/fixture(1).png)', 1],
+    ['링크로 감싼 이미지', `[![${IMAGE_ALT}](${IMAGE_SRC})](https://example.com/fixture)`, 1],
+    ['인용문과 목록 안의 이미지', `> ![${IMAGE_ALT}](${IMAGE_SRC})\n\n- ![${IMAGE_ALT}](${IMAGE_SRC})`, 2],
+    ['표 칸 안의 이미지', `| 합성 |\n| --- |\n| ![${IMAGE_ALT}](${IMAGE_SRC}) |`, 1],
+    ['정의가 없는 참조형', `![${IMAGE_ALT}][fixture-missing]`, 0],
+    ['정의가 없는 짧은 참조형', `![${IMAGE_ALT}]`, 0],
+    ['느낌표를 escape한 링크', `\\![${IMAGE_ALT}](${IMAGE_SRC})`, 0],
+    ['들여쓴 코드 블록', `합성 본문입니다.\n\n    ![${IMAGE_ALT}](${IMAGE_SRC})`, 0],
+    ['코드 블록', `~~~md\n![${IMAGE_ALT}](${IMAGE_SRC})\n~~~`, 0],
+    ['인라인 코드', `문장 안의 \`![${IMAGE_ALT}](${IMAGE_SRC})\` 예시입니다.`, 0]
+  ])('화면에 그려지는 이미지를 빠짐없이 센다: %s', (_label, content, renderedCount) => {
+    const html = renderToStaticMarkup(createElement(MarkdownViewer, { content }));
+
+    expect(html.match(/<img\b/g)?.length ?? 0).toBe(renderedCount);
+    expect(validate({ retrospectives: withImages(content, []) })).toEqual(
+      renderedCount > 0 ? [`image-missing-disclosure:${IMAGE_SLUG}`] : []
+    );
   });
 
   it.each([[false], [undefined], ['true'], [1]])('image-not-owner-approved: ownerApproved가 %s', (ownerApproved) => {
