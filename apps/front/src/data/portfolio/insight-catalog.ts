@@ -40,6 +40,12 @@ export type InsightSeriesOverview = InsightSeriesDto & {
   episodes: RetrospectiveEpisodeSummary[];
 };
 
+export type FeatureRetrospectiveGroup = {
+  series: InsightSeriesDto;
+  /** 한 작업물에 연결된 편만, 편 번호 오름차순 */
+  episodes: RetrospectiveEpisodeSummary[];
+};
+
 export type InsightCatalog = ReturnType<typeof createInsightCatalog>;
 
 export const retrospectiveSeedToDto = (seed: SeedRetrospective, timestamp: string): InsightDto => ({
@@ -172,6 +178,17 @@ export const createInsightCatalog = ({
       ];
     });
 
+  /**
+   * 그 작업물에 연결된 편만 연재별로 묶는다. 같은 연재라도 다른 작업물에 연결된 편은 빠진다.
+   * 연결된 편이 없으면 빈 배열이다.
+   */
+  const getFeatureRetrospectives = (featureSlug: string): FeatureRetrospectiveGroup[] =>
+    series.flatMap((entry) => {
+      const featureEpisodes = getSeriesEpisodes(entry.id).filter(({ feature }) => feature.slug === featureSlug);
+
+      return featureEpisodes.length > 0 ? [{ series: entry, episodes: featureEpisodes }] : [];
+    });
+
   return {
     getAllInsights,
     getInsightBySlug,
@@ -180,6 +197,7 @@ export const createInsightCatalog = ({
     getInsightsByTag,
     getInsightTags,
     getInsightNavigation,
-    getInsightSeriesOverviews
+    getInsightSeriesOverviews,
+    getFeatureRetrospectives
   };
 };

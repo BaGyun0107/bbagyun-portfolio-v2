@@ -556,3 +556,53 @@ describe('연재 개요 조회', () => {
     expect(callCatalogQuery(portfolio, 'getInsightSeriesOverviews')).toEqual([]);
   });
 });
+
+type FeatureRetrospectiveGroup = {
+  series: { id: string; title: string; summary: string };
+  episodes: EpisodeSummary[];
+};
+
+describe('작업물별 회고 조회', () => {
+  it('그 작업물에 연결된 편만 연재별로 묶어 편 번호 순서로 돌려준다', () => {
+    const catalog = createFixtureCatalog();
+
+    expect(
+      callCatalogQuery<FeatureRetrospectiveGroup[]>(catalog, 'getFeatureRetrospectives', 'fixture-project-a')
+    ).toEqual([{ series: FIXTURE_SERIES[0], episodes: FIXTURE_EPISODES.slice(0, 3) }]);
+    expect(
+      callCatalogQuery<FeatureRetrospectiveGroup[]>(catalog, 'getFeatureRetrospectives', 'fixture-project-b')
+    ).toEqual([{ series: FIXTURE_SERIES[0], episodes: FIXTURE_EPISODES.slice(3) }]);
+  });
+
+  it('한 작업물에 두 연재의 편이 있으면 연재 배열 순서로 묶는다', () => {
+    const secondSeries = { id: 'fixture-second-series', title: '두 번째 합성 연재', summary: '합성 소개입니다.' };
+    const movedEpisode = FIXTURE_RETROSPECTIVE_INSIGHTS.map((insight) =>
+      insight.slug === 'fixture-retro-3'
+        ? { ...insight, retrospective: { ...insight.retrospective!, seriesId: secondSeries.id, episode: 1 } }
+        : insight
+    );
+    const catalog = createFixtureCatalog({ series: [...FIXTURE_SERIES, secondSeries], retrospectives: movedEpisode });
+
+    expect(
+      callCatalogQuery<FeatureRetrospectiveGroup[]>(catalog, 'getFeatureRetrospectives', 'fixture-project-a')?.map(
+        ({ series, episodes }) => [series.id, episodes.map(({ slug }) => slug)]
+      )
+    ).toEqual([
+      [FIXTURE_SERIES_ID, ['fixture-retro-1', 'fixture-retro-2']],
+      ['fixture-second-series', ['fixture-retro-3']]
+    ]);
+  });
+
+  it.each([['fixture-project-c'], ['fixture-project-missing']])('회고가 없는 %s는 빈 배열이다', (featureSlug) => {
+    expect(callCatalogQuery(createFixtureCatalog(), 'getFeatureRetrospectives', featureSlug)).toEqual([]);
+  });
+
+  it('실제 작업물 8개에는 연결된 회고가 없다', () => {
+    const features = portfolio.getAllFeatures();
+
+    expect(features).toHaveLength(8);
+    for (const { slug } of features) {
+      expect(callCatalogQuery(portfolio, 'getFeatureRetrospectives', slug), slug).toEqual([]);
+    }
+  });
+});

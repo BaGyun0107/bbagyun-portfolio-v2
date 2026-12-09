@@ -80,9 +80,9 @@
 
 **Independent Test**: 두 작업물에 걸친 고정 연재에서 각 작업물 상세에 자기 편만 보이고, 회고가 없는 작업물에는 영역이 없다.
 
-- [ ] T014 [US2] 세 테스트 파일에 `getFeatureRetrospectives`(연결된 편만, 연재별 묶음, 없으면 빈 배열), `ProjectRetrospectives` 렌더링(화면 계약 §2), 작업물 페이지 조합(사이드바와 관련 인사이트에 회고형 0건, 연표에 회고형만, 회고가 없으면 제목과 감싸는 요소 0건) 사례를 쓴다. 검사: quickstart §2 명령 → 부재로 실패, `VER`에 기록
-- [ ] T015 [US2] `DATA/insight-catalog.ts`·`DATA/index.ts`의 `getFeatureRetrospectives`와 `UI/projects/ProjectRetrospectives.tsx`를 구현한다. 검사: 데이터·렌더링 테스트의 US2 사례 통과
-- [ ] T016 [US2] `APP/projects/[slug]/page.tsx`의 본문 열 끝에 `ProjectRetrospectives`를 그린다. 검사: 페이지 조합 테스트의 US2 사례 통과, `src/components/projects/project-detail-rendering.test.tsx` 수정 없이 통과
+- [x] T014 [US2] 세 테스트 파일에 `getFeatureRetrospectives`(연결된 편만, 연재별 묶음, 없으면 빈 배열), `ProjectRetrospectives` 렌더링(화면 계약 §2), 작업물 페이지 조합(사이드바와 관련 인사이트에 회고형 0건, 연표에 회고형만, 회고가 없으면 제목과 감싸는 요소 0건) 사례를 쓴다. 검사: quickstart §2 명령 → 부재로 실패, `VER`에 기록
+- [x] T015 [US2] `DATA/insight-catalog.ts`·`DATA/index.ts`의 `getFeatureRetrospectives`와 `UI/projects/ProjectRetrospectives.tsx`를 구현한다. 검사: 데이터·렌더링 테스트의 US2 사례 통과
+- [x] T016 [US2] `APP/projects/[slug]/page.tsx`의 본문 열 끝에 `ProjectRetrospectives`를 그린다. 검사: 페이지 조합 테스트의 US2 사례 통과, `src/components/projects/project-detail-rendering.test.tsx` 수정 없이 통과
 
 **Checkpoint**: 작업물 상세가 FR-019·FR-020을 충족한다.
 

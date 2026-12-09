@@ -130,3 +130,15 @@ pnpm --dir apps/front exec vitest run \
 - GREEN: T011 `getInsightSeriesOverviews`, T012 `InsightSeriesCard`·`RetrospectiveTimeline`, T013 목록 페이지.
   같은 명령 `75 passed (75)`, 전체 `vitest run` 11 파일 518 통과, `tsc --noEmit` 오류 0건.
 - T013 검사: 실제 데이터(연재 0건)로 그린 목록에 `회고 연재`·`연표 보기`·`처음부터 읽기`·`<details` 0건.
+
+### Phase 5 — US2 작업물 상세의 회고 연표 (T014 → T015 → T016)
+
+- RED (T014): 세 파일 `12 failed | 78 passed (90)`.
+  - 7건: `catalog의 getFeatureRetrospectives가 아직 구현되지 않았습니다.`(데이터 5건, 렌더링 3건 중 조회를
+    먼저 읽는 사례).
+  - 1건: `ProjectRetrospectives 컴포넌트가 아직 구현되지 않았습니다.`(빈 묶음 사례).
+  - 3건: 작업물 페이지에 `이 프로젝트의 회고`가 0건이고 회고 영역을 뺀 길이가 그대로다.
+  - 처음부터 통과한 가드 3건: 회고 없는 작업물, 회고 없는 catalog, 실제 작업물 상세.
+- GREEN: T015 `getFeatureRetrospectives`·`ProjectRetrospectives`, T016 작업물 페이지 본문 열 끝.
+  같은 명령 `90 passed (90)`, 전체 `vitest run` 11 파일 533 통과, `tsc --noEmit` 오류 0건.
+- T016 검사: `project-detail-rendering.test.tsx`는 수정 없이 통과(`git diff --stat` 출력 없음).

@@ -160,3 +160,58 @@ describe('회고 연표', () => {
     expect(openingTags(html, 'a')).toHaveLength(5);
   });
 });
+
+type FeatureRetrospectiveGroup = {
+  series: { id: string; title: string; summary: string };
+  episodes: EpisodeSummary[];
+};
+
+const getFeatureGroups = (featureSlug: string): FeatureRetrospectiveGroup[] =>
+  callCatalogQuery<FeatureRetrospectiveGroup[] | undefined>('getFeatureRetrospectives', featureSlug) ?? [];
+
+describe('작업물 상세의 회고 영역', () => {
+  beforeAll(async () => {
+    await loadComponent('../projects/ProjectRetrospectives.tsx', 'ProjectRetrospectives');
+  });
+
+  it('제목 이 프로젝트의 회고로 이름 붙은 section에 연재 제목과 그 작업물의 편만 보인다', () => {
+    const html = render('ProjectRetrospectives', { groups: getFeatureGroups('fixture-project-a') });
+    const section = openingTags(html, 'section')[0] ?? '';
+    const headingId = section.match(/aria-labelledby="([^"]+)"/)?.[1];
+    const items = listItems(html);
+
+    expect(openingTags(html, 'section')).toHaveLength(1);
+    expect(headingId).toBeTruthy();
+    expect(html).toMatch(new RegExp(`<h2[^>]*id="${headingId}"[^>]*>이 프로젝트의 회고</h2>`));
+    expect(html).toMatch(/<h3[^>]*>합성 연재 도전기<\/h3>/);
+    expect(items.map((item) => item.match(/href="([^"]+)"/)?.[1])).toEqual([
+      '/insights/fixture-retro-1',
+      '/insights/fixture-retro-2',
+      '/insights/fixture-retro-3'
+    ]);
+    expect(items.map((item) => item.match(/(\d+)편/)?.[1])).toEqual(['1', '2', '3']);
+    expect(items[1]).toContain('2031.03');
+    expect(html).not.toContain('fixture-retro-4');
+    expect(html).not.toContain('작업물:');
+  });
+
+  it('다른 작업물에는 같은 연재의 나머지 편만 보인다', () => {
+    const html = render('ProjectRetrospectives', { groups: getFeatureGroups('fixture-project-b') });
+
+    expect(listItems(html).map((item) => item.match(/href="([^"]+)"/)?.[1])).toEqual([
+      '/insights/fixture-retro-4',
+      '/insights/fixture-retro-5'
+    ]);
+  });
+
+  it('연결된 편이 없으면 아무것도 그리지 않는다', () => {
+    expect(render('ProjectRetrospectives', { groups: [] })).toBe('');
+  });
+
+  it('조작 요소는 네이티브 링크뿐이다', () => {
+    const html = render('ProjectRetrospectives', { groups: getFeatureGroups('fixture-project-a') });
+
+    expectNativeControlsOnly(html);
+    expect(openingTags(html, 'a')).toHaveLength(3);
+  });
+});
