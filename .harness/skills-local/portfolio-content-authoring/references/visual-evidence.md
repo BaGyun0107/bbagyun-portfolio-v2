@@ -72,8 +72,11 @@ evidence needed, or `N/A` with a record-specific reason.
 Do not combine parallel, failure, retry, and recovery into a single "branches"
 or "exception paths" statement. Retry and recovery presuppose a failure: when
 the evidence records that there is no failure path, record retry and recovery
-as `absent` as well, not `unknown`, and name all four as absent in the
-rationale. `Unknown` requires a named missing-evidence
+as `absent` as well, not `unknown`. That inference stops there. Record parallel
+paths from their own evidence, because a record with no failure path can still
+have concurrent or alternative paths. In the rationale, name each of the four
+rows with its own status instead of summarizing them together; when all four
+are absent, say so for each by name. `Unknown` requires a named missing-evidence
 entry, but an unknown current source visual does not defer the final visual
 status; rendered-visual verification and duplication remain separate public
 matrix rows.
