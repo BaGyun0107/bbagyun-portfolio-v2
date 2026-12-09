@@ -101,6 +101,7 @@ apps/front/e2e/retrospective-empty-state.spec.ts              # 신규
 | `retrospectives.ts` | `SeedInsightSeries`, `SeedRetrospective`와 빈 `REAL_INSIGHT_SERIES`, `REAL_RETROSPECTIVES`. 실제 연재 레코드와 글은 017에서 넣는다(research R4) |
 | `insight-retrospective.ts` | `validateRetrospectiveSet`(연결·연재·편 번호·시기·쓴 날·이미지 공개 확인), `formatRetrospectivePeriod` |
 | `retrospective-body-images.ts` | `scanBodyImages`: 본문을 화면과 같은 parser로 읽어 인라인 이미지의 대체 텍스트·`src`, 참조형 이미지, HTML `<img>`를 찾는다(리뷰 수정 때 더함) |
+| `lib/markdown-source.ts`, `MarkdownViewer.tsx` | `toRenderedMarkdownSource`: `MarkdownViewer`가 parser에 넘기기 전에 하던 굵은 글씨 띄어쓰기 치환을 옮긴 함수. `MarkdownViewer`와 `scanBodyImages`가 함께 불러 검사가 화면과 같은 본문을 읽는다. `MarkdownViewer`는 그 한 줄만 바뀌고 표시는 그대로다(두 번째 리뷰 수정 때 더함, 사용자 승인) |
 | `insight-catalog.ts` | `createInsightCatalog`: 기술 글 목록, slug 조회, 보관함, 태그, 이전·다음, 연재 개요, 작업물별 회고, 편 위치를 한곳에서 만든다. 실제 데이터와 고정 데이터가 같은 코드를 쓴다(research R3) |
 | `index.ts` | 기존 조회 함수를 catalog에 연결한다. `getAllInsights()`는 계속 기술 글 17편만 돌려준다(홈·목록·작업물 사이드바·기존 이전·다음이 회고형을 자동으로 건너뛴다, research R2). 새 함수 `getInsightSeriesOverviews`, `getFeatureRetrospectives`, `getRetrospectiveContext` 추가 |
 | `InsightSeriesCard.tsx`, `RetrospectiveTimeline.tsx` | 연재 제목·한 줄 소개·공개 편 수·처음부터 읽기와 `<details>` 연표(편 번호·제목·시기·연결 작업물) |

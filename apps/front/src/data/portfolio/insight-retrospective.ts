@@ -41,11 +41,11 @@ const isFilledText = (value: unknown): value is string => typeof value === 'stri
 const isPresent = (value: unknown): boolean => value !== undefined && value !== null;
 
 const toYearMonth = (date: unknown): string | null => {
-  const parsed = date instanceof Date ? date : typeof date === 'string' ? new Date(date) : null;
-  if (!parsed || Number.isNaN(parsed.getTime())) return null;
+  // DTO로 바꿀 때 `toISOString`을 부르므로 날짜로 읽히는 문자열도 받지 않는다.
+  if (!(date instanceof Date) || Number.isNaN(date.getTime())) return null;
 
   // 쓴 날은 UTC 자정으로 적으므로 실행 환경의 시간대에 따라 달이 바뀌지 않게 UTC로 읽는다.
-  return parsed.toISOString().slice(0, 7);
+  return date.toISOString().slice(0, 7);
 };
 
 const validateSeries = (series: readonly SeriesCandidate[]): string[] => {

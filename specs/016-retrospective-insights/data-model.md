@@ -96,7 +96,7 @@ interface InsightDto {
 | `invalid-period-format` | `start`·`end`가 `YYYY-MM`이 아니거나 월이 01~12 밖이다 | FR-012 |
 | `period-start-after-end` | `start`가 `end`보다 늦다 | FR-012 |
 | `period-end-after-written-date` | `end`가 쓴 날의 연월보다 늦다 | FR-012 |
-| `invalid-written-date` | 쓴 날이 유효한 `Date`도, 날짜로 읽히는 문자열도 아니다(`Invalid Date`, 빈 값, 숫자 포함). 시기 오류와 함께 낼 수 있다(리뷰 수정 때 더함) | FR-012 |
+| `invalid-written-date` | 쓴 날이 유효한 시각을 가진 `Date` 인스턴스가 아니다(`Invalid Date`, 빈 값, 숫자, `2031-08-01` 같은 날짜로 읽히는 문자열 포함). DTO로 바꿀 때 `toISOString`을 부르므로 문자열은 받지 않는다. 시기 오류와 함께 낼 수 있다(리뷰 수정 때 더하고 두 번째 리뷰 수정 때 문자열을 막음) | FR-012 |
 | `image-missing-alt` | 본문 Markdown 이미지의 대체 텍스트가 비었다 | FR-026 |
 | `image-missing-disclosure` | 본문 이미지 `src`에 대응하는 기록이 없거나 둘 이상이다. 정의가 있어 화면에 그림으로 나오는 참조형 이미지(`![alt][ref]`, `![alt][]`, `![alt]`)는 같은 `src`의 기록이 있어도 여기에 든다. 그림은 인라인 문법으로만 넣는다 | FR-027 |
 | `image-not-owner-approved` | 기록의 `ownerApproved`가 `true`가 아니다 | FR-027, FR-028 |
@@ -110,7 +110,9 @@ interface InsightDto {
 편 번호가 쓴 날 순서와 달라도 오류가 아니다(spec Edge Cases). 편이 없는 연재도 오류가 아니다(R4).
 이미지 오류 코드는 한 글에서 여러 이미지가 같은 규칙을 어겨도 글마다 한 번만 낸다. 본문 이미지는 정규식이
 아니라 화면(`MarkdownViewer`)과 같은 parser(`react-markdown`과 `remark-gfm`)로 읽는다
-(`retrospective-body-images.ts`의 `scanBodyImages`). 그래서 대체 텍스트와 `src`는 화면에 나오는 값으로
+(`retrospective-body-images.ts`의 `scanBodyImages`). 읽는 본문도 화면과 같다: `MarkdownViewer`가 parser에
+넘기기 전에 하는 굵은 글씨 띄어쓰기 치환을 `lib/markdown-source.ts`의 `toRenderedMarkdownSource` 하나로 두고
+화면과 검사가 함께 부른다(두 번째 리뷰 수정). 그래서 대체 텍스트와 `src`는 화면에 나오는 값으로
 기록과 맞추고, 코드 블록·들여쓴 코드·인라인 코드 안의 이미지 문법과 정의가 없는 참조형처럼 화면에 그림으로
 나오지 않는 것은 세지 않는다. 대체 텍스트가 빈 이미지는 `image-missing-alt`만 내고 `image-alt-mismatch`는
 내지 않는다. 폴더 밖 `src`는 파일 존재를 확인하지 않는다.

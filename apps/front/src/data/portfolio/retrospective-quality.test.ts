@@ -429,6 +429,9 @@ describe('회고 집합 검사: 연결·연재·시기', () => {
   it.each([
     ['잘못된 Date', new Date('fixture-not-a-date')],
     ['날짜로 읽을 수 없는 문자열', 'fixture-not-a-date'],
+    // 문자열은 날짜로 읽혀도 DTO로 바꿀 때 `toISOString`이 없어 예외가 난다.
+    ['날짜로 읽히는 문자열', '2031-08-01'],
+    ['ISO 문자열', '2031-08-01T00:00:00.000Z'],
     ['빈 값', undefined],
     ['null', null],
     ['숫자', 20310801]
@@ -909,7 +912,13 @@ describe('회고 집합 검사: 이미지 공개 확인', () => {
     ['느낌표를 escape한 링크', `\\![${IMAGE_ALT}](${IMAGE_SRC})`, 0],
     ['들여쓴 코드 블록', `합성 본문입니다.\n\n    ![${IMAGE_ALT}](${IMAGE_SRC})`, 0],
     ['코드 블록', `~~~md\n![${IMAGE_ALT}](${IMAGE_SRC})\n~~~`, 0],
-    ['인라인 코드', `문장 안의 \`![${IMAGE_ALT}](${IMAGE_SRC})\` 예시입니다.`, 0]
+    ['인라인 코드', `문장 안의 \`![${IMAGE_ALT}](${IMAGE_SRC})\` 예시입니다.`, 0],
+    // 화면은 굵은 글씨 앞뒤에 띄어쓰기를 넣은 본문을 읽는다. 그 뒤에야 참조 이름이 정의와 같아진다.
+    [
+      '굵은 글씨 띄어쓰기 뒤에 정의와 맞는 참조형',
+      '![figure][ref**a**]\n\n[ref **a** ]: /retrospectives/fixture-project-a/synthetic.png',
+      1
+    ]
   ])('화면에 그려지는 이미지를 빠짐없이 센다: %s', (_label, content, renderedCount) => {
     const html = renderToStaticMarkup(createElement(MarkdownViewer, { content }));
 
@@ -917,6 +926,18 @@ describe('회고 집합 검사: 이미지 공개 확인', () => {
     expect(validate({ retrospectives: withImages(content, []) })).toEqual(
       renderedCount > 0 ? [`image-missing-disclosure:${IMAGE_SLUG}`] : []
     );
+  });
+
+  it('굵은 글씨가 든 대체 텍스트는 화면에 나오는 값으로 기록과 맞춘다', () => {
+    const content = `![합성 **앱** 화면](${IMAGE_SRC})`;
+    const html = renderToStaticMarkup(createElement(MarkdownViewer, { content }));
+    const renderedAlt = /<img[^>]*alt="([^"]*)"/.exec(html)?.[1];
+
+    expect(renderedAlt).toBe('합성  앱  화면');
+    expect(validate({ retrospectives: withImages(content, [{ ...approvedRecord, alt: renderedAlt }]) })).toEqual([]);
+    expect(validate({ retrospectives: withImages(content, [{ ...approvedRecord, alt: '합성 앱 화면' }]) })).toEqual([
+      `image-alt-mismatch:${IMAGE_SLUG}`
+    ]);
   });
 
   it.each([[false], [undefined], ['true'], [1]])('image-not-owner-approved: ownerApproved가 %s', (ownerApproved) => {
