@@ -3,9 +3,9 @@
  * 실제 서비스, 사람, 사건의 이름을 쓰지 않고 테스트 파일만 import한다.
  */
 
-import type { FeatureDto, InsightDto, SeedInsightSeries, SeedRetrospective } from '../index';
+import { createInsightCatalog, retrospectiveSeedToDto } from '../insight-catalog';
 
-type FixtureFeature = Pick<FeatureDto, 'slug' | 'title'>;
+import type { FeatureDto, InsightDto, SeedInsightSeries, SeedRetrospective } from '../index';
 
 export const FIXTURE_TIMESTAMP = '2031-08-01T00:00:00.000Z';
 
@@ -25,9 +25,45 @@ export const FIXTURE_SERIES: SeedInsightSeries[] = [
   }
 ];
 
-export const FIXTURE_FEATURES: FixtureFeature[] = [
-  { slug: 'fixture-project-a', title: '합성 작업물 가' },
-  { slug: 'fixture-project-b', title: '합성 작업물 나' }
+const featureBase: Pick<FeatureDto, 'iconName' | 'category' | 'techStack' | 'createdAt' | 'updatedAt'> = {
+  iconName: 'Workflow',
+  category: 'Fullstack',
+  techStack: ['Fixture Stack'],
+  createdAt: FIXTURE_TIMESTAMP,
+  updatedAt: FIXTURE_TIMESTAMP
+};
+
+export const FIXTURE_FEATURES: FeatureDto[] = [
+  {
+    ...featureBase,
+    id: 'fixture-feature-a',
+    slug: 'fixture-project-a',
+    title: '합성 작업물 가',
+    description: '회고 1~3편이 연결된 합성 작업물입니다.',
+    status: 'Archived',
+    overview: '합성 작업물 가의 개요입니다.',
+    period: '2031.01 – 2031.05'
+  },
+  {
+    ...featureBase,
+    id: 'fixture-feature-b',
+    slug: 'fixture-project-b',
+    title: '합성 작업물 나',
+    description: '회고 4~5편이 연결된 합성 작업물입니다.',
+    status: 'In Progress',
+    overview: '합성 작업물 나의 개요입니다.',
+    period: '2031.06 – 현재',
+    content: '## 합성 본문\n\n예전 Markdown 상세로 그리는 합성 작업물입니다.'
+  },
+  {
+    ...featureBase,
+    id: 'fixture-feature-c',
+    slug: 'fixture-project-c',
+    title: '합성 작업물 다',
+    description: '회고가 연결되지 않은 합성 작업물입니다.',
+    status: 'Production',
+    overview: '합성 작업물 다의 개요입니다.'
+  }
 ];
 
 export const FIXTURE_LONG_TITLE =
@@ -180,3 +216,17 @@ export const FIXTURE_TECHNICAL_INSIGHTS: InsightDto[] = [
     editorial: null
   }
 ];
+
+export const FIXTURE_RETROSPECTIVE_INSIGHTS: InsightDto[] = FIXTURE_RETROSPECTIVES.map((seed) =>
+  retrospectiveSeedToDto(seed, FIXTURE_TIMESTAMP)
+);
+
+/** 운영 코드와 같은 factory로 만든 catalog다. 회고가 없는 상태는 `retrospectives: []`로 만든다. */
+export const createFixtureCatalog = (overrides: Partial<Parameters<typeof createInsightCatalog>[0]> = {}) =>
+  createInsightCatalog({
+    technical: FIXTURE_TECHNICAL_INSIGHTS,
+    retrospectives: FIXTURE_RETROSPECTIVE_INSIGHTS,
+    series: FIXTURE_SERIES,
+    features: FIXTURE_FEATURES,
+    ...overrides
+  });

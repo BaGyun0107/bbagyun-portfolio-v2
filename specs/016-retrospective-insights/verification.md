@@ -118,3 +118,15 @@ pnpm --dir apps/front exec vitest run \
   - `createInsightCatalog` 입력에 선택 필드 `aliases`를 더했다. `getInsightRouteSlugs()`가 별칭을 함께 돌려줘야
     해서다.
   - `validateRetrospectiveSet`은 인자를 객체 하나로 받는다.
+
+### Phase 4 — US1 인사이트 목록의 연재 카드 (T010 → T011 → T012 → T013)
+
+- RED (T010): 세 파일 `16 failed | 59 passed (75)`.
+  - 12건: `catalog의 getInsightSeriesOverviews가 아직 구현되지 않았습니다.`(데이터 4건, 카드·연표 렌더링 8건.
+    렌더링 사례는 고정 연재 개요를 먼저 읽으므로 조회 함수 부재에서 멈춘다. 컴포넌트 파일도 없었다).
+  - 4건: 목록 페이지에 연재 카드가 없다(`회고 연재` 0건, `data-slot="insight-series-list"` 0건, `<section` 0건,
+    그리고 `</section>` 기준으로 자른 기술 글 영역의 링크 수 불일치).
+  - 처음부터 통과한 가드 2건: 연재가 없으면 카드·감싸는 요소·빈 문구 없음, 실제 데이터 목록에 카드 없음.
+- GREEN: T011 `getInsightSeriesOverviews`, T012 `InsightSeriesCard`·`RetrospectiveTimeline`, T013 목록 페이지.
+  같은 명령 `75 passed (75)`, 전체 `vitest run` 11 파일 518 통과, `tsc --noEmit` 오류 0건.
+- T013 검사: 실제 데이터(연재 0건)로 그린 목록에 `회고 연재`·`연표 보기`·`처음부터 읽기`·`<details` 0건.

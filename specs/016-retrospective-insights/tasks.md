@@ -65,10 +65,10 @@
 
 **Independent Test**: 고정 catalog로 목록을 그리면 카드·편 수·처음부터 읽기·연표가 보이고, 편이 없으면 아무것도 없다.
 
-- [ ] T010 [US1] 세 테스트 파일에 `getInsightSeriesOverviews`(편 있는 연재만, 편 수, 첫 편, 편 번호 순서, 시기와 작업물), 연재 카드·연표 렌더링(화면 계약 §1·§6), 목록 페이지 조합(카드가 기술 글 앞, 기술 글 영역에 회고형 0건, 연재가 없으면 카드와 감싸는 요소 0건) 사례를 쓴다. 검사: quickstart §2 명령 → 함수·컴포넌트 부재로 실패, `VER`에 기록
-- [ ] T011 [US1] `DATA/insight-catalog.ts`와 `DATA/index.ts`에 `getInsightSeriesOverviews`를 구현한다(data-model.md §3). 검사: 데이터 테스트의 US1 사례 통과
-- [ ] T012 [US1] `UI/insights/InsightSeriesCard.tsx`와 `UI/insights/RetrospectiveTimeline.tsx`를 화면 계약 §1·§6대로 만든다. 검사: 렌더링 테스트의 US1 사례 통과
-- [ ] T013 [US1] `APP/insights/page.tsx`에서 기술 글 목록 위에 연재 카드를 그린다. 검사: 페이지 조합 테스트의 US1 사례 통과, 실제 데이터(연재 0건)로 그린 목록 결과에 `회고 연재`·`연표 보기` 0건
+- [x] T010 [US1] 세 테스트 파일에 `getInsightSeriesOverviews`(편 있는 연재만, 편 수, 첫 편, 편 번호 순서, 시기와 작업물), 연재 카드·연표 렌더링(화면 계약 §1·§6), 목록 페이지 조합(카드가 기술 글 앞, 기술 글 영역에 회고형 0건, 연재가 없으면 카드와 감싸는 요소 0건) 사례를 쓴다. 검사: quickstart §2 명령 → 함수·컴포넌트 부재로 실패, `VER`에 기록
+- [x] T011 [US1] `DATA/insight-catalog.ts`와 `DATA/index.ts`에 `getInsightSeriesOverviews`를 구현한다(data-model.md §3). 검사: 데이터 테스트의 US1 사례 통과
+- [x] T012 [US1] `UI/insights/InsightSeriesCard.tsx`와 `UI/insights/RetrospectiveTimeline.tsx`를 화면 계약 §1·§6대로 만든다. 검사: 렌더링 테스트의 US1 사례 통과
+- [x] T013 [US1] `APP/insights/page.tsx`에서 기술 글 목록 위에 연재 카드를 그린다. 검사: 페이지 조합 테스트의 US1 사례 통과, 실제 데이터(연재 0건)로 그린 목록 결과에 `회고 연재`·`연표 보기` 0건
 
 **Checkpoint**: 목록의 연재 카드가 고정 데이터에서 FR-016~FR-018을 충족한다.
 

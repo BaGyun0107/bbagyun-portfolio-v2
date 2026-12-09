@@ -217,5 +217,8 @@ export const {
   getInsightArchive,
   getInsightsByTag,
   getInsightTags,
-  getInsightNavigation
+  getInsightNavigation,
+  getInsightSeriesOverviews
 } = INSIGHT_CATALOG;
+
+export type { InsightSeriesOverview, RetrospectiveEpisodeSummary } from './insight-catalog';

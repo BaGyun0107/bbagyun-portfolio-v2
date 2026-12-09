@@ -5,18 +5,20 @@ import { fileURLToPath } from 'node:url';
 import { beforeAll, describe, expect, it } from 'vitest';
 
 import {
+  createFixtureCatalog,
   FIXTURE_FEATURES,
+  FIXTURE_LONG_TITLE,
+  FIXTURE_RETROSPECTIVE_INSIGHTS,
   FIXTURE_RETROSPECTIVES,
   FIXTURE_SERIES,
   FIXTURE_SERIES_ID,
-  FIXTURE_TECHNICAL_INSIGHTS,
-  FIXTURE_TIMESTAMP
+  FIXTURE_TECHNICAL_INSIGHTS
 } from './__fixtures__/retrospective-fixtures';
 import * as labels from './insight-editorial-labels';
 
 import * as portfolio from './index';
 
-import type { InsightArchiveDto, InsightDto, InsightNavigationDto, InsightSeriesDto, InsightTagDto } from './index';
+import type { InsightDto } from './index';
 
 type SeedModule = {
   REAL_INSIGHT_SERIES: unknown[];
@@ -38,27 +40,6 @@ type ValidationInput = {
 type RetrospectiveModule = {
   validateRetrospectiveSet: (input: ValidationInput) => string[];
   formatRetrospectivePeriod: (period: { start: string; end: string }) => string;
-};
-
-type FixtureCatalog = {
-  getAllInsights: () => InsightDto[];
-  getInsightBySlug: (slug: string) => InsightDto | null;
-  getInsightRouteSlugs: () => readonly string[];
-  getInsightArchive: () => InsightArchiveDto[];
-  getInsightsByTag: (tag: string) => InsightDto[];
-  getInsightTags: () => InsightTagDto[];
-  getInsightNavigation: (slug: string) => { prev: InsightNavigationDto | null; next: InsightNavigationDto | null };
-};
-
-type CatalogModule = {
-  createInsightCatalog: (input: {
-    technical: InsightDto[];
-    retrospectives: InsightDto[];
-    series: InsightSeriesDto[];
-    features: { slug: string; title: string }[];
-    aliases?: Readonly<Record<string, string>>;
-  }) => FixtureCatalog;
-  retrospectiveSeedToDto: (seed: (typeof FIXTURE_RETROSPECTIVES)[number], timestamp: string) => InsightDto;
 };
 
 const REAL_TECHNICAL_SLUGS = [
@@ -111,12 +92,10 @@ const listProductionSources = (directory: string): string[] =>
 
 let seedModule: SeedModule | null = null;
 let retrospectiveModule: RetrospectiveModule | null = null;
-let catalogModule: CatalogModule | null = null;
 
 beforeAll(async () => {
   seedModule = await loadOptionalModule<SeedModule>('./retrospectives.ts');
   retrospectiveModule = await loadOptionalModule<RetrospectiveModule>('./insight-retrospective.ts');
-  catalogModule = await loadOptionalModule<CatalogModule>('./insight-catalog.ts');
 });
 
 const fixtureFeatureSlugs = new Set(FIXTURE_FEATURES.map(({ slug }) => slug));
@@ -149,19 +128,12 @@ const withChangedMetadata = (slug: string, metadata: Record<string, unknown>): R
     retrospective: { ...retrospective.retrospective, ...metadata }
   }));
 
-const createFixtureCatalog = (): FixtureCatalog | null => {
-  const loadedModule = catalogModule;
-  expect(loadedModule?.createInsightCatalog, 'catalog factory가 아직 구현되지 않았습니다.').toEqual(
-    expect.any(Function)
-  );
-  if (!loadedModule) return null;
+/** 아직 없는 조회 함수가 타입 오류나 TypeError가 아니라 단언으로 실패하도록 이름으로 꺼낸다. */
+const callCatalogQuery = <Result>(catalog: object, name: string, ...args: unknown[]): Result | undefined => {
+  const query = (catalog as Record<string, unknown>)[name];
+  expect(query, `catalog의 ${name}가 아직 구현되지 않았습니다.`).toEqual(expect.any(Function));
 
-  return loadedModule.createInsightCatalog({
-    technical: FIXTURE_TECHNICAL_INSIGHTS,
-    retrospectives: FIXTURE_RETROSPECTIVES.map((seed) => loadedModule.retrospectiveSeedToDto(seed, FIXTURE_TIMESTAMP)),
-    series: FIXTURE_SERIES,
-    features: FIXTURE_FEATURES
-  });
+  return typeof query === 'function' ? (query(...args) as Result) : undefined;
 };
 
 describe('인사이트 세 유형 계약', () => {
@@ -263,7 +235,7 @@ describe('고정 catalog의 기술 글 조회', () => {
   it('getAllInsights()는 회고형을 빼고 기술 글만 돌려준다', () => {
     const catalog = createFixtureCatalog();
 
-    expect(catalog?.getAllInsights().map(({ slug }) => slug)).toEqual([
+    expect(catalog.getAllInsights().map(({ slug }) => slug)).toEqual([
       'fixture-case-insight',
       'fixture-exploration-insight',
       'fixture-legacy-insight'
@@ -273,11 +245,11 @@ describe('고정 catalog의 기술 글 조회', () => {
   it('기술 글의 이전·다음은 사이에 쓰인 회고형을 건너뛴다', () => {
     const catalog = createFixtureCatalog();
 
-    expect(catalog?.getInsightNavigation('fixture-case-insight')).toEqual({
+    expect(catalog.getInsightNavigation('fixture-case-insight')).toEqual({
       prev: { slug: 'fixture-exploration-insight', title: '합성 탐구형 글' },
       next: null
     });
-    expect(catalog?.getInsightNavigation('fixture-exploration-insight')).toEqual({
+    expect(catalog.getInsightNavigation('fixture-exploration-insight')).toEqual({
       prev: { slug: 'fixture-legacy-insight', title: '합성 예전 글' },
       next: { slug: 'fixture-case-insight', title: '합성 사례형 글' }
     });
@@ -482,5 +454,105 @@ describe('회고 대상 시기 표기', () => {
     expect(format, '시기 표기 함수가 아직 구현되지 않았습니다.').toEqual(expect.any(Function));
 
     expect(format?.(period)).toBe(expected);
+  });
+});
+
+type EpisodeSummary = {
+  slug: string;
+  title: string;
+  episode: number;
+  periodLabel: string;
+  feature: { slug: string; title: string };
+};
+
+type SeriesOverview = {
+  id: string;
+  title: string;
+  summary: string;
+  episodeCount: number;
+  firstEpisodeSlug: string;
+  episodes: EpisodeSummary[];
+};
+
+const FIXTURE_FEATURE_A = { slug: 'fixture-project-a', title: '합성 작업물 가' };
+const FIXTURE_FEATURE_B = { slug: 'fixture-project-b', title: '합성 작업물 나' };
+
+const FIXTURE_EPISODES: EpisodeSummary[] = [
+  {
+    slug: 'fixture-retro-1',
+    title: '합성 1편: 시작한 달',
+    episode: 1,
+    periodLabel: '2031.01 – 2031.02',
+    feature: FIXTURE_FEATURE_A
+  },
+  {
+    slug: 'fixture-retro-2',
+    title: '합성 2편: 한 달의 기록',
+    episode: 2,
+    periodLabel: '2031.03',
+    feature: FIXTURE_FEATURE_A
+  },
+  {
+    slug: 'fixture-retro-3',
+    title: FIXTURE_LONG_TITLE,
+    episode: 3,
+    periodLabel: '2031.04 – 2031.05',
+    feature: FIXTURE_FEATURE_A
+  },
+  {
+    slug: 'fixture-retro-4',
+    title: '합성 4편: 두 번째 작업물로',
+    episode: 4,
+    periodLabel: '2031.06',
+    feature: FIXTURE_FEATURE_B
+  },
+  {
+    slug: 'fixture-retro-5',
+    title: '합성 5편: 마지막 편',
+    episode: 5,
+    periodLabel: '2031.06 – 2031.07',
+    feature: FIXTURE_FEATURE_B
+  }
+];
+
+describe('연재 개요 조회', () => {
+  it('편이 있는 연재만 편 수·첫 편·편 번호 순서의 연표와 함께 돌려준다', () => {
+    expect(callCatalogQuery<SeriesOverview[]>(createFixtureCatalog(), 'getInsightSeriesOverviews')).toEqual([
+      {
+        id: FIXTURE_SERIES_ID,
+        title: '합성 연재 도전기',
+        summary: '합성 작업물 두 개에 걸친 다섯 편의 시험용 회고입니다.',
+        episodeCount: 5,
+        firstEpisodeSlug: 'fixture-retro-1',
+        episodes: FIXTURE_EPISODES
+      }
+    ]);
+  });
+
+  it('연재 순서는 연재 배열 순서를 따른다', () => {
+    const secondSeries = { id: 'fixture-second-series', title: '두 번째 합성 연재', summary: '합성 소개입니다.' };
+    const movedEpisode = FIXTURE_RETROSPECTIVE_INSIGHTS.map((insight) =>
+      insight.slug === 'fixture-retro-5'
+        ? { ...insight, retrospective: { ...insight.retrospective!, seriesId: secondSeries.id, episode: 1 } }
+        : insight
+    );
+    const catalog = createFixtureCatalog({ series: [secondSeries, ...FIXTURE_SERIES], retrospectives: movedEpisode });
+
+    expect(
+      callCatalogQuery<SeriesOverview[]>(catalog, 'getInsightSeriesOverviews')?.map(
+        ({ id, episodeCount, firstEpisodeSlug }) => [id, episodeCount, firstEpisodeSlug]
+      )
+    ).toEqual([
+      ['fixture-second-series', 1, 'fixture-retro-5'],
+      [FIXTURE_SERIES_ID, 4, 'fixture-retro-1']
+    ]);
+  });
+
+  it('회고가 없으면 빈 배열이다', () => {
+    expect(callCatalogQuery(createFixtureCatalog({ retrospectives: [] }), 'getInsightSeriesOverviews')).toEqual([]);
+  });
+
+  it('실제 데이터에는 연재 개요가 없다', () => {
+    expect(callCatalogQuery(portfolio, 'getInsightSeriesOverviews')).toEqual([]);
   });
 });

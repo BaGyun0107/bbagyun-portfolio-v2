@@ -1,3 +1,5 @@
+import { formatRetrospectivePeriod } from './insight-retrospective';
+
 import type { SeedRetrospective } from './retrospectives';
 import type { FeatureDto } from './types/feature.dto';
 import type {
@@ -20,6 +22,23 @@ export type InsightCatalogInput = {
 };
 
 export type InsightNavigation = { prev: InsightNavigationDto | null; next: InsightNavigationDto | null };
+
+export type RetrospectiveEpisodeSummary = {
+  slug: string;
+  title: string;
+  episode: number;
+  /** 화면에 쓰는 회고 대상 시기. 예: `2026.04 – 2026.05` */
+  periodLabel: string;
+  feature: Pick<FeatureDto, 'slug' | 'title'>;
+};
+
+export type InsightSeriesOverview = InsightSeriesDto & {
+  /** 그 연재의 공개 편 수 */
+  episodeCount: number;
+  firstEpisodeSlug: string;
+  /** 편 번호 오름차순 */
+  episodes: RetrospectiveEpisodeSummary[];
+};
 
 export type InsightCatalog = ReturnType<typeof createInsightCatalog>;
 
@@ -51,7 +70,38 @@ const toNavigation = (insight: InsightDto): InsightNavigationDto => ({ slug: ins
  * 인사이트 조회 함수를 한곳에서 만든다. 실제 데이터와 시험 고정 데이터가 같은 코드를 쓴다.
  * `getAllInsights()`는 기술 글만 돌려주므로 홈·목록·작업물 사이드바·기존 이전·다음에 회고형이 섞이지 않는다.
  */
-export const createInsightCatalog = ({ technical, aliases = {} }: InsightCatalogInput) => {
+export const createInsightCatalog = ({
+  technical,
+  retrospectives,
+  series,
+  features,
+  aliases = {}
+}: InsightCatalogInput) => {
+  // 연재나 작업물을 찾을 수 없는 회고는 검사(validateRetrospectiveSet)가 막으므로 화면 조회에서는 뺀다.
+  const episodes = retrospectives
+    .flatMap((insight) => {
+      const metadata = insight.retrospective;
+      const feature = features.find(({ slug }) => slug === insight.featureSlug);
+      if (!metadata || !feature || !series.some(({ id }) => id === metadata.seriesId)) return [];
+
+      return [
+        {
+          seriesId: metadata.seriesId,
+          summary: {
+            slug: insight.slug,
+            title: insight.title,
+            episode: metadata.episode,
+            periodLabel: formatRetrospectivePeriod(metadata.period),
+            feature: { slug: feature.slug, title: feature.title }
+          } satisfies RetrospectiveEpisodeSummary
+        }
+      ];
+    })
+    .sort((a, b) => a.summary.episode - b.summary.episode);
+
+  const getSeriesEpisodes = (seriesId: string): RetrospectiveEpisodeSummary[] =>
+    episodes.filter((episode) => episode.seriesId === seriesId).map(({ summary }) => summary);
+
   const getAllInsights = (): InsightDto[] => technical;
 
   const getInsightBySlug = (slug: string): InsightDto | null =>
@@ -104,6 +154,24 @@ export const createInsightCatalog = ({ technical, aliases = {} }: InsightCatalog
     };
   };
 
+  /** 편이 하나 이상인 연재만 연재 배열 순서로 돌려준다. 편이 없는 연재는 화면에 나오지 않는다. */
+  const getInsightSeriesOverviews = (): InsightSeriesOverview[] =>
+    series.flatMap(({ id, title, summary }) => {
+      const seriesEpisodes = getSeriesEpisodes(id);
+      if (seriesEpisodes.length === 0) return [];
+
+      return [
+        {
+          id,
+          title,
+          summary,
+          episodeCount: seriesEpisodes.length,
+          firstEpisodeSlug: seriesEpisodes[0].slug,
+          episodes: seriesEpisodes
+        }
+      ];
+    });
+
   return {
     getAllInsights,
     getInsightBySlug,
@@ -111,6 +179,7 @@ export const createInsightCatalog = ({ technical, aliases = {} }: InsightCatalog
     getInsightArchive,
     getInsightsByTag,
     getInsightTags,
-    getInsightNavigation
+    getInsightNavigation,
+    getInsightSeriesOverviews
   };
 };
