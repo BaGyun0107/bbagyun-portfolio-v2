@@ -203,3 +203,6 @@ docs/feature-definition-planning-hub-guide.md
 .harness/scripts/lib
 
 .harness/config/speckit-overrides
+
+# brainstorming 시안(로컬 전용)
+.superpowers/
