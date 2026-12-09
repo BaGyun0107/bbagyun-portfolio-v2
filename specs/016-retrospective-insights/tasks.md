@@ -94,10 +94,10 @@
 
 **Independent Test**: 고정 연재의 첫 편·가운데 편·마지막 편 상세에서 머리 정보와 이동 링크가 계약대로 나오고 없는 방향은 요소가 없다.
 
-- [ ] T017 [US3] 세 테스트 파일에 `getRetrospectiveContext`(n/N, 시기 표기), 회고형 `getInsightNavigation`(첫 편·가운데·마지막), 회고형을 포함하는 slug 조회·경로 slug·보관함(`isRetrospective`)·태그, 머리 정보와 연재 이동 렌더링(화면 계약 §3·§6), 상세·보관함·태그 페이지 조합(화면 계약 §3·§4, 기존 글 표시 불변) 사례를 쓴다. 검사: quickstart §2 명령 → 부재로 실패, `VER`에 기록
-- [ ] T018 [US3] `DATA/insight-catalog.ts`·`DATA/index.ts`에 `getRetrospectiveContext`, 회고형 이전·다음, 회고형을 포함하는 조회(data-model.md §3, `InsightArchiveDto.isRetrospective`)를 구현한다. 검사: 데이터 테스트의 US3 사례 통과, T007 (a) 보존 단언 그대로 통과
-- [ ] T019 [US3] `UI/insights/RetrospectiveHeader.tsx`, `UI/insights/SeriesEpisodeNavigation.tsx`를 만들고 `APP/insights/[slug]/page.tsx`에서 회고형일 때만 쓴다. 검사: 렌더링·페이지 조합 테스트의 상세 사례 통과, `insight-editorial-quality.test.ts` 수정 없이 통과
-- [ ] T020 [US3] `APP/insights/archive/page.tsx`와 `APP/insights/tags/page.tsx`에 회고형 항목의 `회고` 표시를 더한다. 검사: 페이지 조합 테스트의 보관함·태그 사례 통과
+- [x] T017 [US3] 세 테스트 파일에 `getRetrospectiveContext`(n/N, 시기 표기), 회고형 `getInsightNavigation`(첫 편·가운데·마지막), 회고형을 포함하는 slug 조회·경로 slug·보관함(`isRetrospective`)·태그, 머리 정보와 연재 이동 렌더링(화면 계약 §3·§6), 상세·보관함·태그 페이지 조합(화면 계약 §3·§4, 기존 글 표시 불변) 사례를 쓴다. 검사: quickstart §2 명령 → 부재로 실패, `VER`에 기록
+- [x] T018 [US3] `DATA/insight-catalog.ts`·`DATA/index.ts`에 `getRetrospectiveContext`, 회고형 이전·다음, 회고형을 포함하는 조회(data-model.md §3, `InsightArchiveDto.isRetrospective`)를 구현한다. 검사: 데이터 테스트의 US3 사례 통과, T007 (a) 보존 단언 그대로 통과
+- [x] T019 [US3] `UI/insights/RetrospectiveHeader.tsx`, `UI/insights/SeriesEpisodeNavigation.tsx`를 만들고 `APP/insights/[slug]/page.tsx`에서 회고형일 때만 쓴다. 검사: 렌더링·페이지 조합 테스트의 상세 사례 통과, `insight-editorial-quality.test.ts` 수정 없이 통과
+- [x] T020 [US3] `APP/insights/archive/page.tsx`와 `APP/insights/tags/page.tsx`에 회고형 항목의 `회고` 표시를 더한다. 검사: 페이지 조합 테스트의 보관함·태그 사례 통과
 
 **Checkpoint**: 고정 데이터에서 FR-013~FR-015, FR-021~FR-023이 충족된다.
 

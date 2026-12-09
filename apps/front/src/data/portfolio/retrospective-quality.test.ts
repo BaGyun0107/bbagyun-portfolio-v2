@@ -606,3 +606,158 @@ describe('작업물별 회고 조회', () => {
     }
   });
 });
+
+type RetrospectiveContext = {
+  series: { id: string; title: string; summary: string };
+  episode: number;
+  episodeCount: number;
+  periodLabel: string;
+  feature: { slug: string; title: string };
+};
+
+describe('회고 글의 편 위치 조회', () => {
+  it('연재, n/N, 시기 표기, 연결 작업물을 돌려준다', () => {
+    const catalog = createFixtureCatalog();
+
+    expect(callCatalogQuery<RetrospectiveContext>(catalog, 'getRetrospectiveContext', 'fixture-retro-2')).toEqual({
+      series: FIXTURE_SERIES[0],
+      episode: 2,
+      episodeCount: 5,
+      periodLabel: '2031.03',
+      feature: FIXTURE_FEATURE_A
+    });
+    expect(callCatalogQuery<RetrospectiveContext>(catalog, 'getRetrospectiveContext', 'fixture-retro-4')).toEqual({
+      series: FIXTURE_SERIES[0],
+      episode: 4,
+      episodeCount: 5,
+      periodLabel: '2031.06',
+      feature: FIXTURE_FEATURE_B
+    });
+  });
+
+  it.each([['fixture-case-insight'], ['fixture-legacy-insight'], ['fixture-missing']])(
+    '회고형이 아닌 %s는 null이다',
+    (slug) => {
+      expect(callCatalogQuery(createFixtureCatalog(), 'getRetrospectiveContext', slug)).toBeNull();
+    }
+  );
+
+  it('실제 인사이트는 모두 편 위치가 없다', () => {
+    for (const slug of REAL_TECHNICAL_SLUGS) {
+      expect(callCatalogQuery(portfolio, 'getRetrospectiveContext', slug), slug).toBeNull();
+    }
+  });
+});
+
+describe('회고형의 이전·다음', () => {
+  const toEpisode = (episode: number) => {
+    const { slug, title } = FIXTURE_EPISODES[episode - 1];
+    return { slug, title, episode };
+  };
+
+  it('첫 편은 다음 편만 가리킨다', () => {
+    expect(createFixtureCatalog().getInsightNavigation('fixture-retro-1')).toEqual({ prev: null, next: toEpisode(2) });
+  });
+
+  it('가운데 편은 작업물이 달라도 같은 연재의 바로 앞·뒤 편을 가리킨다', () => {
+    expect(createFixtureCatalog().getInsightNavigation('fixture-retro-3')).toEqual({
+      prev: toEpisode(2),
+      next: toEpisode(4)
+    });
+  });
+
+  it('마지막 편은 이전 편만 가리킨다', () => {
+    expect(createFixtureCatalog().getInsightNavigation('fixture-retro-5')).toEqual({ prev: toEpisode(4), next: null });
+  });
+
+  it('다른 연재의 편이나 기술 글로 넘어가지 않는다', () => {
+    const secondSeries = { id: 'fixture-second-series', title: '두 번째 합성 연재', summary: '합성 소개입니다.' };
+    const movedEpisode = FIXTURE_RETROSPECTIVE_INSIGHTS.map((insight) =>
+      insight.slug === 'fixture-retro-5'
+        ? { ...insight, retrospective: { ...insight.retrospective!, seriesId: secondSeries.id, episode: 1 } }
+        : insight
+    );
+    const catalog = createFixtureCatalog({ series: [...FIXTURE_SERIES, secondSeries], retrospectives: movedEpisode });
+
+    expect(catalog.getInsightNavigation('fixture-retro-5')).toEqual({ prev: null, next: null });
+    expect(catalog.getInsightNavigation('fixture-retro-4')).toEqual({ prev: toEpisode(3), next: null });
+  });
+});
+
+describe('회고형을 포함하는 조회', () => {
+  it('slug 조회는 회고형을 회고 metadata와 함께 돌려준다', () => {
+    expect(createFixtureCatalog().getInsightBySlug('fixture-retro-2')).toMatchObject({
+      id: 'insight-fixture-retro-2',
+      slug: 'fixture-retro-2',
+      featureSlug: 'fixture-project-a',
+      studySlug: null,
+      editorial: null,
+      visual: null,
+      retrospective: { seriesId: FIXTURE_SERIES_ID, episode: 2, period: { start: '2031-03', end: '2031-03' } }
+    });
+    expect(createFixtureCatalog().getInsightBySlug('fixture-case-insight')?.slug).toBe('fixture-case-insight');
+  });
+
+  it('정적 경로 slug는 기술 글, 회고형, 별칭을 모두 담는다', () => {
+    const catalog = createFixtureCatalog({ aliases: { 'fixture-alias': 'fixture-case-insight' } });
+
+    expect([...catalog.getInsightRouteSlugs()].sort()).toEqual(
+      [
+        'fixture-alias',
+        'fixture-case-insight',
+        'fixture-exploration-insight',
+        'fixture-legacy-insight',
+        'fixture-retro-1',
+        'fixture-retro-2',
+        'fixture-retro-3',
+        'fixture-retro-4',
+        'fixture-retro-5'
+      ].sort()
+    );
+  });
+
+  it('보관함은 두 종류를 합쳐 쓴 날 내림차순으로 묶고 회고형을 표시한다', () => {
+    expect(
+      createFixtureCatalog()
+        .getInsightArchive()
+        .map(({ year, insights }) => [year, insights.map(({ slug, isRetrospective }) => [slug, isRetrospective])])
+    ).toEqual([
+      [
+        '2031',
+        [
+          ['fixture-retro-5', true],
+          ['fixture-retro-4', true],
+          ['fixture-retro-3', true],
+          ['fixture-case-insight', false],
+          ['fixture-retro-1', true],
+          ['fixture-retro-2', true],
+          ['fixture-exploration-insight', false]
+        ]
+      ],
+      ['2030', [['fixture-legacy-insight', false]]]
+    ]);
+  });
+
+  it('태그 수와 태그별 글에 회고형이 들어간다', () => {
+    const catalog = createFixtureCatalog();
+
+    expect(Object.fromEntries(catalog.getInsightTags().map(({ tag, count }) => [tag, count]))).toEqual({
+      'Fixture Retro': 5,
+      'Fixture Shared': 2,
+      'Fixture Case': 1,
+      'Fixture Exploration': 1,
+      'Fixture Legacy': 1
+    });
+    expect(catalog.getInsightsByTag('Fixture Shared').map(({ slug }) => slug)).toEqual([
+      'fixture-case-insight',
+      'fixture-retro-1'
+    ]);
+  });
+
+  it('실제 보관함에는 회고형 표시가 없다', () => {
+    const items = portfolio.getInsightArchive().flatMap(({ insights }) => insights);
+
+    expect(items).toHaveLength(17);
+    expect(items.filter(({ isRetrospective }) => isRetrospective !== false)).toEqual([]);
+  });
+});

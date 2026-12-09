@@ -3,7 +3,9 @@ import { renderToStaticMarkup } from 'react-dom/server';
 
 import { describe, expect, it, vi } from 'vitest';
 
+import InsightsArchivePage from '@/app/(public)/insights/archive/page';
 import InsightsPage from '@/app/(public)/insights/page';
+import InsightsTagsPage from '@/app/(public)/insights/tags/page';
 import FeatureDetailPage from '@/app/(public)/projects/[slug]/page';
 import type { FeatureDetailDto } from '@/data/portfolio';
 import { createFixtureCatalog, FIXTURE_FEATURES } from '@/data/portfolio/__fixtures__/retrospective-fixtures';
@@ -181,5 +183,169 @@ describe('작업물 상세 페이지 조합', () => {
     expect(html).toContain(SIDEBAR_START);
     expect(html).not.toContain('이 프로젝트의 회고');
     expect(html).not.toContain('project-retrospectives-title');
+  });
+});
+
+const renderInsightDetailPage = (catalog: FixtureCatalog, slug: string) =>
+  renderWithCatalog(catalog, async () =>
+    (await import('@/app/(public)/insights/[slug]/page')).default({ params: Promise.resolve({ slug }) })
+  );
+
+const textOf = (html: string): string =>
+  html
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+const RETROSPECTIVE_BADGE = />회고<\//g;
+
+describe('회고 상세 페이지 조합', () => {
+  it('머리에 회고 표시·n/N편·시기·쓴 날·연재·작업물을 보이고 읽는 시간을 유지한다', async () => {
+    const html = await renderInsightDetailPage(createFixtureCatalog(), 'fixture-retro-3');
+    const text = textOf(html);
+
+    expect(html.match(RETROSPECTIVE_BADGE)).toHaveLength(1);
+    expect(text).toContain('3/5편');
+    expect(text).toContain('회고 대상 시기 2031.04 – 2031.05');
+    expect(text).toContain('쓴 날 2031.06.20');
+    expect(text).toContain('합성 연재 도전기');
+    expect(text).toContain('3 min');
+    expect(html).toMatch(/<a[^>]*href="\/projects\/fixture-project-a"[^>]*>작업물: 합성 작업물 가<\/a>/);
+    expect(text).not.toMatch(/회고형|프로젝트 사례형|기술 탐구형/);
+  });
+
+  it('글 끝의 이동은 같은 연재의 이전 편·다음 편이고 이전글·다음글은 없다', async () => {
+    const html = await renderInsightDetailPage(createFixtureCatalog(), 'fixture-retro-3');
+    const navigation = html.match(/<nav[^>]*aria-label="합성 연재 도전기 연재 이동"[\s\S]*?<\/nav>/)?.[0] ?? '';
+
+    expect(navigation.match(/href="[^"]+"/g)).toEqual([
+      'href="/insights/fixture-retro-2"',
+      'href="/insights/fixture-retro-4"'
+    ]);
+    expect(navigation).toContain('이전 편');
+    expect(navigation).toContain('다음 편');
+    expect(html).not.toMatch(/이전글|다음글/);
+    expect(html.indexOf('Thanks for reading!')).toBeLessThan(html.indexOf(navigation));
+  });
+
+  it.each([
+    ['첫 편', 'fixture-retro-1', '다음 편', '이전 편', '/insights/fixture-retro-2'],
+    ['마지막 편', 'fixture-retro-5', '이전 편', '다음 편', '/insights/fixture-retro-4']
+  ])('%s은 없는 방향을 생략한다', async (_label, slug, shown, hidden, target) => {
+    const html = await renderInsightDetailPage(createFixtureCatalog(), slug);
+    const navigation = html.match(/<nav[^>]*aria-label="합성 연재 도전기 연재 이동"[\s\S]*?<\/nav>/)?.[0] ?? '';
+
+    expect(navigation.match(/href="[^"]+"/g)).toEqual([`href="${target}"`]);
+    expect(navigation).toContain(shown);
+    expect(navigation).not.toContain(hidden);
+  });
+
+  it('사이드바는 연결 작업물만 보이고 공부 기록 카드와 구조화 도식은 없다', async () => {
+    const html = await renderInsightDetailPage(createFixtureCatalog(), 'fixture-retro-4');
+    const sidebar = html.slice(html.indexOf('연관된 기록'));
+
+    expect(html).toContain('연관된 기록');
+    expect(sidebar).toContain('href="/projects/fixture-project-b"');
+    expect(sidebar).toContain('합성 작업물 나');
+    expect(html).not.toContain('공부 기록');
+    expect(html).not.toMatch(/<svg[^>]*role="img"|data-insight-visual/);
+  });
+
+  it('정적 경로에 회고형 slug가 들어간다', async () => {
+    vi.resetModules();
+    vi.doMock('@/data/portfolio', async () => ({
+      ...(await vi.importActual<typeof import('@/data/portfolio')>('@/data/portfolio')),
+      ...createFixtureCatalog()
+    }));
+
+    try {
+      const { generateStaticParams } = await import('@/app/(public)/insights/[slug]/page');
+
+      expect(generateStaticParams()).toContainEqual({ slug: 'fixture-retro-1' });
+      expect(generateStaticParams()).toContainEqual({ slug: 'fixture-case-insight' });
+    } finally {
+      vi.doUnmock('@/data/portfolio');
+      vi.resetModules();
+    }
+  });
+});
+
+describe('기존 유형 상세 페이지 조합', () => {
+  it('사례형 글은 유형 표시와 이전글·다음글을 그대로 쓰고 회고형을 건너뛴다', async () => {
+    const html = await renderInsightDetailPage(createFixtureCatalog(), 'fixture-case-insight');
+    const text = textOf(html);
+
+    expect(text).toContain('프로젝트 사례형');
+    expect(text).toContain('이전글');
+    expect(html).toContain('href="/insights/fixture-exploration-insight"');
+    expect(html).not.toContain('fixture-retro-');
+    expect(html.match(RETROSPECTIVE_BADGE)).toBeNull();
+    expect(text).not.toMatch(/이전 편|다음 편|회고 대상 시기|쓴 날|\d+\/\d+편/);
+    expect(html).not.toContain('연재 이동');
+  });
+
+  it('유형 없는 예전 글에는 유형 표시도 회고 표시도 없다', async () => {
+    const html = await renderInsightDetailPage(createFixtureCatalog(), 'fixture-legacy-insight');
+    const text = textOf(html);
+
+    expect(text).toContain('합성 예전 글');
+    expect(text).toContain('다음글');
+    expect(text).not.toMatch(/프로젝트 사례형|기술 탐구형|회고|이전 편|다음 편/);
+  });
+});
+
+const renderArchivePage = (catalog: FixtureCatalog) =>
+  renderWithCatalog(catalog, async () => (await import('@/app/(public)/insights/archive/page')).default());
+
+const renderTagsPage = (catalog: FixtureCatalog, tag?: string) =>
+  renderWithCatalog(catalog, async () =>
+    (await import('@/app/(public)/insights/tags/page')).default({ searchParams: Promise.resolve(tag ? { tag } : {}) })
+  );
+
+describe('보관함과 태그 페이지 조합', () => {
+  it('보관함은 회고형 항목에만 제목 옆에 회고 표시를 보인다', async () => {
+    const html = await renderArchivePage(createFixtureCatalog());
+    const items = html.match(/<li[\s\S]*?<\/li>/g) ?? [];
+    const retrospectiveItems = items.filter((item) => item.includes('/insights/fixture-retro-'));
+    const technicalItems = items.filter((item) => !item.includes('/insights/fixture-retro-'));
+
+    expect(items).toHaveLength(8);
+    expect(retrospectiveItems).toHaveLength(5);
+    expect(retrospectiveItems.every((item) => item.match(RETROSPECTIVE_BADGE)?.length === 1)).toBe(true);
+    expect(technicalItems.some((item) => item.includes('회고'))).toBe(false);
+    expect(html.indexOf('>2031<')).toBeLessThan(html.indexOf('>2030<'));
+  });
+
+  it('태그 목록의 수에 회고형이 들어간다', async () => {
+    const text = textOf(await renderTagsPage(createFixtureCatalog()));
+
+    expect(text).toMatch(/Fixture Retro 5/);
+    expect(text).toMatch(/Fixture Shared 2/);
+  });
+
+  it('태그별 글 목록은 회고형 항목에만 회고 표시를 보인다', async () => {
+    const html = await renderTagsPage(createFixtureCatalog(), 'Fixture Shared');
+    const cards = html.match(/<a[^>]*href="\/insights\/fixture-[^"]+"[\s\S]*?<\/a>/g) ?? [];
+
+    expect(textOf(html)).toContain('(2개의 게시물)');
+    const [caseCard = '', retrospectiveCard = ''] = cards;
+
+    expect(cards).toHaveLength(2);
+    expect(caseCard).toContain('fixture-case-insight');
+    expect(caseCard.match(RETROSPECTIVE_BADGE)).toBeNull();
+    expect(retrospectiveCard).toContain('fixture-retro-1');
+    expect(retrospectiveCard.match(RETROSPECTIVE_BADGE)).toHaveLength(1);
+  });
+
+  it('실제 데이터의 보관함과 태그에는 회고 표시가 없다', async () => {
+    const archive = renderToStaticMarkup(InsightsArchivePage());
+    const tagged = renderToStaticMarkup(
+      await InsightsTagsPage({ searchParams: Promise.resolve({ tag: 'Architecture' }) })
+    );
+
+    expect(archive.match(/<li/g)).toHaveLength(17);
+    expect(archive.match(RETROSPECTIVE_BADGE)).toBeNull();
+    expect(textOf(tagged)).toContain('(7개의 게시물)');
+    expect(tagged.match(RETROSPECTIVE_BADGE)).toBeNull();
   });
 });

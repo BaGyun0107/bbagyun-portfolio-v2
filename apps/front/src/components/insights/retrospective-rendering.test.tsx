@@ -215,3 +215,124 @@ describe('작업물 상세의 회고 영역', () => {
     expect(openingTags(html, 'a')).toHaveLength(3);
   });
 });
+
+type RetrospectiveContext = {
+  series: { id: string; title: string; summary: string };
+  episode: number;
+  episodeCount: number;
+  periodLabel: string;
+  feature: { slug: string; title: string };
+};
+
+type EpisodeNavigation = { slug: string; title: string; episode?: number } | null;
+
+const EMPTY_CONTEXT: RetrospectiveContext = {
+  series: { id: '', title: '', summary: '' },
+  episode: 0,
+  episodeCount: 0,
+  periodLabel: '',
+  feature: { slug: '', title: '' }
+};
+
+const getContext = (slug: string): RetrospectiveContext =>
+  callCatalogQuery<RetrospectiveContext | null | undefined>('getRetrospectiveContext', slug) ?? EMPTY_CONTEXT;
+
+/** 태그를 걷어 낸 글자만 본다. 표시 문구가 여러 요소로 나뉘어도 읽히는 순서대로 이어진다. */
+const textOf = (html: string): string =>
+  html
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+describe('회고 글의 머리 정보', () => {
+  beforeAll(async () => {
+    await loadComponent('./RetrospectiveHeader.tsx', 'RetrospectiveHeader');
+  });
+
+  const renderHeader = (slug: string, date: string, readTime: string) =>
+    render('RetrospectiveHeader', { context: getContext(slug), date, readTime });
+
+  it('회고 표시·n/N편·회고 대상 시기·쓴 날·읽는 시간을 글자로 보인다', () => {
+    const html = renderHeader('fixture-retro-2', '2031-06-05T00:00:00.000Z', '5 min');
+    const text = textOf(html);
+
+    expect(html).toMatch(/>회고<\//);
+    expect(text).toContain('2/5편');
+    expect(text).toContain('회고 대상 시기 2031.03');
+    expect(text).toContain('쓴 날 2031.06.05');
+    expect(text).toContain('5 min');
+    expect(text.indexOf('회고')).toBeLessThan(text.indexOf('2/5편'));
+    expect(text.indexOf('2/5편')).toBeLessThan(text.indexOf('회고 대상 시기'));
+    expect(text.indexOf('회고 대상 시기')).toBeLessThan(text.indexOf('쓴 날'));
+    expect(text).not.toContain('회고형');
+  });
+
+  it('여러 달 시기는 양쪽 연월로 쓴다', () => {
+    expect(textOf(renderHeader('fixture-retro-3', '2031-06-20T00:00:00.000Z', '3 min'))).toContain(
+      '회고 대상 시기 2031.04 – 2031.05'
+    );
+  });
+
+  it('연재 제목과 연결 작업물 링크를 보인다', () => {
+    const html = renderHeader('fixture-retro-4', '2031-07-01T00:00:00.000Z', '6 min');
+    const links = openingTags(html, 'a');
+
+    expect(textOf(html)).toContain('합성 연재 도전기');
+    expect(links).toHaveLength(1);
+    expect(links[0]).toContain('href="/projects/fixture-project-b"');
+    expect(html).toMatch(/<a[^>]*>작업물: 합성 작업물 나<\/a>/);
+    expectNativeControlsOnly(html);
+  });
+});
+
+describe('연재 안 이전·다음 이동', () => {
+  beforeAll(async () => {
+    await loadComponent('./SeriesEpisodeNavigation.tsx', 'SeriesEpisodeNavigation');
+  });
+
+  const renderNavigation = (prev: EpisodeNavigation, next: EpisodeNavigation) =>
+    render('SeriesEpisodeNavigation', { seriesTitle: '합성 연재 도전기', prev, next });
+
+  const second = { slug: 'fixture-retro-2', title: '합성 2편: 한 달의 기록', episode: 2 };
+  const fourth = { slug: 'fixture-retro-4', title: '합성 4편: 두 번째 작업물로', episode: 4 };
+
+  it('가운데 편은 이름 붙은 nav 안에 이전 편과 다음 편 링크를 편 번호·제목이 들어간 이름으로 보인다', () => {
+    const html = renderNavigation(second, fourth);
+    const links = openingTags(html, 'a');
+
+    expect(openingTags(html, 'nav')).toEqual([expect.stringContaining('aria-label="합성 연재 도전기 연재 이동"')]);
+    expect(links).toHaveLength(2);
+    expect(links[0]).toContain('href="/insights/fixture-retro-2"');
+    expect(links[0]).toContain('aria-label="이전 편: 2편 합성 2편: 한 달의 기록"');
+    expect(links[1]).toContain('href="/insights/fixture-retro-4"');
+    expect(links[1]).toContain('aria-label="다음 편: 4편 합성 4편: 두 번째 작업물로"');
+    expect(textOf(html)).toMatch(/이전 편.*합성 2편: 한 달의 기록.*다음 편.*합성 4편: 두 번째 작업물로/);
+    expect(html).not.toMatch(/이전글|다음글/);
+    expectNativeControlsOnly(html);
+  });
+
+  it.each([
+    ['첫 편', null, second, '다음 편', '이전 편'],
+    ['마지막 편', fourth, null, '이전 편', '다음 편']
+  ])('%s은 없는 방향의 링크와 자리 채움 요소를 만들지 않는다', (_label, prev, next, shown, hidden) => {
+    const html = renderNavigation(prev, next);
+    const navChildren = html.replace(/^<nav[^>]*>/, '').replace(/<\/nav>$/, '');
+
+    expect(openingTags(html, 'a')).toHaveLength(1);
+    expect(html).toContain(shown);
+    expect(html).not.toContain(hidden);
+    expect(navChildren).toMatch(/^<a[\s\S]*<\/a>$/);
+    expect(navChildren).not.toMatch(/<(div|span)[^>]*><\/\1>/);
+  });
+
+  it('앞·뒤 편이 모두 없으면 아무것도 그리지 않는다', () => {
+    expect(renderNavigation(null, null)).toBe('');
+  });
+
+  it('긴 제목이 줄바꿈되도록 링크가 줄어들 수 있다', () => {
+    const html = renderNavigation({ slug: 'fixture-retro-3', title: FIXTURE_LONG_TITLE, episode: 3 }, null);
+
+    expect(openingTags(html, 'a')[0]).toContain('min-w-0');
+    expect(html).toMatch(/\[overflow-wrap:anywhere\][^>]*>[^<]*띄어쓰기없이/);
+  });
+});

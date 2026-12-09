@@ -6,6 +6,7 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { InlineMarkdown } from '@/components/ui/InlineMarkdown';
 import { getInsightTags, getInsightsByTag } from '@/data/portfolio';
+import { RETROSPECTIVE_BADGE_LABEL } from '@/data/portfolio/insight-editorial-labels';
 
 function getInitialChar(str: string) {
   const code = str.charCodeAt(0);
@@ -129,6 +130,7 @@ export default async function InsightsTagsPage(props: { searchParams: Promise<{ 
                               {insight.readTime}
                             </span>
                           </div>
+                          {insight.retrospective ? <Badge variant='outline'>{RETROSPECTIVE_BADGE_LABEL}</Badge> : null}
                           <h3 className='text-2xl font-bold group-hover:text-primary transition-colors flex items-center gap-2'>
                             {insight.title}
                           </h3>

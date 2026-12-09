@@ -1,6 +1,8 @@
 import Link from 'next/link';
 
+import { Badge } from '@/components/ui/badge';
 import { getInsightArchive } from '@/data/portfolio';
+import { RETROSPECTIVE_BADGE_LABEL } from '@/data/portfolio/insight-editorial-labels';
 
 export default function InsightsArchivePage() {
   const archives = getInsightArchive();
@@ -36,6 +38,7 @@ export default function InsightsArchivePage() {
                     >
                       {insight.title}
                     </Link>
+                    {insight.isRetrospective ? <Badge variant='outline'>{RETROSPECTIVE_BADGE_LABEL}</Badge> : null}
                   </li>
                 );
               })}

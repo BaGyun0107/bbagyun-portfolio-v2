@@ -135,3 +135,10 @@ export const formatRetrospectivePeriod = ({ start, end }: { start: string; end: 
 
   return start === end ? toLabel(start) : `${toLabel(start)} – ${toLabel(end)}`;
 };
+
+/**
+ * 쓴 날을 `YYYY.MM.DD`로 쓴다.
+ * 쓴 날은 UTC 자정으로 적으므로 보는 곳의 시간대에 따라 하루가 밀리지 않게 UTC로 읽는다.
+ */
+export const formatRetrospectiveWrittenDate = (date: Date | string): string =>
+  new Date(date).toISOString().slice(0, 10).replace(/-/g, '.');

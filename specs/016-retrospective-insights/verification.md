@@ -142,3 +142,21 @@ pnpm --dir apps/front exec vitest run \
 - GREEN: T015 `getFeatureRetrospectives`·`ProjectRetrospectives`, T016 작업물 페이지 본문 열 끝.
   같은 명령 `90 passed (90)`, 전체 `vitest run` 11 파일 533 통과, `tsc --noEmit` 오류 0건.
 - T016 검사: `project-detail-rendering.test.tsx`는 수정 없이 통과(`git diff --stat` 출력 없음).
+
+### Phase 6 — US3 회고 글의 머리 정보와 연재 이동 (T017 → T018 → T019 → T020)
+
+- RED (T017): 세 파일 `30 failed | 94 passed (124)`.
+  - `catalog의 getRetrospectiveContext가 아직 구현되지 않았습니다.`(편 위치 조회와 머리 정보 렌더링).
+  - `SeriesEpisodeNavigation 컴포넌트가 아직 구현되지 않았습니다.`(연재 이동 렌더링).
+  - 회고형 이전·다음이 `{ prev: null, next: null }`, 회고 slug 조회가 `null`, 경로 slug·보관함·태그 수에
+    회고형이 빠져 있다.
+  - 회고 상세 페이지 조합은 `NEXT_HTTP_ERROR_FALLBACK;404`(회고 slug를 찾지 못함), 보관함 항목 3개(기대 8개),
+    태그 `Fixture Retro 5` 없음, `(2개의 게시물)` 없음.
+  - 처음부터 통과한 가드: 기존 유형 상세 2건(사례형, 유형 없는 글), 실제 보관함·태그에 `회고` 표시 없음.
+- GREEN: T018 `getRetrospectiveContext`·회고형 이전·다음·회고형을 포함하는 slug 조회·경로·보관함·태그,
+  T019 `RetrospectiveHeader`·`SeriesEpisodeNavigation`과 상세 페이지, T020 보관함·태그 페이지의 `회고` 표시.
+  같은 명령 `124 passed (124)`, 전체 `vitest run` 11 파일 567 통과, `tsc --noEmit` 오류 0건.
+- 보존: T007 (a) 보존 단언 7건이 그대로 통과한다. `insight-editorial-quality.test.ts`와
+  `content-quality.test.ts`는 수정 없이 통과했고 `git diff --stat` 출력이 없다.
+- 구현 메모: 회고형 이전·다음 결과에는 편 번호가 함께 들어간다(`InsightNavigationDto.episode`, 선택 필드).
+  이동 링크의 접근 가능한 이름에 편 번호를 넣기 위해서다. 쓴 날은 UTC 기준 `YYYY.MM.DD`로 쓴다.

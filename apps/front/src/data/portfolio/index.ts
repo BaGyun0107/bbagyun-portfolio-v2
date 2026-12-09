@@ -219,7 +219,13 @@ export const {
   getInsightTags,
   getInsightNavigation,
   getInsightSeriesOverviews,
-  getFeatureRetrospectives
+  getFeatureRetrospectives,
+  getRetrospectiveContext
 } = INSIGHT_CATALOG;
 
-export type { FeatureRetrospectiveGroup, InsightSeriesOverview, RetrospectiveEpisodeSummary } from './insight-catalog';
+export type {
+  FeatureRetrospectiveGroup,
+  InsightSeriesOverview,
+  RetrospectiveContext,
+  RetrospectiveEpisodeSummary
+} from './insight-catalog';

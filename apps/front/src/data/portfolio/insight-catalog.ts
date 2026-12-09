@@ -40,6 +40,15 @@ export type InsightSeriesOverview = InsightSeriesDto & {
   episodes: RetrospectiveEpisodeSummary[];
 };
 
+export type RetrospectiveContext = {
+  series: InsightSeriesDto;
+  episode: number;
+  /** 그 연재의 공개 편 수. 아직 싣지 않은 편은 세지 않는다 */
+  episodeCount: number;
+  periodLabel: string;
+  feature: Pick<FeatureDto, 'slug' | 'title'>;
+};
+
 export type FeatureRetrospectiveGroup = {
   series: InsightSeriesDto;
   /** 한 작업물에 연결된 편만, 편 번호 오름차순 */
@@ -108,16 +117,25 @@ export const createInsightCatalog = ({
   const getSeriesEpisodes = (seriesId: string): RetrospectiveEpisodeSummary[] =>
     episodes.filter((episode) => episode.seriesId === seriesId).map(({ summary }) => summary);
 
+  // 보관함과 태그는 두 종류를 함께 보인다. 안정 정렬이라 회고가 없으면 기술 글의 기존 순서 그대로다.
+  const everyInsight = [...technical, ...retrospectives].sort(
+    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
+  );
+
   const getAllInsights = (): InsightDto[] => technical;
 
   const getInsightBySlug = (slug: string): InsightDto | null =>
-    technical.find((insight) => insight.slug === slug) ?? null;
+    everyInsight.find((insight) => insight.slug === slug) ?? null;
 
-  const getInsightRouteSlugs = (): readonly string[] => [...technical.map(({ slug }) => slug), ...Object.keys(aliases)];
+  const getInsightRouteSlugs = (): readonly string[] => [
+    ...technical.map(({ slug }) => slug),
+    ...retrospectives.map(({ slug }) => slug),
+    ...Object.keys(aliases)
+  ];
 
   const getInsightArchive = (): InsightArchiveDto[] => {
     const groups = new Map<string, InsightDto[]>();
-    for (const insight of technical) {
+    for (const insight of everyInsight) {
       const year = new Date(insight.date).getFullYear().toString();
       groups.set(year, [...(groups.get(year) ?? []), insight]);
     }
@@ -132,16 +150,16 @@ export const createInsightCatalog = ({
           title: insight.title,
           date: insight.date,
           tags: insight.tags,
-          isRetrospective: false
+          isRetrospective: Boolean(insight.retrospective)
         }))
       }));
   };
 
-  const getInsightsByTag = (tag: string): InsightDto[] => technical.filter((insight) => insight.tags.includes(tag));
+  const getInsightsByTag = (tag: string): InsightDto[] => everyInsight.filter((insight) => insight.tags.includes(tag));
 
   const getInsightTags = (): InsightTagDto[] => {
     const counts = new Map<string, number>();
-    for (const insight of technical) {
+    for (const insight of everyInsight) {
       for (const tag of insight.tags) counts.set(tag, (counts.get(tag) ?? 0) + 1);
     }
 
@@ -150,7 +168,22 @@ export const createInsightCatalog = ({
       .sort((a, b) => b.count - a.count);
   };
 
+  /**
+   * 기술 글은 쓴 날 순서의 바로 옆 기술 글을, 회고형은 같은 연재의 바로 앞·뒤 편만 가리킨다.
+   * 회고형의 결과에는 편 번호가 함께 들어간다.
+   */
   const getInsightNavigation = (slug: string): InsightNavigation => {
+    const current = episodes.find(({ summary }) => summary.slug === slug);
+    if (current) {
+      const findEpisode = (episode: number): InsightNavigationDto | null => {
+        const neighbor = getSeriesEpisodes(current.seriesId).find((candidate) => candidate.episode === episode);
+
+        return neighbor ? { slug: neighbor.slug, title: neighbor.title, episode: neighbor.episode } : null;
+      };
+
+      return { prev: findEpisode(current.summary.episode - 1), next: findEpisode(current.summary.episode + 1) };
+    }
+
     const index = technical.findIndex((insight) => insight.slug === slug);
     if (index === -1) return { prev: null, next: null };
 
@@ -189,6 +222,21 @@ export const createInsightCatalog = ({
       return featureEpisodes.length > 0 ? [{ series: entry, episodes: featureEpisodes }] : [];
     });
 
+  /** 회고형 글이 연재의 몇 번째 편인지 돌려준다. 회고형이 아니면 `null`이다. */
+  const getRetrospectiveContext = (slug: string): RetrospectiveContext | null => {
+    const current = episodes.find(({ summary }) => summary.slug === slug);
+    const currentSeries = series.find(({ id }) => id === current?.seriesId);
+    if (!current || !currentSeries) return null;
+
+    return {
+      series: currentSeries,
+      episode: current.summary.episode,
+      episodeCount: getSeriesEpisodes(current.seriesId).length,
+      periodLabel: current.summary.periodLabel,
+      feature: current.summary.feature
+    };
+  };
+
   return {
     getAllInsights,
     getInsightBySlug,
@@ -198,6 +246,7 @@ export const createInsightCatalog = ({
     getInsightTags,
     getInsightNavigation,
     getInsightSeriesOverviews,
-    getFeatureRetrospectives
+    getFeatureRetrospectives,
+    getRetrospectiveContext
   };
 };
