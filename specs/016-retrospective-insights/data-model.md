@@ -88,7 +88,8 @@ interface InsightDto {
 | `conflicting-study-source` | `studySlug`가 있다 | FR-009 |
 | `retrospective-has-editorial` | `editorial`(독립 유지 이유, `visualAssessment` 포함)이 있다 | FR-009, FR-029a |
 | `retrospective-has-visual` | 구조화 도식 `visual`이 있다 | FR-029a |
-| `duplicate-series-id` / `series-missing-text` | 연재 `id`가 겹치거나 `id`·`title`·`summary`가 비었다 | FR-011 |
+| `duplicate-series-id` / `series-missing-text` | 연재 `id`가 겹치거나 `id`·`title`·`summary`가 비었다. `id`가 비었으면 `series-missing-text:#<배열 위치>` | FR-011 |
+| `invalid-series-id` | 연재 `id`가 영문 소문자·숫자·하이픈이 아니다(§1.2, 구현 때 더함) | FR-011 |
 | `unknown-series` | `seriesId`가 연재 배열에 없다 | FR-010, SC-007 |
 | `invalid-episode-number` | `episode`가 1 이상의 정수가 아니다 | FR-010 |
 | `series-episode-duplicate` / `series-episode-gap` | 한 연재 안에서 편 번호가 겹치거나 1부터 이어지지 않는다 | FR-011 |
@@ -106,6 +107,8 @@ interface InsightDto {
 | `raw-html-image` | 본문에 HTML `<img`가 있다 | FR-026, FR-027 |
 
 편 번호가 쓴 날 순서와 달라도 오류가 아니다(spec Edge Cases). 편이 없는 연재도 오류가 아니다(R4).
+잘못된 편 번호가 보고된 연재는 그 편 때문에 생긴 빈틈·중복을 다시 보고하지 않는다. 입력은 객체 하나로
+받는다(`{ retrospectives, series, featureSlugs, takenInsightSlugs, imageFileExists? }`).
 기존 `validateInsightEditorial`과 `validateMigratedInsightSet`은 고치지 않고, 회고 배열을 입력으로 받지
 않는다(FR-031의 별도 집합).
 
@@ -117,6 +120,7 @@ createInsightCatalog(input: {
   retrospectives: InsightDto[]; // retrospective가 채워진 DTO
   series: InsightSeriesDto[];
   features: Pick<FeatureDto, 'slug' | 'title'>[];
+  aliases?: Readonly<Record<string, string>>; // 정적 경로 slug에만 쓴다(구현 때 더함)
 }): InsightCatalog
 ```
 

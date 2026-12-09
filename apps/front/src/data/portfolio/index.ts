@@ -1,13 +1,15 @@
 import { getFeatureDetailBySlug, validateFeatureDetail } from './feature-details';
 import { REAL_FEATURES } from './features';
+import { createInsightCatalog, retrospectiveSeedToDto } from './insight-catalog';
 import { REAL_INSIGHTS } from './insights';
+import { REAL_INSIGHT_SERIES, REAL_RETROSPECTIVES } from './retrospectives';
 import { REAL_STUDIES } from './studies';
 
 import type { SeedFeature } from './features';
 import type { SeedInsight } from './insights';
 import type { SeedStudy } from './studies';
 import type { FeatureDto } from './types/feature.dto';
-import type { InsightArchiveDto, InsightDto, InsightNavigationDto, InsightTagDto } from './types/insight.dto';
+import type { InsightDto } from './types/insight.dto';
 import type { StudyCategory, StudyDto, StudyStatus } from './types/study.dto';
 
 export type { FeatureDto, FeatureCategory, FeatureStatus } from './types/feature.dto';
@@ -190,11 +192,6 @@ export const validateInsightAliases = (
 
 export const resolveInsightAlias = (slug: string): string | null => INSIGHT_ALIASES[slug] ?? null;
 
-export const getInsightRouteSlugs = (): readonly string[] => [
-  ...INSIGHTS.map(({ slug }) => slug),
-  ...Object.keys(INSIGHT_ALIASES)
-];
-
 export const getAllFeatures = (): FeatureDto[] => FEATURES;
 
 export const getFeatureBySlug = (slug: string): FeatureDto | null => FEATURES.find((f) => f.slug === slug) ?? null;
@@ -205,54 +202,20 @@ export const getAllStudies = (): StudyDto[] => STUDIES;
 
 export const getStudyBySlug = (slug: string): StudyDto | null => STUDIES.find((s) => s.slug === slug) ?? null;
 
-export const getAllInsights = (): InsightDto[] => INSIGHTS;
+const INSIGHT_CATALOG = createInsightCatalog({
+  technical: INSIGHTS,
+  retrospectives: REAL_RETROSPECTIVES.map((seed) => retrospectiveSeedToDto(seed, BUILD_TIME)),
+  series: REAL_INSIGHT_SERIES,
+  features: FEATURES,
+  aliases: INSIGHT_ALIASES
+});
 
-export const getInsightBySlug = (slug: string): InsightDto | null => INSIGHTS.find((i) => i.slug === slug) ?? null;
-
-export const getInsightArchive = (): InsightArchiveDto[] => {
-  const groups = new Map<string, InsightDto[]>();
-  for (const insight of INSIGHTS) {
-    const year = new Date(insight.date).getFullYear().toString();
-    if (!groups.has(year)) groups.set(year, []);
-    groups.get(year)!.push(insight);
-  }
-  return Array.from(groups.entries())
-    .sort((a, b) => Number(b[0]) - Number(a[0]))
-    .map(([year, items]) => ({
-      year,
-      insights: items.map((i) => ({
-        id: i.id,
-        slug: i.slug,
-        title: i.title,
-        date: i.date,
-        tags: i.tags,
-        isRetrospective: false
-      }))
-    }));
-};
-
-export const getInsightsByTag = (tag: string): InsightDto[] => INSIGHTS.filter((i) => i.tags.includes(tag));
-
-export const getInsightTags = (): InsightTagDto[] => {
-  const counts = new Map<string, number>();
-  for (const insight of INSIGHTS) {
-    for (const tag of insight.tags) {
-      counts.set(tag, (counts.get(tag) ?? 0) + 1);
-    }
-  }
-  return Array.from(counts.entries())
-    .map(([tag, count]) => ({ tag, count }))
-    .sort((a, b) => b.count - a.count);
-};
-
-export const getInsightNavigation = (
-  slug: string
-): { prev: InsightNavigationDto | null; next: InsightNavigationDto | null } => {
-  const idx = INSIGHTS.findIndex((i) => i.slug === slug);
-  if (idx === -1) return { prev: null, next: null };
-  const toNav = (i: InsightDto): InsightNavigationDto => ({ slug: i.slug, title: i.title });
-  return {
-    prev: idx < INSIGHTS.length - 1 ? toNav(INSIGHTS[idx + 1]) : null,
-    next: idx > 0 ? toNav(INSIGHTS[idx - 1]) : null
-  };
-};
+export const {
+  getAllInsights,
+  getInsightBySlug,
+  getInsightRouteSlugs,
+  getInsightArchive,
+  getInsightsByTag,
+  getInsightTags,
+  getInsightNavigation
+} = INSIGHT_CATALOG;

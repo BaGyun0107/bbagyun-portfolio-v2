@@ -4,12 +4,93 @@ import { fileURLToPath } from 'node:url';
 
 import { beforeAll, describe, expect, it } from 'vitest';
 
+import {
+  FIXTURE_FEATURES,
+  FIXTURE_RETROSPECTIVES,
+  FIXTURE_SERIES,
+  FIXTURE_SERIES_ID,
+  FIXTURE_TECHNICAL_INSIGHTS,
+  FIXTURE_TIMESTAMP
+} from './__fixtures__/retrospective-fixtures';
 import * as labels from './insight-editorial-labels';
+
+import * as portfolio from './index';
+
+import type { InsightArchiveDto, InsightDto, InsightNavigationDto, InsightSeriesDto, InsightTagDto } from './index';
 
 type SeedModule = {
   REAL_INSIGHT_SERIES: unknown[];
   REAL_RETROSPECTIVES: unknown[];
 };
+
+type RetrospectiveCandidate = Record<string, unknown> & { slug: string };
+
+type SeriesCandidate = { id?: unknown; title?: unknown; summary?: unknown };
+
+type ValidationInput = {
+  retrospectives: readonly RetrospectiveCandidate[];
+  series: readonly SeriesCandidate[];
+  featureSlugs: ReadonlySet<string>;
+  takenInsightSlugs: ReadonlySet<string>;
+  imageFileExists?: (src: string) => boolean;
+};
+
+type RetrospectiveModule = {
+  validateRetrospectiveSet: (input: ValidationInput) => string[];
+  formatRetrospectivePeriod: (period: { start: string; end: string }) => string;
+};
+
+type FixtureCatalog = {
+  getAllInsights: () => InsightDto[];
+  getInsightBySlug: (slug: string) => InsightDto | null;
+  getInsightRouteSlugs: () => readonly string[];
+  getInsightArchive: () => InsightArchiveDto[];
+  getInsightsByTag: (tag: string) => InsightDto[];
+  getInsightTags: () => InsightTagDto[];
+  getInsightNavigation: (slug: string) => { prev: InsightNavigationDto | null; next: InsightNavigationDto | null };
+};
+
+type CatalogModule = {
+  createInsightCatalog: (input: {
+    technical: InsightDto[];
+    retrospectives: InsightDto[];
+    series: InsightSeriesDto[];
+    features: { slug: string; title: string }[];
+    aliases?: Readonly<Record<string, string>>;
+  }) => FixtureCatalog;
+  retrospectiveSeedToDto: (seed: (typeof FIXTURE_RETROSPECTIVES)[number], timestamp: string) => InsightDto;
+};
+
+const REAL_TECHNICAL_SLUGS = [
+  'config-driven-architecture-react',
+  'context-api-encapsulation-and-router-level-isolation',
+  'json-outbox-pattern-for-settlement',
+  'socketio-realtime-architecture-and-reliability',
+  'jenkins-retirement-and-github-actions-migration',
+  'codi-harness-dx-platform-design',
+  'vercel-team-plan-bypass-and-serverless-cost-analysis',
+  'infisical-centralized-secrets-and-spof-defense',
+  'cloudflare-tunnel-zero-trust-cicd-and-troubleshooting',
+  'ai-vibe-coding',
+  'nestjs-middleware-vs-guard-tradeoff',
+  'nextjs-nestjs-domain-separation-and-bff',
+  'https-and-plaintext-password-transmission',
+  'logging-decoupling-and-buffering-in-external-api-systems',
+  'optimizing-770k-text-search-in-rdbms',
+  'spa-api-key-exposure-and-bff-architecture',
+  'sso-authentication-and-soft-fk'
+];
+
+const REAL_ALIAS_SLUG = 'enterprise-bff-architecture-and-cors';
+
+const REAL_TOP_TAG_COUNTS = [
+  ['Architecture', 7],
+  ['Backend', 7],
+  ['DevOps', 5],
+  ['GitHub Actions', 4],
+  ['Security', 4],
+  ['Authentication', 4]
+];
 
 const loadOptionalModule = async <T>(relativePath: string): Promise<T | null> => {
   const moduleUrl = new URL(relativePath, import.meta.url);
@@ -29,10 +110,59 @@ const listProductionSources = (directory: string): string[] =>
   });
 
 let seedModule: SeedModule | null = null;
+let retrospectiveModule: RetrospectiveModule | null = null;
+let catalogModule: CatalogModule | null = null;
 
 beforeAll(async () => {
   seedModule = await loadOptionalModule<SeedModule>('./retrospectives.ts');
+  retrospectiveModule = await loadOptionalModule<RetrospectiveModule>('./insight-retrospective.ts');
+  catalogModule = await loadOptionalModule<CatalogModule>('./insight-catalog.ts');
 });
+
+const fixtureFeatureSlugs = new Set(FIXTURE_FEATURES.map(({ slug }) => slug));
+const fixtureTechnicalSlugs = new Set(FIXTURE_TECHNICAL_INSIGHTS.map(({ slug }) => slug));
+
+const validate = (overrides: Partial<ValidationInput> = {}): string[] => {
+  const validator = retrospectiveModule?.validateRetrospectiveSet;
+  expect(validator, '회고 집합 검사 함수가 아직 구현되지 않았습니다.').toEqual(expect.any(Function));
+  if (!validator) return ['validator-missing'];
+
+  return validator({
+    retrospectives: FIXTURE_RETROSPECTIVES,
+    series: FIXTURE_SERIES,
+    featureSlugs: fixtureFeatureSlugs,
+    takenInsightSlugs: fixtureTechnicalSlugs,
+    ...overrides
+  });
+};
+
+/** 통과하는 고정 회고에서 한 편만 바꾼 집합을 만든다. */
+const withChangedEpisode = (
+  slug: string,
+  change: (retrospective: (typeof FIXTURE_RETROSPECTIVES)[number]) => RetrospectiveCandidate
+): RetrospectiveCandidate[] =>
+  FIXTURE_RETROSPECTIVES.map((retrospective) => (retrospective.slug === slug ? change(retrospective) : retrospective));
+
+const withChangedMetadata = (slug: string, metadata: Record<string, unknown>): RetrospectiveCandidate[] =>
+  withChangedEpisode(slug, (retrospective) => ({
+    ...retrospective,
+    retrospective: { ...retrospective.retrospective, ...metadata }
+  }));
+
+const createFixtureCatalog = (): FixtureCatalog | null => {
+  const loadedModule = catalogModule;
+  expect(loadedModule?.createInsightCatalog, 'catalog factory가 아직 구현되지 않았습니다.').toEqual(
+    expect.any(Function)
+  );
+  if (!loadedModule) return null;
+
+  return loadedModule.createInsightCatalog({
+    technical: FIXTURE_TECHNICAL_INSIGHTS,
+    retrospectives: FIXTURE_RETROSPECTIVES.map((seed) => loadedModule.retrospectiveSeedToDto(seed, FIXTURE_TIMESTAMP)),
+    series: FIXTURE_SERIES,
+    features: FIXTURE_FEATURES
+  });
+};
 
 describe('인사이트 세 유형 계약', () => {
   it('유형 label은 사례형·탐구형·회고형 정확히 세 개다', () => {
@@ -59,5 +189,298 @@ describe('인사이트 세 유형 계약', () => {
     );
 
     expect(offenders).toEqual([]);
+  });
+});
+
+describe('기존 인사이트 보존', () => {
+  it('getAllInsights()는 기존 17편을 같은 순서로 돌려준다', () => {
+    expect(portfolio.getAllInsights().map(({ slug }) => slug)).toEqual(REAL_TECHNICAL_SLUGS);
+  });
+
+  it('홈이 쓰는 갯수와 최근 세 편이 그대로다', () => {
+    const insights = portfolio.getAllInsights();
+
+    expect(insights).toHaveLength(17);
+    expect(insights.slice(0, 3).map(({ slug }) => slug)).toEqual(REAL_TECHNICAL_SLUGS.slice(0, 3));
+  });
+
+  it('정적 경로 slug는 17편과 별칭 하나다', () => {
+    expect(portfolio.getInsightRouteSlugs()).toEqual([...REAL_TECHNICAL_SLUGS, REAL_ALIAS_SLUG]);
+  });
+
+  it('보관함은 2026년 한 묶음에 17편을 같은 순서로 담는다', () => {
+    expect(portfolio.getInsightArchive().map(({ year, insights }) => [year, insights.map(({ slug }) => slug)])).toEqual(
+      [['2026', REAL_TECHNICAL_SLUGS]]
+    );
+  });
+
+  it('태그 수와 태그별 글이 그대로다', () => {
+    const tags = portfolio.getInsightTags();
+
+    expect(tags).toHaveLength(45);
+    expect(tags.slice(0, 6).map(({ tag, count }) => [tag, count])).toEqual(REAL_TOP_TAG_COUNTS);
+    expect(tags.reduce((total, { count }) => total + count, 0)).toBe(
+      portfolio.getAllInsights().reduce((total, { tags: insightTags }) => total + insightTags.length, 0)
+    );
+    expect(portfolio.getInsightsByTag('Authentication').map(({ slug }) => slug)).toEqual(
+      REAL_TECHNICAL_SLUGS.filter((slug) => portfolio.getInsightBySlug(slug)?.tags.includes('Authentication'))
+    );
+  });
+
+  it('이전·다음은 쓴 날 순서의 바로 옆 글을 가리킨다', () => {
+    const insights = portfolio.getAllInsights();
+    const toNavigation = (insight: InsightDto | undefined) =>
+      insight ? { slug: insight.slug, title: insight.title } : null;
+
+    REAL_TECHNICAL_SLUGS.forEach((slug, index) => {
+      expect(portfolio.getInsightNavigation(slug), slug).toEqual({
+        prev: toNavigation(insights[index + 1]),
+        next: toNavigation(insights[index - 1])
+      });
+    });
+    expect(portfolio.getInsightNavigation('missing-insight')).toEqual({ prev: null, next: null });
+  });
+
+  it('기존 17편의 DTO에는 회고 metadata 키가 없다', () => {
+    expect(portfolio.getAllInsights().filter((insight) => 'retrospective' in insight)).toEqual([]);
+  });
+
+  it('실제 회고 집합은 검사를 통과한다', () => {
+    expect(seedModule, '회고 seed 모듈이 아직 없습니다.').not.toBeNull();
+
+    expect(
+      validate({
+        retrospectives: (seedModule?.REAL_RETROSPECTIVES ?? []) as RetrospectiveCandidate[],
+        series: (seedModule?.REAL_INSIGHT_SERIES ?? []) as SeriesCandidate[],
+        featureSlugs: new Set(portfolio.getAllFeatures().map(({ slug }) => slug)),
+        takenInsightSlugs: new Set([...REAL_TECHNICAL_SLUGS, ...Object.keys(portfolio.INSIGHT_ALIASES)])
+      })
+    ).toEqual([]);
+  });
+});
+
+describe('고정 catalog의 기술 글 조회', () => {
+  it('getAllInsights()는 회고형을 빼고 기술 글만 돌려준다', () => {
+    const catalog = createFixtureCatalog();
+
+    expect(catalog?.getAllInsights().map(({ slug }) => slug)).toEqual([
+      'fixture-case-insight',
+      'fixture-exploration-insight',
+      'fixture-legacy-insight'
+    ]);
+  });
+
+  it('기술 글의 이전·다음은 사이에 쓰인 회고형을 건너뛴다', () => {
+    const catalog = createFixtureCatalog();
+
+    expect(catalog?.getInsightNavigation('fixture-case-insight')).toEqual({
+      prev: { slug: 'fixture-exploration-insight', title: '합성 탐구형 글' },
+      next: null
+    });
+    expect(catalog?.getInsightNavigation('fixture-exploration-insight')).toEqual({
+      prev: { slug: 'fixture-legacy-insight', title: '합성 예전 글' },
+      next: { slug: 'fixture-case-insight', title: '합성 사례형 글' }
+    });
+  });
+});
+
+describe('회고 집합 검사: 연결·연재·시기', () => {
+  it('고정 회고 집합은 통과한다', () => {
+    expect(validate()).toEqual([]);
+  });
+
+  it('편 번호가 쓴 날 순서와 달라도 통과한다', () => {
+    const byEpisode = [...FIXTURE_RETROSPECTIVES].sort((a, b) => a.retrospective.episode - b.retrospective.episode);
+    const byDate = [...FIXTURE_RETROSPECTIVES].sort((a, b) => a.date.getTime() - b.date.getTime());
+
+    expect(byEpisode.map(({ slug }) => slug)).not.toEqual(byDate.map(({ slug }) => slug));
+    expect(validate()).toEqual([]);
+  });
+
+  it('편이 없는 연재만 있어도 통과한다', () => {
+    expect(validate({ retrospectives: [] })).toEqual([]);
+  });
+
+  it('duplicate-insight-slug: slug가 다른 회고와 겹친다', () => {
+    expect(
+      validate({
+        retrospectives: withChangedEpisode('fixture-retro-2', (retrospective) => ({
+          ...retrospective,
+          slug: 'fixture-retro-1'
+        }))
+      })
+    ).toEqual(['duplicate-insight-slug:fixture-retro-1']);
+  });
+
+  it('duplicate-insight-slug: slug가 기존 인사이트와 겹친다', () => {
+    expect(
+      validate({
+        retrospectives: withChangedEpisode('fixture-retro-4', (retrospective) => ({
+          ...retrospective,
+          slug: 'fixture-case-insight'
+        }))
+      })
+    ).toEqual(['duplicate-insight-slug:fixture-case-insight']);
+  });
+
+  it('duplicate-insight-slug: slug가 별칭과 겹친다', () => {
+    expect(
+      validate({
+        retrospectives: withChangedEpisode('fixture-retro-4', (retrospective) => ({
+          ...retrospective,
+          slug: 'fixture-alias'
+        })),
+        takenInsightSlugs: new Set([...fixtureTechnicalSlugs, 'fixture-alias'])
+      })
+    ).toEqual(['duplicate-insight-slug:fixture-alias']);
+  });
+
+  it.each([[undefined], [''], [null]])('missing-feature-source: featureSlug가 %s', (featureSlug) => {
+    expect(
+      validate({
+        retrospectives: withChangedEpisode('fixture-retro-1', (retrospective) => ({ ...retrospective, featureSlug }))
+      })
+    ).toEqual(['missing-feature-source:fixture-retro-1']);
+  });
+
+  it('unknown-feature-source: 데이터에 없는 작업물을 가리킨다', () => {
+    expect(
+      validate({
+        retrospectives: withChangedEpisode('fixture-retro-1', (retrospective) => ({
+          ...retrospective,
+          featureSlug: 'fixture-project-missing'
+        }))
+      })
+    ).toEqual(['unknown-feature-source:fixture-retro-1']);
+  });
+
+  it.each([
+    ['conflicting-study-source', { studySlug: 'fixture-study' }],
+    ['retrospective-has-editorial', { editorial: { type: 'technical-exploration', independentReason: '합성 이유' } }],
+    [
+      'retrospective-has-editorial',
+      { editorial: { type: 'project-case', visualAssessment: { decision: 'not-needed', rationale: '합성' } } }
+    ],
+    ['retrospective-has-visual', { visual: { id: 'fixture-visual', variant: 'data-flow', nodes: [], edges: [] } }]
+  ])('%s: 회고형이 가질 수 없는 필드가 섞여 들어온다', (code, forbidden) => {
+    expect(
+      validate({
+        retrospectives: withChangedEpisode('fixture-retro-5', (retrospective) => ({ ...retrospective, ...forbidden }))
+      })
+    ).toEqual([`${code}:fixture-retro-5`]);
+  });
+
+  it('duplicate-series-id: 연재 id가 겹친다', () => {
+    expect(validate({ series: [...FIXTURE_SERIES, { ...FIXTURE_SERIES[0], title: '겹친 합성 연재' }] })).toEqual([
+      `duplicate-series-id:${FIXTURE_SERIES_ID}`
+    ]);
+  });
+
+  it.each([
+    ['title', 'series-missing-text:fixture-empty-series'],
+    ['summary', 'series-missing-text:fixture-empty-series'],
+    ['id', 'series-missing-text:#2']
+  ])('series-missing-text: 연재의 %s가 비었다', (field, expected) => {
+    expect(validate({ series: [FIXTURE_SERIES[0], { ...FIXTURE_SERIES[1], [field]: '  ' }] })).toEqual([expected]);
+  });
+
+  it('invalid-series-id: 연재 id가 영문 소문자·숫자·하이픈이 아니다', () => {
+    expect(validate({ series: [FIXTURE_SERIES[0], { ...FIXTURE_SERIES[1], id: 'Fixture_Series' }] })).toEqual([
+      'invalid-series-id:Fixture_Series'
+    ]);
+  });
+
+  it.each([['fixture-series-missing'], [undefined]])('unknown-series: seriesId가 %s', (seriesId) => {
+    expect(validate({ retrospectives: withChangedMetadata('fixture-retro-5', { seriesId }) })).toEqual([
+      'unknown-series:fixture-retro-5'
+    ]);
+  });
+
+  it.each([[0], [-1], [1.5], ['2'], [Number.NaN], [undefined]])('invalid-episode-number: 편 번호가 %s', (episode) => {
+    expect(validate({ retrospectives: withChangedMetadata('fixture-retro-3', { episode }) })).toEqual([
+      'invalid-episode-number:fixture-retro-3'
+    ]);
+  });
+
+  it('series-episode-duplicate: 한 연재 안에서 편 번호가 겹친다', () => {
+    expect(validate({ retrospectives: withChangedMetadata('fixture-retro-5', { episode: 4 }) })).toEqual([
+      `series-episode-duplicate:${FIXTURE_SERIES_ID}`
+    ]);
+  });
+
+  it.each([
+    ['가운데 편이 빠진다', 'fixture-retro-3'],
+    ['1편 없이 시작한다', 'fixture-retro-1']
+  ])('series-episode-gap: %s', (_label, removedSlug) => {
+    expect(validate({ retrospectives: FIXTURE_RETROSPECTIVES.filter(({ slug }) => slug !== removedSlug) })).toEqual([
+      `series-episode-gap:${FIXTURE_SERIES_ID}`
+    ]);
+  });
+
+  it.each([
+    [{ start: '2031-13', end: '2031-13' }],
+    [{ start: '2031-00', end: '2031-04' }],
+    [{ start: '2031-4', end: '2031-05' }],
+    [{ start: '2031.04', end: '2031.05' }],
+    [{ start: '2031-04' }],
+    [undefined]
+  ])('invalid-period-format: 시기가 %j', (period) => {
+    expect(validate({ retrospectives: withChangedMetadata('fixture-retro-3', { period }) })).toEqual([
+      'invalid-period-format:fixture-retro-3'
+    ]);
+  });
+
+  it('period-start-after-end: 시작이 끝보다 늦다', () => {
+    expect(
+      validate({
+        retrospectives: withChangedMetadata('fixture-retro-3', { period: { start: '2031-05', end: '2031-04' } })
+      })
+    ).toEqual(['period-start-after-end:fixture-retro-3']);
+  });
+
+  it('period-end-after-written-date: 끝이 쓴 날의 연월보다 늦다', () => {
+    expect(
+      validate({
+        retrospectives: withChangedMetadata('fixture-retro-3', { period: { start: '2031-04', end: '2031-07' } })
+      })
+    ).toEqual(['period-end-after-written-date:fixture-retro-3']);
+  });
+
+  it('끝이 쓴 날과 같은 달이면 통과한다', () => {
+    expect(
+      validate({
+        retrospectives: withChangedMetadata('fixture-retro-3', { period: { start: '2031-04', end: '2031-06' } })
+      })
+    ).toEqual([]);
+  });
+
+  it('여러 규칙을 어기면 오류를 모두 돌려준다', () => {
+    expect(
+      validate({
+        retrospectives: withChangedEpisode('fixture-retro-5', (retrospective) => ({
+          ...retrospective,
+          featureSlug: 'fixture-project-missing',
+          studySlug: 'fixture-study',
+          retrospective: { ...retrospective.retrospective, period: { start: '2031-07', end: '2031-06' } }
+        }))
+      }).sort()
+    ).toEqual([
+      'conflicting-study-source:fixture-retro-5',
+      'period-start-after-end:fixture-retro-5',
+      'unknown-feature-source:fixture-retro-5'
+    ]);
+  });
+});
+
+describe('회고 대상 시기 표기', () => {
+  it.each([
+    [{ start: '2031-01', end: '2031-02' }, '2031.01 – 2031.02'],
+    [{ start: '2030-11', end: '2031-02' }, '2030.11 – 2031.02'],
+    [{ start: '2031-03', end: '2031-03' }, '2031.03']
+  ])('%j는 %s로 쓴다', (period, expected) => {
+    const format = retrospectiveModule?.formatRetrospectivePeriod;
+    expect(format, '시기 표기 함수가 아직 구현되지 않았습니다.').toEqual(expect.any(Function));
+
+    expect(format?.(period)).toBe(expected);
   });
 });

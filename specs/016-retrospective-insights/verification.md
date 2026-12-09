@@ -97,3 +97,24 @@ pnpm --dir apps/front exec vitest run \
   `InsightDto.retrospective`, `InsightArchiveDto`의 `isRetrospective`, label 두 상수, 빈 seed 모듈을 더하고 고정
   데이터를 운영 타입(`SeedInsightSeries`, `SeedRetrospective`, `InsightDto`)으로 조였다. 같은 명령 `4 passed (4)`,
   `pnpm --dir apps/front exec tsc --noEmit` 오류 0건(기준선과 같음).
+
+### Phase 3 — US6 기존 콘텐츠 보존 (T007 → T008 → T009)
+
+- RED (T007): 데이터 테스트 `46 failed | 11 passed (57)`.
+  - 통과 11건: 유형 계약 4건과 (a) 실제 데이터 보존 단언 7건(17편 순서, 홈 갯수·최근 3편, 경로 slug 18개,
+    보관함, 태그 45개, 이전·다음, 회고 키 없음).
+  - 실패 이유: `회고 집합 검사 함수가 아직 구현되지 않았습니다.`(연결·연재·시기 사례와 실제 회고 집합 단언),
+    `catalog factory가 아직 구현되지 않았습니다.`(고정 catalog 2건), `시기 표기 함수가 아직 구현되지 않았습니다.`
+- GREEN (T008): `insight-retrospective.ts`에 `validateRetrospectiveSet`(이미지 규칙 제외)과
+  `formatRetrospectivePeriod`를 구현. 같은 명령 `2 failed | 55 passed (57)`, 남은 2건은 catalog 부재.
+- GREEN (T009): `insight-catalog.ts`의 `createInsightCatalog`로 기존 조회 여섯 개를 옮기고 `index.ts`를 실제
+  배열로 만든 catalog에 연결. `57 passed (57)`.
+- 보존 확인: `pnpm --dir apps/front exec vitest run` → 9 파일 500 테스트 통과(기준선 443 + 새 57).
+  `insight-editorial-quality.test.ts`, `content-quality.test.ts`는 수정 없이 통과했고 quickstart §3의
+  `git diff --stat -- <보존 파일 5개>`는 출력이 없다. `tsc --noEmit` 오류 0건.
+- 계획과 다른 점(data-model.md에 반영):
+  - `invalid-series-id` 오류 코드를 더했다. data-model §1.2가 연재 `id` 형식을 제약하지만 §2 표에 대응하는
+    코드가 없었다.
+  - `createInsightCatalog` 입력에 선택 필드 `aliases`를 더했다. `getInsightRouteSlugs()`가 별칭을 함께 돌려줘야
+    해서다.
+  - `validateRetrospectiveSet`은 인자를 객체 하나로 받는다.

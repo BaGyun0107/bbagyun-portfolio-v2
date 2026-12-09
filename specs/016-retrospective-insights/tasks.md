@@ -51,9 +51,9 @@
 
 **Independent Test**: 기존 테스트 파일을 고치지 않고 통과하고, 고정 catalog에서 `getAllInsights()`와 기존 글의 이전·다음에 회고형이 없다.
 
-- [ ] T007 [US6] 데이터 테스트에 (a) 실제 데이터 보존 단언(17편 slug 순서, 보관함·태그·이전·다음·경로 slug의 현재 출력, 홈이 쓰는 `getAllInsights()` 17편과 최근 3편), (b) 고정 catalog에서 `getAllInsights()`의 회고형 제외와 기존 글 이전·다음의 회고형 건너뛰기, (c) data-model.md §2 표에서 `image-`·`raw-html-image` 행을 뺀 모든 오류 코드의 통과·실패 사례를 쓴다. 검사: 데이터 테스트 실행 → (a) 통과, (b)(c)는 catalog·검사 함수 부재로 실패, `VER`에 기록
-- [ ] T008 [US6] `DATA/insight-retrospective.ts`에 `validateRetrospectiveSet`의 slug 중복·연결·금지 필드·연재·편 번호·시기 규칙(data-model.md `SeedRetrospective.slug`·`SeedRetrospective.featureSlug`·`SeedRetrospective.date`, `InsightRetrospectiveMetadata.seriesId`·`InsightRetrospectiveMetadata.episode`·`InsightRetrospectiveMetadata.period`, `InsightSeries.id`·`InsightSeries.title`·`InsightSeries.summary`, §2의 `conflicting-study-source`·`retrospective-has-editorial`·`retrospective-has-visual`)과 `formatRetrospectivePeriod`를 구현한다. 검사: T007 (c) 통과
-- [ ] T009 [US6] `DATA/insight-catalog.ts`에 `createInsightCatalog`를 만들어 기존 조회 여섯 개(data-model.md §3 표의 위 여섯 행)를 옮기고 `DATA/index.ts`를 실제 배열로 만든 catalog에 연결하며, 실제 회고 집합의 검사 결과가 빈 배열이라는 단언을 더한다. 검사: T007 전부 통과, quickstart §3의 기존 두 테스트 파일 통과와 `git diff --stat` 출력 없음
+- [x] T007 [US6] 데이터 테스트에 (a) 실제 데이터 보존 단언(17편 slug 순서, 보관함·태그·이전·다음·경로 slug의 현재 출력, 홈이 쓰는 `getAllInsights()` 17편과 최근 3편), (b) 고정 catalog에서 `getAllInsights()`의 회고형 제외와 기존 글 이전·다음의 회고형 건너뛰기, (c) data-model.md §2 표에서 `image-`·`raw-html-image` 행을 뺀 모든 오류 코드의 통과·실패 사례를 쓴다. 검사: 데이터 테스트 실행 → (a) 통과, (b)(c)는 catalog·검사 함수 부재로 실패, `VER`에 기록
+- [x] T008 [US6] `DATA/insight-retrospective.ts`에 `validateRetrospectiveSet`의 slug 중복·연결·금지 필드·연재·편 번호·시기 규칙(data-model.md `SeedRetrospective.slug`·`SeedRetrospective.featureSlug`·`SeedRetrospective.date`, `InsightRetrospectiveMetadata.seriesId`·`InsightRetrospectiveMetadata.episode`·`InsightRetrospectiveMetadata.period`, `InsightSeries.id`·`InsightSeries.title`·`InsightSeries.summary`, §2의 `conflicting-study-source`·`retrospective-has-editorial`·`retrospective-has-visual`)과 `formatRetrospectivePeriod`를 구현한다. 검사: T007 (c) 통과
+- [x] T009 [US6] `DATA/insight-catalog.ts`에 `createInsightCatalog`를 만들어 기존 조회 여섯 개(data-model.md §3 표의 위 여섯 행)를 옮기고 `DATA/index.ts`를 실제 배열로 만든 catalog에 연결하며, 실제 회고 집합의 검사 결과가 빈 배열이라는 단언을 더한다. 검사: T007 전부 통과, quickstart §3의 기존 두 테스트 파일 통과와 `git diff --stat` 출력 없음
 
 **Checkpoint**: 공개 화면과 기존 검사는 그대로이고, 회고형을 담을 조회 계층이 준비됐다.
 
