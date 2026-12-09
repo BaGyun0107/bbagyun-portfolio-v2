@@ -149,6 +149,18 @@
 
 ---
 
+## Phase 10: 독립 리뷰 REJECT 수정
+
+독립 리뷰(`64ccb97`)가 낸 finding 여덟 건을 고친다. 코드 finding은 실패하는 테스트를 먼저 쓴다.
+
+- [x] T036 [US5] 데이터 테스트에 짧은·빈·전체 참조형, 대괄호가 든 대체 텍스트, 꺾쇠로 감싼 `src`, 화면에 그려지는 이미지 수와의 대조 사례를 먼저 쓰고, `DATA/retrospective-body-images.ts`의 `scanBodyImages`로 본문 이미지를 화면과 같은 parser로 읽게 고친다. 검사: 새 사례가 구현 전 실패, 구현 뒤 통과
+- [x] T037 [US6] 데이터 테스트에 `invalid-written-date` 사례를 먼저 쓰고 `validateRetrospectiveSet`이 읽을 수 없는 쓴 날을 막게 고친다. 검사: 새 사례가 구현 전 실패, 구현 뒤 통과
+- [x] T038 `DATA/insight-catalog.ts`의 `createInsightCatalog`를 100줄 아래로 나눈다(동작 변화 없음). 검사: 기존 테스트 수정 없이 통과
+- [x] T039 `RetrospectiveTimeline.tsx`, `SeriesEpisodeNavigation.tsx`의 zinc palette class를 기존 토큰(`border-border`, `bg-muted`)으로 바꾼다. 검사: 두 파일에 `zinc` 0건
+- [x] T040 [US4] `SKILL/references/visual-evidence.md`의 재시도·복구 문장에서 병렬 경로를 실패 경로와 묶지 않게 고치고, 평가 3번을 기준·최종 스킬로 두 번씩 다시 돌려 `VER`에 적는다. 검사: 실행한 결과를 모두 기록
+- [x] T041 `VER`에 review-input 형식의 `RED:` 기록(새 테스트 파일 네 개)과 base 복원 관측을 적고, plan Change Map에 `.gitignore`의 `.superpowers/`와 새 파일을 더한다. 검사: `RED:` 줄이 새 테스트 파일을 모두 덮음
+- [x] T042 `tsc --noEmit`, `vitest run`, 변경 파일 eslint, `comment-check`, build, `./harness gates --level fast --app front`를 다시 실행해 `VER`에 적는다. 검사: 결과와 실패 사유 기록
+
 ## Dependencies & Execution Order
 
 - Phase 1 → Phase 2 → Phase 3(US6) → Phase 4(US1) → Phase 5(US2) → Phase 6(US3) → Phase 8(US5) → Phase 9 순서다. US1~US3은 같은 catalog 파일과 테스트 파일을 고치므로 차례로 한다.

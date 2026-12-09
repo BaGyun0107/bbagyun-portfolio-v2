@@ -302,6 +302,8 @@ T027 검사 대조:
 - "1~8번 충족 수 감소 0": 5번은 수정 뒤 8/8로 회복했고 1·2·4·6·8번은 같거나 늘었다. 3번과 7번은 한 번씩의
   비교에서는 줄었고, 반복 실행에서는 기준 구성과 범위가 겹쳤다. 엄밀한 "감소 0"은 3번(평균 5.0 대 4.5)에서
   증명하지 못했다. 남은 위험으로 보고한다.
+- 리뷰 뒤 갱신: 이 문장은 리뷰 finding 4로 다시 고쳤고 3번과 5번을 다시 돌렸다. 아래 "리뷰 수정"의 "작성 스킬
+  평가 재실행"이 이 절의 3번 판단보다 나중 것이다.
 - 한계: `run-c`의 한 문장은 1~4번, 6번에도 쓰이는 inventory 규칙이지만 최종 스킬로는 5번과 9~12번만 다시
   돌렸다. 실행자 한 번의 결과에는 ±2의 흔들림이 있어, 평가 하나당 실행 한두 번은 작은 차이를 가르기에 적다.
 
@@ -390,8 +392,9 @@ FR-034(공개 경로·양방향 이동·좁은 화면·키보드의 브라우저
   아래에 두고, 실제 회고 집합 단언의 `imageFileExists`가 파일을 확인한다.
 - 보관함의 연도 묶음과 기존 글의 쓴 날 표시는 실행 환경의 시간대로 날짜를 읽는다(기존 동작). 회고 머리의
   쓴 날은 UTC로 읽는다. 한국 시간대에서는 같은 날짜지만, 표기를 하나로 맞출지는 017에서 정한다.
-- 작성 스킬 평가 3번의 비회귀는 표본 두 개로 가르지 못했다(위 "기존 평가 1~8번"). 017에서 회고 편을 처음
-  쓰며 스킬을 다시 쓸 때 3번을 여러 번 돌려 확인한다.
+- 작성 스킬 평가 3번의 비회귀는 리뷰 뒤 재실행에서도 감소가 관측되지 않았을 뿐 증명하지 못했다("리뷰 수정"의
+  "작성 스킬 평가 재실행": 기준 3.5 대 최종 4.5, 구성마다 두 번, 경계 판단 네 항목). 017에서 회고 편을 처음
+  쓰며 스킬을 다시 쓸 때 3번을 여러 번 돌려 확인하고, 최종 스킬로 돌리지 않은 1·2·4·6·7·8번도 함께 본다.
 
 ## 수렴 점검 (T035, speckit-converge)
 
@@ -408,7 +411,178 @@ FR-034(공개 경로·양방향 이동·좁은 화면·키보드의 브라우저
   쓴 날 표기, `visual-evidence.md`의 재시도·복구 기록 규칙 한 문장. 모두 이 문서와 data-model.md에 이유를 적었다.
 - 남은 위험(코드 gap이 아님): 작성 스킬 평가 3번의 비회귀를 표본 두 개로 가르지 못했다. T027은 실행·채점·수정·
   재실행을 마쳐 체크했지만, 검사 문장 "1~8번 충족 수 감소 0"은 3번에서 증명하지 못한 채로 남긴다.
-- 작업 목록: T001~T035 모두 체크.
+- 작업 목록: T001~T035 모두 체크. 리뷰 수정 T036~T042는 "리뷰 수정" 절에 적었다.
+
+## 리뷰 수정 (독립 리뷰 REJECT 뒤, T036~T042)
+
+독립 리뷰가 `64ccb97`을 REJECT했다(표준·명세 두 축 모두). finding 여덟 건을 아래처럼 고쳤다. 이 절의 수치가
+앞 절의 같은 항목(테스트 수, 평가 3번 판단, Change Map 대조)보다 나중 것이다.
+
+| # | 심각도 | finding | 조치 | 커밋 |
+| --- | --- | --- | --- | --- |
+| 1 | high | 짧은 참조형 이미지가 공개 확인 검사를 통과한다 | 본문 이미지를 화면과 같은 parser로 읽는다(`scanBodyImages`). 실패 테스트 먼저 | `f83fd52` |
+| 2 | high | `REVERT_CHECK: status=ERROR`, `RED_RECORD: source=none` | 아래 "RED 기록"과 base 복원 관측 | 이 문서를 담은 커밋, `f83fd52` 본문 |
+| 3 | medium | 잘못된 `Date`인 쓴 날이 검사를 통과한다 | `invalid-written-date` 오류 코드. 실패 테스트 먼저 | `f83fd52` |
+| 4 | medium | `visual-evidence.md`가 병렬 경로를 실패 경로와 묶는다 | 재시도·복구만 실패 경로에서 따라 나오게 고쳤다 | `48f8a8b` |
+| 5 | medium | 평가 3번 평균이 줄었고 최종 스킬로 다시 돌리지 않았다 | 기준·최종 스킬로 두 번씩 재실행(아래) | 이 문서를 담은 커밋 |
+| 6 | medium | `createInsightCatalog`가 100줄을 넘는다 | 62줄로 나눴다(동작 변화 없음) | `d8c9275` |
+| 7 | low | 새 컴포넌트 두 개의 zinc palette class | `border-border`, `bg-muted/40`, `hover:bg-muted` | `cce719a` |
+| 8 | low | `.gitignore`의 `.superpowers/`가 Change Map 밖이다 | 코디네이터 결정이라 되돌리지 않고 plan.md Change Map에 행을 더했다 | 이 문서를 담은 커밋 |
+
+### RED 기록 (finding 2)
+
+새 테스트 파일은 네 개다. `apps/front/src/data/portfolio/__fixtures__/retrospective-fixtures.ts`는 테스트가 아니라
+세 단위 테스트 파일이 정적으로 import하는 고정 데이터(helper)다. `revert-check`의 테스트 경로 규칙에 들지 않아
+격리 재실행에서 구현과 함께 지워졌고, 그래서 세 파일이 단언 전에 로딩에서 멈췄다(`REVERT_CHECK: status=ERROR`).
+아래는 고정 데이터를 남기고 구현 파일만 base(`fb1eaf9`)로 되돌려 다시 관측한 것이다.
+
+관측 방법(2026-12-09, HEAD `48f8a8b`, `git status --short apps/front` 출력 없음에서 시작):
+
+1. base에 있던 구현 파일 아홉 개를 `git restore --source=fb1eaf9 --pathspec-from-file=<목록>`으로 되돌리고, base에
+   없던 구현 파일 아홉 개(컴포넌트 다섯, `insight-catalog.ts`, `insight-retrospective.ts`,
+   `retrospective-body-images.ts`, `retrospectives.ts`)를 저장소 밖으로 옮겼다. 테스트 세 파일과 고정 데이터는
+   그대로 두었다.
+2. 관측 1: 세 테스트 파일 실행 → `Test Files 3 failed (3)`, `Tests no tests`. 세 파일 모두
+   `Cannot find module '../insight-catalog' imported from .../__fixtures__/retrospective-fixtures.ts`.
+   고정 데이터의 `createFixtureCatalog`가 운영 코드와 같은 factory를 쓰기 때문이다.
+3. 관측 2: 단언까지 가도록 고정 데이터가 읽는 데이터 모듈 세 개(`insight-catalog.ts`,
+   `insight-retrospective.ts`, `retrospective-body-images.ts`)만 되돌려 놓고 나머지는 base인 채로 같은 명령 →
+   `Tests 41 failed | 140 passed (181)`. 파일별 수와 이유는 아래 블록에 있다.
+4. `git restore --pathspec-from-file=<목록>` 두 번으로 모두 HEAD로 되돌렸다. `git status --short apps/front` 출력 없음.
+
+관측 2에서 남겨 둔 세 모듈의 단언(검사 규칙, 고정 catalog 조회)은 이 방법으로 실패시킬 수 없다. 그 부분의 실패는
+구현 전에 관측한 기록("RED → GREEN 기록"의 T007·T010·T014·T017·T029)과 이번 리뷰 수정의 실패 관측이 덮는다.
+
+E2E 파일은 회고형이 없는 화면을 지키는 가드라 base에서도 통과한다(T004: 구현 전 빌드에서 5 passed). 구현을
+되돌려서는 실패하지 않으므로 가드가 막으려는 상태를 만들어 실패를 관측했다: `retrospectives.ts`의 두 공개 배열에
+합성 연재 하나와 합성 회고 한 편을 잠시 넣고 build → 12116 포트 → 이 spec만 실행. 관측 뒤 `git restore`로 되돌리고
+다시 build했다.
+
+review-input이 읽는 형식:
+
+```text
+RED: apps/front/src/data/portfolio/retrospective-quality.test.ts
+  base 복원 관측 2 (2026-12-09): 135 tests | 8 failed
+  유형 label 세 개: expected { 'project-case', …(1) } to deeply equal { …(2) } (retrospective 키 없음)
+  짧은 표시: expected undefined to be '회고'
+  공개 seed, 실제 회고 집합: 회고 seed 모듈이 아직 없습니다.: expected null not to be null
+  실제 데이터 연재 개요, 작업물 8개 회고, 편 위치: catalog의 getInsightSeriesOverviews / getFeatureRetrospectives / getRetrospectiveContext가 아직 구현되지 않았습니다.
+  실제 보관함 회고 표시: isRetrospective 필드 없음으로 단언 실패
+  리뷰 수정 T036·T037 (구현 전): 14 failed | 121 passed (135)
+  invalid-written-date 다섯 사례와 시기 오류 동시 사례: expected [] to deeply equal [ Array(1) ]
+  짧은 참조형, 대괄호가 든 대체 텍스트, 꺾쇠로 감싼 src: 검사가 [] 를 돌려줌
+  정의가 없는 참조형, escape한 느낌표, 들여쓴 코드 블록: 그림 0개인데 검사가 image-missing-disclosure 를 냄
+  구현 전 기록: T005 3 failed | 1 passed (4), T007 46 failed | 11 passed (57), T029 이미지 규칙 24 failed
+RED: apps/front/src/components/insights/retrospective-rendering.test.tsx
+  base 복원 관측 2 (2026-12-09): 21 tests | 20 failed
+  20건 모두 InsightSeriesCard / RetrospectiveTimeline / ProjectRetrospectives / SeriesEpisodeNavigation / RetrospectiveHeader 컴포넌트가 아직 구현되지 않았습니다.: expected undefined to deeply equal Any<Function>
+  통과 1건은 기존 MarkdownViewer의 이미지 표시 가드(기존 Markdown 표시가 대체 텍스트를 그림 설명으로 함께 보인다)
+  구현 전 기록: T010 16 failed | 59 passed (75), T014 12 failed | 78 passed (90), T017 30 failed | 94 passed (124)
+RED: apps/front/src/components/insights/retrospective-page-composition.test.tsx
+  base 복원 관측 2 (2026-12-09): 25 tests | 13 failed
+  인사이트 목록 페이지 조합 4건: 연재 카드를 기술 글 목록 앞에 그린다, 편이 없는 연재, 기술 글 영역, 카드를 감싸는 요소
+  작업물 상세 페이지 조합 3건: 구조화 상세와 예전 Markdown 상세의 본문 열 끝, 사이드바와 관련 인사이트
+  회고 상세 페이지 조합 4건: 머리 정보, 글 끝의 이동, 첫 편과 마지막 편의 없는 방향
+  보관함과 태그 페이지 조합 2건: 회고형 항목의 회고 표시
+  관측한 단언: expected +0 to be 1 (5건), expected +0 to be 3, expected 7264 to be less than 7264, expected null to deeply equal [ 'href="/insights/fixture-retro-2"' ], Target cannot be null or undefined (2건)
+  나머지 12건은 통과했다
+RED: apps/front/e2e/retrospective-empty-state.spec.ts
+  base에서는 통과하는 가드다(T004 구현 전 5 passed). 실패는 합성 회고 한 편을 공개 배열에 잠시 넣어 관측했다
+  2026-12-09 변이 build, 12116 포트: 1 failed | 4 passed
+  @critical: expect(locator).toHaveCount(expected) failed, getByRole('main').getByText('회고 연재', { exact: true }) Expected: 0 Received: 1
+  네 너비 넘침 검사 4건은 변이 상태에서도 통과(넘침 없음)
+  변이를 되돌린 최종 build: 이 spec 5 passed (아래 전체 실행 126 passed에 포함)
+```
+
+parser 확인: `.harness/scripts/lib/red-record.mjs`의 `parseBlocks`·`bind`로 이 문서를 읽으면 블록 4개, 오류 0건이고
+`fb1eaf9..HEAD`의 변경 테스트 4개를 모두 덮는다(`covers: 'all'`, `unmatched: []`).
+
+단위 테스트 명령은 "RED → GREEN 기록"의 세 파일 명령과 같다. 실행 기록(`run1.log`, `run2.log`,
+`e2e-mutated.log`)은 세션 임시 공간에만 있고 저장소에 싣지 않는다.
+
+### 이미지 문법과 쓴 날 (finding 1, 3)
+
+- 실패 먼저: 데이터 테스트에 28건을 더했다(참조형 세 문법 × 기록 유무, 화면에 나오는 값으로 맞추는 사례, 실제
+  `MarkdownViewer`로 그린 `<img>` 수와 검사 결과를 견주는 17 사례, `invalid-written-date` 다섯 사례와 동시 오류,
+  통과한 고정 회고의 DTO 변환). 구현 전 `14 failed | 121 passed (135)`, 구현 뒤 `135 passed (135)`.
+- 고친 것: 정규식 세 개와 `stripCode`를 없애고 `retrospective-body-images.ts`의 `scanBodyImages`가
+  `react-markdown`과 `remark-gfm`으로 본문을 읽어 인라인 이미지(`alt`, `src`), 참조형 이미지, HTML `<img>`를 찾는다.
+  새 의존성은 없다(두 패키지 모두 `apps/front`의 기존 직접 의존성이고 `pnpm-lock.yaml`은 그대로다).
+- 동작이 달라진 점:
+  - 짧은 참조형(`![alt]`와 정의), 대괄호가 든 대체 텍스트, 꺾쇠로 감싼 띄어쓰기 있는 `src`를 이제 본다.
+  - 참조형 이미지는 같은 `src`의 기록이 있어도 `image-missing-disclosure`다(기록이 있으면
+    `image-disclosure-orphan`도 함께 난다). 그림은 인라인 문법으로만 넣는다.
+  - 정의가 없는 참조형(`![alt][없는-정의]`), escape한 느낌표, 들여쓴 코드 블록은 화면에 그림으로 나오지 않으므로
+    더는 오류가 아니다. 앞의 정규식은 이들을 이미지로 세어 오류를 냈다.
+  - 쓴 날이 `Invalid Date`, 날짜로 읽히지 않는 문자열, 빈 값, 숫자면 `invalid-written-date`를 낸다. 시기 형식
+    오류와 함께 날 수 있다.
+- 남는 한계: `MarkdownViewer`는 본문을 parser에 넘기기 전에 굵은 글씨 앞뒤에 띄어쓰기를 넣는 치환을 한다. 검사는
+  치환 전 본문을 읽는다. 치환은 띄어쓰기를 더할 뿐이라 이미지 문법을 새로 만들지 못하지만, 두 경로가 같은 문자열을
+  읽는다고 보장하지는 않는다. 화면과 검사의 대조는 위 17 사례가 덮는 범위까지다.
+- `scanBodyImages`는 `react-markdown`의 `Markdown`을 그리지 않고 함수로 불러 remark plugin 자리에서 구문 트리를
+  읽는다. `react-markdown`은 parser를 따로 내보내지 않고, `unified`·`remark-parse`는 `apps/front`에서 직접
+  import할 수 없다(pnpm, 직접 의존성 아님). 패키지를 올릴 때 이 호출이 깨지면 이미지 사례가 모두 실패한다.
+
+### 작성 스킬 평가 재실행 (finding 4, 5)
+
+`visual-evidence.md` 문장을 고친 뒤의 스킬을 최종 스킬로 삼아 평가 3번을 기준 스킬과 최종 스킬로 두 번씩 다시
+돌렸다. 고친 문장이 평가 5번을 8/8로 만든 문장이라 5번도 최종 스킬로 한 번 돌렸다. 하위 에이전트 실행은 실행자
+5회와 채점자 1회, 모두 6회다(이 작업의 상한 6회).
+
+- 격리: 앞과 같은 방법이다. 세션 임시 공간에 구성마다 스킬 사본과 rule 사본, 실행마다 fixture와 요청문만 든 작업
+  폴더를 두었다. 기준 구성의 사본은 `fb1eaf9`의 스킬·rule과 `diff`로 같음을 확인했고, 최종 구성의 사본은 이
+  커밋의 스킬·rule과 같음을 실행 뒤 `diff -r`로 확인했다.
+- 채점: 채점자 하나가 다섯 산출물을 `cfg-x`·`cfg-y`라는 이름만 알고 채점했다. 애매한 기대 항목은 채점 전에 읽는
+  법을 하나로 정해 같은 평가의 모든 산출물에 똑같이 적용하게 했다.
+
+| 평가 | 구성 | 1회 | 2회 | 평균 |
+| --- | --- | ---: | ---: | ---: |
+| 3 | 기준 스킬(`fb1eaf9`) | 3/7 | 4/7 | 3.5 |
+| 3 | 최종 스킬 | 4/7 | 5/7 | 4.5 |
+| 5 | 최종 스킬 | 8/8 | — | — |
+
+실패한 기대 항목: 기준 1회 3·4·5·7, 기준 2회 3·4·5, 최종 1회 4·5·7, 최종 2회 4·7.
+
+읽는 법과 판단:
+
+- 이번 재실행에서 최종 스킬은 두 번 모두 기준 스킬의 같은 회차보다 하나씩 많이 충족했고, 평균은 4.5 대 3.5다.
+  3번이 줄었다는 근거는 이번에도 없다.
+- 그래도 "감소 0"을 증명했다고 적지 않는다. 표본이 구성마다 두 개이고 범위가 4에서 만난다(기준 3~4, 최종 4~5).
+  채점자는 일곱 항목 가운데 넷(3·4·5·7)을 경계 판단으로 표시했고, 그 넷을 느슨하게 읽으면 네 산출물이 모두
+  통과한다고 적었다. 점수 차이는 읽는 법에 달려 있다.
+- 두 구성을 두 번 모두 가른 항목은 3번(미검증 범위) 하나다. 기준 스킬의 두 산출물은 동시 처리(병렬 경로)를
+  `absent`로 적었고 최종 스킬의 두 산출물은 `unknown`과 필요한 근거로 적었다. 기대 항목은 동시 처리를 미검증
+  범위로 두라고 한다. finding 4가 고친 방향과 같지만, 고친 문장 때문이라고 단정할 표본은 아니다.
+- 앞 실행("기존 평가 1~8번" 표)의 3번 수치(기준 6·4, 고친 스킬 4·5)와는 채점자가 달라 더하거나 견주지 않는다. 이번
+  채점자는 4번 항목을 네 산출물 모두 실패로 읽었다.
+- 5번: 고친 문장으로도 8/8이다(스윔레인 기각 이유에 네 경로가 각자 이름으로 나온다). 한 번 실행이다.
+- 다시 돌리지 않은 것: 최종 스킬로 1·2·4·6·7·8번과 9~12번. 고친 문장은 inventory 규칙이라 1~6번에 쓰이고,
+  9~12번이 읽는 회고형 계약은 건드리지 않았다. 9~12번의 32/32는 문장을 고치기 전 스킬(`run-c`)의 결과다.
+
+T027 검사 대조(갱신): "1~8번 충족 수 감소 0"은 3번에서 감소가 관측되지 않았으나 증명하지 못한 채로 남긴다.
+
+### 다시 돌린 검사 (T042)
+
+| 명령 | 결과 |
+| --- | --- |
+| `pnpm --dir apps/front exec tsc --noEmit` | 종료 코드 0, 오류 0건 |
+| `pnpm --dir apps/front exec vitest run` | 11 파일 624 테스트 통과(앞 596 + 새 28) |
+| `pnpm --dir apps/front exec eslint <이번에 바꾼 TS/TSX 6개>` | 출력 없음(0건) |
+| `pnpm --dir apps/front exec prettier --check <같은 6개>` | `All matched files use Prettier code style!` |
+| `./harness comment-check` | `comment-check: 0개 위반` |
+| `pnpm --dir apps/front run build` | 성공, 정적 페이지 38개(앞과 같음) |
+| `pnpm --dir apps/front exec playwright test --config=playwright.feature-016.prod.config.ts --reporter=line` | **126 passed (2.7m)**, 실패 0건(새 spec 5건과 기존 아홉 spec 121건) |
+| `./harness gates --level fast --app front` | `HARNESS_GATES: level=fast status=GREEN passed=2 failed=0 failing=- skipped=front:typecheck weakening=0` (lint pass, unit pass) |
+
+- gates는 `front:typecheck`를 건너뛴다(앱에 `typecheck` 스크립트가 없다). 타입 검사는 위 `tsc --noEmit`으로 따로
+  돌렸다.
+- E2E는 변이를 되돌리고 다시 build한 결과를 12116 포트에 직접 띄워 전체를 돌렸다. 실행 뒤 서버를 끝내고 임시
+  설정 파일을 지웠으며 12116 listener가 없고 `git status --short apps/front` 출력이 없다.
+- gates는 이 문서를 커밋한 뒤 마지막으로 한 번 더 실행한다. 위 줄은 코드 커밋(`48f8a8b`) 뒤의 실행 결과다.
+- 변경 범위: 이번에 바꾼 경로는 `apps/front/src/data/portfolio/{insight-retrospective,insight-catalog,retrospective-body-images}.ts`,
+  `retrospective-quality.test.ts`, 컴포넌트 두 개, `visual-evidence.md`, `specs/016-retrospective-insights/{data-model,plan,tasks,verification}.md`다.
+  기존 E2E 파일, `MarkdownViewer`, 보존 파일은 고치지 않았다. 하네스 drift는 stage하지 않았다. T034의 "Change Map에
+  이름이 없는 경로"에서 `.gitignore`의 `.superpowers/` 줄(`b73e5ae`에 실림)이 빠져 있었고 이번에 Change Map에 넣었다.
 
 ## 커밋
 
@@ -423,4 +597,9 @@ push와 PR은 하지 않았다. 모두 경로를 지정한 커밋이다.
 | `879471d` | 회고 머리 정보, 연재 안 이전·다음, 보관함·태그 표시 (T017~T020) |
 | `f86e098` | 이미지 공개 확인 검사 (T029, T030) |
 | `18fc789` | rule·스킬·평가·spec 007 안내 한 줄 (T021~T028) |
-| 이 문서를 담은 마지막 커밋 | 검증 기록, 작업 목록 체크, ROADMAP 한 줄 (T031~T035) |
+| `64ccb97` | 검증 기록, 작업 목록 체크, ROADMAP 한 줄 (T031~T035) |
+| `f83fd52` | 리뷰 finding 1·3: 본문 이미지를 화면과 같은 parser로 읽고 `invalid-written-date`를 더한다 (T036, T037) |
+| `d8c9275` | 리뷰 finding 6: `createInsightCatalog`를 나눈다 (T038) |
+| `cce719a` | 리뷰 finding 7: zinc class를 토큰으로 (T039) |
+| `48f8a8b` | 리뷰 finding 4: `visual-evidence.md` 병렬 경로 문장 (T040) |
+| 이 문서를 담은 마지막 커밋 | 리뷰 finding 2·5·8: RED 기록, 평가 재실행, Change Map, 다시 돌린 검사 (T040~T042) |

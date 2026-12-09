@@ -99,7 +99,8 @@ apps/front/e2e/retrospective-empty-state.spec.ts              # 신규
 | `types/insight.dto.ts` | `InsightType`에 `retrospective` 추가. 회고 metadata·이미지 공개 확인 기록·연재 타입 추가. `InsightDto.retrospective`(선택), 보관함 항목의 회고 표시 필드 추가. 기존 `InsightEditorialMetadata` 두 갈래는 그대로 둔다(research R1) |
 | `insight-editorial-labels.ts` | `retrospective: '회고형'` label과 화면 표시용 `'회고'` 상수(research R9) |
 | `retrospectives.ts` | `SeedInsightSeries`, `SeedRetrospective`와 빈 `REAL_INSIGHT_SERIES`, `REAL_RETROSPECTIVES`. 실제 연재 레코드와 글은 017에서 넣는다(research R4) |
-| `insight-retrospective.ts` | `validateRetrospectiveSet`(연결·연재·편 번호·시기·이미지 공개 확인), `formatRetrospectivePeriod` |
+| `insight-retrospective.ts` | `validateRetrospectiveSet`(연결·연재·편 번호·시기·쓴 날·이미지 공개 확인), `formatRetrospectivePeriod` |
+| `retrospective-body-images.ts` | `scanBodyImages`: 본문을 화면과 같은 parser로 읽어 인라인 이미지의 대체 텍스트·`src`, 참조형 이미지, HTML `<img>`를 찾는다(리뷰 수정 때 더함) |
 | `insight-catalog.ts` | `createInsightCatalog`: 기술 글 목록, slug 조회, 보관함, 태그, 이전·다음, 연재 개요, 작업물별 회고, 편 위치를 한곳에서 만든다. 실제 데이터와 고정 데이터가 같은 코드를 쓴다(research R3) |
 | `index.ts` | 기존 조회 함수를 catalog에 연결한다. `getAllInsights()`는 계속 기술 글 17편만 돌려준다(홈·목록·작업물 사이드바·기존 이전·다음이 회고형을 자동으로 건너뛴다, research R2). 새 함수 `getInsightSeriesOverviews`, `getFeatureRetrospectives`, `getRetrospectiveContext` 추가 |
 | `InsightSeriesCard.tsx`, `RetrospectiveTimeline.tsx` | 연재 제목·한 줄 소개·공개 편 수·처음부터 읽기와 `<details>` 연표(편 번호·제목·시기·연결 작업물) |
@@ -115,6 +116,7 @@ apps/front/e2e/retrospective-empty-state.spec.ts              # 신규
 | `references/retrospective-contract.md` | 회고형 의미 계약, 감정·사실 근거 규칙, 연재·시기 규칙, 이미지 공개 확인 절차, 작업물과의 역할 구분 |
 | `evals/evals.json`, `evals/fixtures/08..11-*.json` | 회고형 대표 평가 4개(감정 추측, 사실 불일치, 연재 번호 오류, 승인 없는 이미지)와 합성 fixture |
 | `specs/007-.../contracts/portfolio-insight-contract.md` | 유형 수와 시각 자료 범위가 016 계약으로 바뀌었다는 한 줄 안내만 추가(본문은 기록으로 보존) |
+| `.gitignore` | `.superpowers/` 한 줄(brainstorming 시안은 로컬 전용). 코디네이터 결정으로 이 feature에서 함께 싣는다. 같은 파일의 하네스 drift(부트스트랩이 남긴 managed 항목)는 이 feature의 변경이 아니고 stage하지 않는다 |
 
 ## Skipped Artifacts
 
