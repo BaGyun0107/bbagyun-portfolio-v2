@@ -2,8 +2,14 @@
 
 ## Choose exactly one type
 
-Use `project-case` or `technical-exploration`. Do not create a hybrid, generic,
-or public/private type to avoid the source rules.
+Use `project-case`, `technical-exploration`, or `retrospective`. Do not create
+a fourth, hybrid, generic, or public/private type to avoid the source rules.
+
+A `retrospective` centers the owner's thoughts and feelings in a past period
+and belongs to a series. Its meanings, evidence rules, linking, and images are
+in [retrospective-contract.md](retrospective-contract.md); the matrices, the
+common semantic contract, and the independent gate below apply only to
+`project-case` and `technical-exploration`.
 
 ### Project case
 
@@ -77,7 +83,8 @@ Do not merge external references and direct experiments into one generic
 
 ## Common semantic contract
 
-Every reviewed insight should communicate:
+Every reviewed `project-case` or `technical-exploration` insight should
+communicate:
 
 - the core question and conclusion;
 - background and problem awareness;
@@ -125,6 +132,8 @@ an empty or "unclassified" public source UI.
 - A project case must not carry a study origin.
 - A technical exploration must not carry a project origin.
 - A study link and an independent reason are mutually exclusive.
+- A retrospective carries exactly one project origin and one series; it must
+  not carry a study origin, an independent reason, or a visual assessment.
 - A linked insight and source must navigate to each other publicly.
 - An insight should not copy the source's long chronology, complete project
   narrative, or visual. Summarize only the context needed to analyze its one

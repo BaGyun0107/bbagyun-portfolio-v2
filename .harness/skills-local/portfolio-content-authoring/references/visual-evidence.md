@@ -1,9 +1,21 @@
 # Visual Evidence Contract
 
+## Scope
+
+This contract applies to project details, study records, and `project-case`
+and `technical-exploration` insights. A `retrospective` insight is outside it:
+do not assign it a visual status, `visualAssessment`, or a structured diagram,
+and do not apply the decorative-visual rule to its images. A retrospective
+instead lists every image with alt text, source kind, and the owner's approval
+under the image disclosure procedure in
+[retrospective-contract.md](retrospective-contract.md). The one rule that
+still crosses over is duplication: a retrospective does not reuse a picture
+its linked project detail already shows.
+
 ## Decide necessity; do not mandate a diagram
 
-Every reviewed record needs one final decision. The status vocabulary is
-exactly:
+Every reviewed record in scope needs one final decision. The status vocabulary
+is exactly:
 
 - `not-needed`: prose or an existing table/visual communicates the relationship
   clearly enough;
@@ -58,7 +70,13 @@ evidence needed, or `N/A` with a record-specific reason.
 | Existing source visual | Current kind, scope, text alternative, and overlap with this record. |
 
 Do not combine parallel, failure, retry, and recovery into a single "branches"
-or "exception paths" statement. `Unknown` requires a named missing-evidence
+or "exception paths" statement. Retry and recovery presuppose a failure: when
+the evidence records that there is no failure path, record retry and recovery
+as `absent` as well, not `unknown`. That inference stops there. Record parallel
+paths from their own evidence, because a record with no failure path can still
+have concurrent or alternative paths. In the rationale, name each of the four
+rows with its own status instead of summarizing them together; when all four
+are absent, say so for each by name. `Unknown` requires a named missing-evidence
 entry, but an unknown current source visual does not defer the final visual
 status; rendered-visual verification and duplication remain separate public
 matrix rows.

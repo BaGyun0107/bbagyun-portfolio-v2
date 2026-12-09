@@ -2,14 +2,17 @@ import Link from 'next/link';
 
 import { ArrowUpRight, Calendar, Clock } from 'lucide-react';
 
+import { InsightSeriesCard } from '@/components/insights/InsightSeriesCard';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { InlineMarkdown } from '@/components/ui/InlineMarkdown';
-import { getAllInsights } from '@/data/portfolio';
+import { getAllInsights, getInsightSeriesOverviews } from '@/data/portfolio';
 import { INSIGHT_TYPE_LABELS } from '@/data/portfolio/insight-editorial-labels';
 
 export default function InsightsPage() {
   const INSIGHTS = getAllInsights();
+  const seriesOverviews = getInsightSeriesOverviews();
+
   return (
     <div className='container mx-auto px-4 py-12 md:py-20 max-w-4xl'>
       <div className='mb-12'>
@@ -36,6 +39,14 @@ export default function InsightsPage() {
           </Link>
         </nav>
       </div>
+
+      {seriesOverviews.length > 0 ? (
+        <div data-slot='insight-series-list' className='mb-12 space-y-6'>
+          {seriesOverviews.map((series) => (
+            <InsightSeriesCard key={series.id} series={series} />
+          ))}
+        </div>
+      ) : null}
 
       <div className='space-y-6'>
         {INSIGHTS.map((insight) => (

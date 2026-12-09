@@ -157,6 +157,13 @@
   `fd6437a8e1991777cad09fb27039b215911b4473a0c1ad8dff428e3c2279aa8a`다.
   `feature:status:sync` task 부재로 자동 상태 전이는 주장하지 않는다.
 
+- [회고형 인사이트와 연재 화면](specs/016-retrospective-insights/spec.md)
+  — 세 번째 인사이트 유형 `retrospective`(회고형)와 연재, 인사이트 목록의 연재 카드, 작업물 상세의
+  "이 프로젝트의 회고" 연표, 회고 상세의 머리 정보와 연재 안 이전·다음, 이미지 공개 확인 검사를 더하고
+  작성 rule·스킬을 세 유형으로 고쳤다. 공개 연재·회고 배열은 비어 있어 공개 화면은 그대로이며, 새 화면은
+  합성 고정 데이터로 검증했다. 실제 작업물과 회고 본문, 글이 채워진 화면의 브라우저 검증은 spec 017·018로
+  넘긴다. 증거는 `specs/016-retrospective-insights/verification.md`에 있다.
+
 ## Next interviews
 
 현재 목록의 작업물 8개는 모두 인터뷰와 구조화 상세 이전을 완료했다. 새로운 작업물을

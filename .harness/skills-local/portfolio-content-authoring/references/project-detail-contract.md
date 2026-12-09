@@ -14,10 +14,16 @@ Give each record a distinct job:
 - An **insight** expands one question that originated in a project or study. It
   explains the reasoning deeply enough to transfer the judgment to another
   situation.
+- A **`retrospective` insight** is one episode of a series linked to one
+  project. The project says what was built; the retrospective says what the
+  owner thought and felt in that period. See
+  [retrospective-contract.md](retrospective-contract.md).
 
 Do not make the source record and insight repeat the same long narrative. Keep
 the overall story and navigation context in the project or study; keep one
 focused question, its analysis, and reusable decision criteria in the insight.
+A retrospective likewise does not repeat the project detail's sentences or
+pictures at length.
 
 ## Paired project-case replacement copy
 
@@ -70,6 +76,10 @@ For a **study record or technical-exploration insight**, ask about:
 - the point where understanding changed;
 - the current apply and avoid conditions; and
 - what the owner wants to verify next.
+
+For a **`retrospective` insight**, use the authoring questions in
+`retrospective-contract.md`. Its thoughts, feelings, and motives have no other
+source than these answers.
 
 After drafting, show the affected record's reader role and representative or
 full replacement copy. Ask for explicit content approval and keep the record
