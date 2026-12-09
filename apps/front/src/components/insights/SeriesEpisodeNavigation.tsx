@@ -13,7 +13,7 @@ interface SeriesEpisodeNavigationProps {
 }
 
 const LINK_CLASS =
-  'group flex min-w-0 flex-1 basis-64 flex-col gap-2 rounded-lg border border-transparent bg-zinc-50 p-4 transition-colors hover:border-zinc-200 hover:bg-zinc-100 dark:bg-zinc-900/50 dark:hover:border-zinc-800 dark:hover:bg-zinc-900';
+  'group flex min-w-0 flex-1 basis-64 flex-col gap-2 rounded-lg border border-transparent bg-muted/40 p-4 transition-colors hover:border-border hover:bg-muted';
 
 const LABEL_CLASS =
   'flex items-center text-sm font-medium text-muted-foreground transition-colors group-hover:text-primary';

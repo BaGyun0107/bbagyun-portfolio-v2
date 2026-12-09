@@ -11,7 +11,7 @@ interface RetrospectiveTimelineProps {
 
 export function RetrospectiveTimeline({ episodes, showFeature = false }: RetrospectiveTimelineProps) {
   return (
-    <ol className='space-y-4 border-l-2 border-zinc-200 pl-4 dark:border-zinc-800'>
+    <ol className='space-y-4 border-l-2 border-border pl-4'>
       {episodes.map((episode) => (
         <li key={episode.slug} className='flex min-w-0 gap-3'>
           <span className='shrink-0 font-mono text-sm font-semibold leading-6 text-primary'>{episode.episode}편</span>
