@@ -167,9 +167,9 @@
 ## In progress
 
 - [pickEat 작업물과 회고 1~5편](specs/017-pickeat-retrospectives/spec.md)
-  — 016 화면에 승인된 pickEat 상세와 연재 전반부를 반영한다.
+  — 승인된 pickEat 상세와 연재 전반부를 반영하고 이동을 검증했다. PR 병합 대기.
 - [다시장 작업물과 회고 6~11편](specs/018-dasijang-retrospectives/spec.md)
-  — 승인된 다시장 상세와 연재 후반부를 반영한다.
+  — 승인된 다시장 상세와 연재 후반부를 반영하고 이동을 검증했다. PR 병합 대기.
 
 ## Next interviews
 
