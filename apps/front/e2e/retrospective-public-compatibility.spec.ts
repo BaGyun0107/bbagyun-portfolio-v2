@@ -37,18 +37,13 @@ const RECENT_INSIGHT_TITLES = [
   '정산 상태는 DB에, 재처리 입력은 JSON에 둔 이유'
 ] as const;
 
-test.describe('회고형이 없는 공개 화면', () => {
-  test('연재 카드·회고 연표·회고 표시가 없고 기술 글 17편과 홈 숫자가 그대로다 @critical', async ({ page }) => {
+test.describe('연재가 추가된 공개 화면에서 기존 목록 유지', () => {
+  test('기술 글 17편과 홈 숫자는 그대로이며 보관함에는 회고를 포함한다', async ({ page }) => {
     await page.goto('/insights');
     const list = page.getByRole('main');
 
     await expect(list.getByRole('heading', { level: 1, name: '인사이트', exact: true })).toBeVisible();
-    await expect(list.getByText('회고 연재', { exact: true })).toHaveCount(0);
-    await expect(list.getByText('연표 보기')).toHaveCount(0);
-    await expect(list.getByText('처음부터 읽기')).toHaveCount(0);
-    await expect(list.getByText('회고', { exact: true })).toHaveCount(0);
-    await expect(list.getByText(/예정|준비 중/)).toHaveCount(0);
-    await expect(list.locator('details')).toHaveCount(0);
+    await expect(list.getByRole('region', { name: '모두의창업 도전기' })).toBeVisible();
 
     const listedInsights = await list
       .locator('a[href^="/insights/"]')
@@ -68,13 +63,13 @@ test.describe('회고형이 없는 공개 화면', () => {
     await page.goto('/insights/archive');
     const archive = page.getByRole('main');
     await expect(archive.getByRole('heading', { level: 1, name: '아카이브', exact: true })).toBeVisible();
-    await expect(archive.locator('a[href^="/insights/"]')).toHaveCount(TECHNICAL_INSIGHT_SLUGS.length);
-    await expect(archive.getByText('회고', { exact: true })).toHaveCount(0);
+    await expect(archive.locator('a[href^="/insights/"]')).toHaveCount(TECHNICAL_INSIGHT_SLUGS.length + 11);
+    await expect(archive.getByText('회고', { exact: true })).toHaveCount(11);
 
     await page.goto('/insights/tags');
     const tags = page.getByRole('main');
     await expect(tags.getByRole('heading', { level: 1, name: '태그', exact: true })).toBeVisible();
-    await expect(tags.getByText('회고', { exact: true })).toHaveCount(0);
+    await expect(tags.getByRole('link', { name: /모두의창업/ })).toBeVisible();
 
     await page.goto('/insights/tags?tag=Architecture');
     const taggedList = page.getByRole('main');

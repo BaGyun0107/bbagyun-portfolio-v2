@@ -1,3 +1,5 @@
+import { MODU_STARTUP_RETROSPECTIVES, MODU_STARTUP_SERIES } from './modu-startup-retrospectives';
+
 import type { InsightRetrospectiveMetadata, InsightSeriesDto } from './types/insight.dto';
 
 export type SeedInsightSeries = InsightSeriesDto;
@@ -20,6 +22,6 @@ export type SeedRetrospective = {
 };
 
 // 운영자가 문안을 승인한 연재와 글만 넣는다. 파일에 들어간 글과 이미지가 곧 공개다.
-export const REAL_INSIGHT_SERIES: SeedInsightSeries[] = [];
+export const REAL_INSIGHT_SERIES: SeedInsightSeries[] = [MODU_STARTUP_SERIES];
 
-export const REAL_RETROSPECTIVES: SeedRetrospective[] = [];
+export const REAL_RETROSPECTIVES: SeedRetrospective[] = MODU_STARTUP_RETROSPECTIVES;
