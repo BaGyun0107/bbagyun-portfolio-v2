@@ -6,8 +6,9 @@ description: Use when creating, editing, migrating, fact-correcting, or reviewin
 # Portfolio Content Authoring
 
 Keep source records and insights trustworthy: the portfolio owner is a
-co-author, a project or study supplies context, and an insight deepens one
-reusable question.
+co-author, a project or study supplies context, and an insight either deepens
+one reusable question or, as a retrospective, tells what the owner thought and
+felt in one period.
 
 ## Load the relevant contracts
 
@@ -15,8 +16,11 @@ Read [evidence-and-linking.md](references/evidence-and-linking.md) for every
 task. Read [project-detail-contract.md](references/project-detail-contract.md)
 for source records; for insights also read
 [insight-contract.md](references/insight-contract.md) and
-[visual-evidence.md](references/visual-evidence.md). Load only relevant
-interview/feature evidence; public copy is not approval.
+[visual-evidence.md](references/visual-evidence.md). For a `retrospective`
+insight, series, episode, or its images, read
+[retrospective-contract.md](references/retrospective-contract.md) before
+drafting or reviewing. Load only relevant interview/feature evidence; public
+copy is not approval.
 
 ## Authoring workflow
 
@@ -101,11 +105,18 @@ Then follow this order. Never fill a gap with a plausible claim.
    the precedence and evidence classes in `evidence-and-linking.md`. If public
    replacement copy lacks evidence, only remove or narrow the unsupported claim;
    put the exact evidence gap in the non-public matrix, not new technical advice.
-2. **Type** — Identify a provisional `project-case` or
-   `technical-exploration` review lens. Do not finalize it until the source gate
-   passes, and do not add a hybrid or convenience type.
+2. **Type** — Identify a provisional `project-case`,
+   `technical-exploration`, or `retrospective` review lens. Do not finalize it
+   until the source gate passes, and do not add a fourth, hybrid, or
+   convenience type. Choose `retrospective` when the article centers the
+   owner's thoughts and feelings in a past period; then steps 3–6 follow
+   `retrospective-contract.md` where it differs from the two analytical types.
 3. **Source** — Validate a project origin for a project case or a study origin
-   for a technical exploration. The independent gate applies only to an
+   for a technical exploration. A retrospective needs exactly one existing
+   project, one existing series, and an episode number that continues that
+   series; a study link or an independent reason is never a substitute, and a
+   retrospective whose project is not in the data is not published. The
+   independent gate applies only to an
    existing technical article with no evidenced origin. If no study exists and
    the independent reason fails, set classification/type/source metadata to
    `missing/deferred`, preserve route and body, and never output a type-bearing
@@ -114,9 +125,16 @@ Then follow this order. Never fill a gap with a plausible claim.
    separate.
 4. **Meaning** — Complete the applicable semantic matrix. Preserve natural
    headings and order; semantic coverage, not heading equality, is required.
-5. **Visual** — Complete the inventory, then give each reviewed source and
-   insight its own final status: exactly `not-needed`, `recommended`, or
-   `provided`, even while public checks are pending. Never use defer, proposal,
+   For a retrospective use its review matrix: thoughts, feelings, and motives
+   come only from the owner's interview answers, and an unanswered one becomes
+   a question, never a drafted or hedged sentence.
+5. **Visual** — For a retrospective, skip the necessity decision and instead
+   list every image with its alt text, source kind, and the owner's approval
+   of that image, following the image disclosure procedure in
+   `retrospective-contract.md`. For every other reviewed source and insight,
+   complete the inventory, then give each its own final status: exactly
+   `not-needed`, `recommended`, or `provided`, even while public checks are
+   pending. Never use defer, proposal,
    candidate, or conditional as a status. Insufficient relationships or
    evidence mean `not-needed` now with a specific rationale; track unresolved
    rendered-visual verification separately. The rationale must say a diagram
@@ -129,7 +147,11 @@ Then follow this order. Never fill a gap with a plausible claim.
    project-case replacement copy, keep the project as a project-wide summary;
    make the insight one narrow question, analysis/decision rule, and apply/avoid
    boundary. Remove repeated full role, chronology, alternatives, and result,
-   then record the duplication check before completion.
+   then record the duplication check before completion. For a retrospective,
+   compare every date, result, ranking, and ratio with the linked project and
+   repository records, record each fact's source kind, and correct or block on
+   every mismatch; an unrecorded figure is not allowed because the article is
+   a retrospective.
 7. **Public verification** — For the approved-copy fast path, use the scoped
    read-back and diff above; rendered E2E is not required. Otherwise exercise
    the required public matrix against the rendered records, including actual
@@ -141,8 +163,10 @@ Then follow this order. Never fill a gap with a plausible claim.
 Keep a compact editorial decision record with these required artifacts:
 
 - semantic coverage, including the technical-exploration re-review matrix, in
-  `insight-contract.md`;
-- visual necessity inventory in `visual-evidence.md`; and
+  `insight-contract.md`, or the retrospective review matrix in
+  `retrospective-contract.md`;
+- visual necessity inventory in `visual-evidence.md`, or for a retrospective
+  the per-image alt text, source kind, and approval list; and
 - public verification matrix in `evidence-and-linking.md`.
 
 Also record scope, evidence classes and gaps, type/source disposition, and the
@@ -158,7 +182,8 @@ and contain no type-bearing metadata patch. The technical matrix is only a
 provisional review lens.
 
 Write a separate `Visual decision: <final status> — <rationale>` for every
-reviewed source and insight. Public replacement paragraphs may only narrow or
+reviewed source and every `project-case` or `technical-exploration` insight. A
+retrospective gets the per-image list instead of a visual decision. Public replacement paragraphs may only narrow or
 remove unsupported claims; absent criteria, metrics, mechanisms, retry
 strategies, and alternatives belong in non-public missing-evidence rows.
 

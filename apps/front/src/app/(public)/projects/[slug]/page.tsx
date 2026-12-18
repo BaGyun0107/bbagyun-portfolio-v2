@@ -4,12 +4,19 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, BookOpen } from 'lucide-react';
 
 import { ProjectDetailContent } from '@/components/projects/ProjectDetailContent';
+import { ProjectRetrospectives } from '@/components/projects/ProjectRetrospectives';
 import { ProjectStatusBadge } from '@/components/projects/ProjectStatusBadge';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { InlineMarkdown } from '@/components/ui/InlineMarkdown';
 import { MarkdownViewer } from '@/components/ui/MarkdownViewer';
-import { getAllFeatures, getFeatureBySlug, getFeatureDetailBySlug, getAllInsights } from '@/data/portfolio';
+import {
+  getAllFeatures,
+  getFeatureBySlug,
+  getFeatureDetailBySlug,
+  getAllInsights,
+  getFeatureRetrospectives
+} from '@/data/portfolio';
 import { getProjectStatusReason } from '@/data/portfolio/features';
 
 export function generateStaticParams() {
@@ -103,6 +110,7 @@ export default async function FeatureDetailPage({ params }: { params: Promise<{ 
               {feature.content ? <MarkdownViewer content={feature.content} /> : null}
             </div>
           )}
+          <ProjectRetrospectives groups={getFeatureRetrospectives(slug)} />
         </div>
 
         {/* Sidebar / Meta Info */}

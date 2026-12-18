@@ -1,4 +1,5 @@
 # Portfolio Content Authoring and Insight Contract
+> 유형 수(세 유형)와 시각 자료 판정의 적용 범위는 [spec 016 작성 계약](../../016-retrospective-insights/contracts/retrospective-authoring-contract.md)이 대신한다. 아래 본문은 당시 기록으로 보존한다.
 
 **Date**: 2026-08-25
 

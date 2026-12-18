@@ -4,6 +4,8 @@ import ReactMarkdown, { Components } from 'react-markdown';
 import rehypeHighlight from 'rehype-highlight';
 import remarkGfm from 'remark-gfm';
 
+import { toRenderedMarkdownSource } from '@/lib/markdown-source';
+
 interface MarkdownViewerProps {
   content: string;
 }
@@ -96,7 +98,7 @@ export function MarkdownViewer({ content }: MarkdownViewerProps) {
                    prose-pre:m-0 prose-pre:bg-transparent prose-pre:p-0'
       >
         <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeHighlight]} components={components}>
-          {content?.replace(/(^|[^\\])\*\*(?=\S)(.*?\S)\*\*/g, '$1 **$2** ') || ''}
+          {toRenderedMarkdownSource(content)}
         </ReactMarkdown>
       </div>
     </>
