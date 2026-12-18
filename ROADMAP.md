@@ -164,9 +164,16 @@
   합성 고정 데이터로 검증했다. 실제 작업물과 회고 본문, 글이 채워진 화면의 브라우저 검증은 spec 017·018로
   넘긴다. 증거는 `specs/016-retrospective-insights/verification.md`에 있다.
 
+## In progress
+
+- [pickEat 작업물과 회고 1~5편](specs/017-pickeat-retrospectives/spec.md)
+  — 016 화면에 승인된 pickEat 상세와 연재 전반부를 반영한다.
+- [다시장 작업물과 회고 6~11편](specs/018-dasijang-retrospectives/spec.md)
+  — 승인된 다시장 상세와 연재 후반부를 반영한다.
+
 ## Next interviews
 
-현재 목록의 작업물 8개는 모두 인터뷰와 구조화 상세 이전을 완료했다. 새로운 작업물을
+기존 업무 작업물 8개는 인터뷰와 구조화 상세 이전을 완료했다. 새로운 작업물을
 추가할 때도 인터뷰를 먼저 완료하고, 공개 가능한 데모가 확인된 경우에만 데모 링크를 추가한다.
 
 ### 완료한 인터뷰

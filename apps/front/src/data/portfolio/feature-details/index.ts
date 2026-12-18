@@ -1,10 +1,12 @@
 import { BLACKSTONE_BELLEFORET_RESORT_DETAIL } from './blackstone-belleforet-resort';
 import { CODI_HARNESS_DX_PLATFORM_DETAIL } from './codi-harness-dx-platform';
+import { DASIJANG_DETAIL } from './dasijang';
 import { HANMAUM_SCIENCE_INSTITUTE_DETAIL } from './hanmaum-science-institute';
 import { HIPASS_B2B_PLATFORM_DETAIL } from './hipass-b2b-platform';
 import { HOTEL_RESERVATION_PLATFORM_DETAIL } from './hotel-reservation-platform';
 import { INTEGRATED_RESERVATION_PLATFORM_DETAIL } from './integrated-reservation-platform';
 import { INTEGRATED_ACCOUNT_SERVER_DETAIL } from './integrated-sso-server';
+import { PICKEAT_DETAIL } from './pickeat';
 import { THE_SIENA_GOLF_RESERVATION_DETAIL } from './the-siena-golf-reservation';
 import { findWaypointCollisionStep } from '../swimlane-geometry';
 import {
@@ -482,6 +484,8 @@ export const validateFeatureDetail = (detail: FeatureDetailDto, featureSlug?: st
 };
 
 const featureDetails: Readonly<Record<string, FeatureDetailDto>> = Object.freeze({
+  pickeat: PICKEAT_DETAIL,
+  dasijang: DASIJANG_DETAIL,
   'codi-harness-dx-platform': CODI_HARNESS_DX_PLATFORM_DETAIL,
   'hanmaum-science-institute': HANMAUM_SCIENCE_INSTITUTE_DETAIL,
   'blackstone-belleforet-resort': BLACKSTONE_BELLEFORET_RESORT_DETAIL,
