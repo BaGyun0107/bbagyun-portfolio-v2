@@ -1,8 +1,8 @@
 # Feature Specification: pickEat 작업물과 회고 1~5편
 
-**Feature Branch** `feat/venture-retrospective-series`  
-**Created** 2026-12-18  
-**Status** In progress  
+**Feature Branch** `feat/venture-retrospective-series`
+**Created** 2026-12-18
+**Status** In progress
 **Size** Medium (017·018 공동 검토)
 
 016에서 병합한 작업물 및 회고 화면에 승인된 pickEat 상세와 회고 1~5편을 추가한다. 두 작업물은 하나의 연재를 이어서 읽을 수 있다.
@@ -34,3 +34,4 @@
 - 본문과 제목은 운영자가 편별로 승인했다. 세부 인터뷰와 근거는 비공개 기록에 보관한다.
 - 2026-12-18 운영자가 016 병합 이후 콘텐츠 적용을 요청했다.
 - 운영자가 pickEat v1·v2 실행 화면이 없다고 확인했다. 기간은 승인 문안의 2026.03–2026.09를 적용한다.
+- 2026-12-10 사용자가 회고 1편의 최종 공개 문안을 그대로 승인했다. 승인본에 있는 배우자의 생일 월일에는 배우자 이름이나 출생 연도 정보가 붙지 않는다.

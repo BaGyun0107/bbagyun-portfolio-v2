@@ -1,8 +1,8 @@
 # Feature Specification: 다시장 작업물과 회고 6~11편
 
-**Feature Branch** `feat/venture-retrospective-series`  
-**Created** 2026-12-18  
-**Status** In progress  
+**Feature Branch** `feat/venture-retrospective-series`
+**Created** 2026-12-18
+**Status** In progress
 **Size** Medium (017·018 공동 검토)
 
 016에서 병합한 작업물 및 회고 화면에 승인된 다시장 상세와 회고 6~11편을 추가한다. 두 작업물은 하나의 연재를 이어서 읽을 수 있다.
