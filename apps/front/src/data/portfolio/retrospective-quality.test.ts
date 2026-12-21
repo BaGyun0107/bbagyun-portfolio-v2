@@ -156,10 +156,15 @@ describe('인사이트 세 유형 계약', () => {
     expect((labels as Record<string, unknown>).RETROSPECTIVE_BADGE_LABEL).toBe('회고');
   });
 
-  it('공개 연재와 회고 seed는 비어 있다', () => {
-    expect(seedModule, '회고 seed 모듈이 아직 없습니다.').not.toBeNull();
-    expect(seedModule?.REAL_INSIGHT_SERIES).toEqual([]);
-    expect(seedModule?.REAL_RETROSPECTIVES).toEqual([]);
+  it('공개 연재는 pickEat 1~5편과 다시장 6~11편을 순서대로 연결한다', () => {
+    expect(seedModule?.REAL_INSIGHT_SERIES).toMatchObject([{ id: 'modu-startup-journey', title: '모두의창업 도전기' }]);
+    expect(seedModule?.REAL_RETROSPECTIVES).toMatchObject(
+      Array.from({ length: 11 }, (_, index) => ({
+        slug: `modu-startup-journey-${index + 1}`,
+        featureSlug: index < 5 ? 'pickeat' : 'dasijang',
+        retrospective: { episode: index + 1, seriesId: 'modu-startup-journey' }
+      }))
+    );
   });
 
   it('운영 코드는 시험 고정 데이터를 import하지 않는다', () => {
@@ -183,23 +188,38 @@ describe('기존 인사이트 보존', () => {
     expect(insights.slice(0, 3).map(({ slug }) => slug)).toEqual(REAL_TECHNICAL_SLUGS.slice(0, 3));
   });
 
-  it('정적 경로 slug는 17편과 별칭 하나다', () => {
-    expect(portfolio.getInsightRouteSlugs()).toEqual([...REAL_TECHNICAL_SLUGS, REAL_ALIAS_SLUG]);
+  it('정적 경로는 기술 글과 회고 11편, 기존 별칭을 포함한다', () => {
+    expect(portfolio.getInsightRouteSlugs()).toEqual([
+      ...REAL_TECHNICAL_SLUGS,
+      ...Array.from({ length: 11 }, (_, index) => `modu-startup-journey-${index + 1}`),
+      REAL_ALIAS_SLUG
+    ]);
   });
 
-  it('보관함은 2026년 한 묶음에 17편을 같은 순서로 담는다', () => {
-    expect(portfolio.getInsightArchive().map(({ year, insights }) => [year, insights.map(({ slug }) => slug)])).toEqual(
-      [['2026', REAL_TECHNICAL_SLUGS]]
+  it('보관함은 회고와 함께 2026년 기술 글을 기존 순서로 담는다', () => {
+    const archive = portfolio.getInsightArchive();
+    expect(archive).toHaveLength(1);
+    expect(archive[0]?.year).toBe('2026');
+    expect(archive[0]?.insights.filter(({ isRetrospective }) => !isRetrospective).map(({ slug }) => slug)).toEqual(
+      REAL_TECHNICAL_SLUGS
     );
   });
 
   it('태그 수와 태그별 글이 그대로다', () => {
     const tags = portfolio.getInsightTags();
 
-    expect(tags).toHaveLength(45);
-    expect(tags.slice(0, 6).map(({ tag, count }) => [tag, count])).toEqual(REAL_TOP_TAG_COUNTS);
+    expect(tags).toHaveLength(48);
+    expect(
+      tags
+        .filter(({ tag }) => !['모두의창업', 'pickEat', '다시장'].includes(tag))
+        .slice(0, 6)
+        .map(({ tag, count }) => [tag, count])
+    ).toEqual(REAL_TOP_TAG_COUNTS);
+    expect(portfolio.getInsightsByTag('모두의창업')).toHaveLength(11);
+    expect(portfolio.getInsightsByTag('pickEat')).toHaveLength(5);
+    expect(portfolio.getInsightsByTag('다시장')).toHaveLength(6);
     expect(tags.reduce((total, { count }) => total + count, 0)).toBe(
-      portfolio.getAllInsights().reduce((total, { tags: insightTags }) => total + insightTags.length, 0)
+      portfolio.getAllInsights().reduce((total, { tags: insightTags }) => total + insightTags.length, 0) + 22
     );
     expect(portfolio.getInsightsByTag('Authentication').map(({ slug }) => slug)).toEqual(
       REAL_TECHNICAL_SLUGS.filter((slug) => portfolio.getInsightBySlug(slug)?.tags.includes('Authentication'))
@@ -596,8 +616,10 @@ describe('연재 개요 조회', () => {
     expect(callCatalogQuery(createFixtureCatalog({ retrospectives: [] }), 'getInsightSeriesOverviews')).toEqual([]);
   });
 
-  it('실제 데이터에는 연재 개요가 없다', () => {
-    expect(callCatalogQuery(portfolio, 'getInsightSeriesOverviews')).toEqual([]);
+  it('공개 연재 개요는 1편부터 시작하는 11편을 담는다', () => {
+    expect(callCatalogQuery(portfolio, 'getInsightSeriesOverviews')).toMatchObject([
+      { id: 'modu-startup-journey', episodeCount: 11, firstEpisodeSlug: 'modu-startup-journey-1' }
+    ]);
   });
 });
 
@@ -641,12 +663,14 @@ describe('작업물별 회고 조회', () => {
     expect(callCatalogQuery(createFixtureCatalog(), 'getFeatureRetrospectives', featureSlug)).toEqual([]);
   });
 
-  it('실제 작업물 8개에는 연결된 회고가 없다', () => {
-    const features = portfolio.getAllFeatures();
-
-    expect(features).toHaveLength(8);
-    for (const { slug } of features) {
-      expect(callCatalogQuery(portfolio, 'getFeatureRetrospectives', slug), slug).toEqual([]);
+  it('두 작업물에는 해당 편만 연결하고 기존 작업물에는 연재를 추가하지 않는다', () => {
+    const expected: Record<string, number[]> = { pickeat: [1, 2, 3, 4, 5], dasijang: [6, 7, 8, 9, 10, 11] };
+    for (const { slug } of portfolio.getAllFeatures()) {
+      const groups = callCatalogQuery<FeatureRetrospectiveGroup[]>(portfolio, 'getFeatureRetrospectives', slug);
+      expect(
+        groups?.flatMap(({ episodes }) => episodes.map(({ episode }) => episode)),
+        slug
+      ).toEqual(expected[slug] ?? []);
     }
   });
 });
@@ -686,7 +710,7 @@ describe('회고 글의 편 위치 조회', () => {
     }
   );
 
-  it('실제 인사이트는 모두 편 위치가 없다', () => {
+  it('기존 기술 인사이트에는 편 위치가 없다', () => {
     for (const slug of REAL_TECHNICAL_SLUGS) {
       expect(callCatalogQuery(portfolio, 'getRetrospectiveContext', slug), slug).toBeNull();
     }
@@ -798,11 +822,10 @@ describe('회고형을 포함하는 조회', () => {
     ]);
   });
 
-  it('실제 보관함에는 회고형 표시가 없다', () => {
+  it('공개 보관함에서 회고 11편만 회고형 표시를 갖는다', () => {
     const items = portfolio.getInsightArchive().flatMap(({ insights }) => insights);
-
-    expect(items).toHaveLength(17);
-    expect(items.filter(({ isRetrospective }) => isRetrospective !== false)).toEqual([]);
+    expect(items).toHaveLength(28);
+    expect(items.filter(({ isRetrospective }) => isRetrospective)).toHaveLength(11);
   });
 });
 

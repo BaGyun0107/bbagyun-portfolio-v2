@@ -108,10 +108,12 @@ describe('인사이트 목록 페이지 조합', () => {
     expect(count(html, 'data-slot="insight-series-list"')).toBe(1);
   });
 
-  it('실제 데이터로 그린 목록에는 연재 카드가 없다', () => {
+  it('실제 목록에는 모두의창업 연재 카드가 있다', () => {
     const html = renderToStaticMarkup(InsightsPage());
 
-    expect(html).not.toMatch(/회고 연재|연표 보기|처음부터 읽기|<details|data-slot="insight-series-list"/);
+    expect(html).toContain('모두의창업 도전기');
+    expect(html).toContain('href="/insights/modu-startup-journey-1"');
+    expect(count(html, 'data-slot="insight-series-list"')).toBe(1);
     expect(count(html, 'href="/insights/')).toBeGreaterThanOrEqual(17);
   });
 });
@@ -175,7 +177,7 @@ describe('작업물 상세 페이지 조합', () => {
     expect(html).not.toContain('fixture-retro-');
   });
 
-  it('실제 작업물 상세에는 회고 영역이 없다', async () => {
+  it('회고가 연결되지 않은 하네스 작업물에는 회고 영역이 없다', async () => {
     const html = renderToStaticMarkup(
       await FeatureDetailPage({ params: Promise.resolve({ slug: 'codi-harness-dx-platform' }) })
     );
@@ -337,14 +339,14 @@ describe('보관함과 태그 페이지 조합', () => {
     expect(retrospectiveCard.match(RETROSPECTIVE_BADGE)).toHaveLength(1);
   });
 
-  it('실제 데이터의 보관함과 태그에는 회고 표시가 없다', async () => {
+  it('공개 보관함은 회고를 표시하고 Architecture 태그의 기술 글은 기존 표시를 유지한다', async () => {
     const archive = renderToStaticMarkup(InsightsArchivePage());
     const tagged = renderToStaticMarkup(
       await InsightsTagsPage({ searchParams: Promise.resolve({ tag: 'Architecture' }) })
     );
 
-    expect(archive.match(/<li/g)).toHaveLength(17);
-    expect(archive.match(RETROSPECTIVE_BADGE)).toBeNull();
+    expect(archive.match(/<li/g)).toHaveLength(28);
+    expect(archive.match(RETROSPECTIVE_BADGE)).toHaveLength(11);
     expect(textOf(tagged)).toContain('(7개의 게시물)');
     expect(tagged.match(RETROSPECTIVE_BADGE)).toBeNull();
   });

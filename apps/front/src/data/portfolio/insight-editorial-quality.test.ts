@@ -655,8 +655,8 @@ describe('호텔 예약 플랫폼 세 시각 자료의 비중복 계약', () => 
 });
 
 describe('인사이트 inventory와 legacy preservation boundary', () => {
-  it('작업물 8개, 공부 기록 1개, canonical 인사이트 17개를 유지한다', () => {
-    expect(getAllFeatures()).toHaveLength(8);
+  it('작업물 10개, 공부 기록 1개, 기술 인사이트 17개를 제공한다', () => {
+    expect(getAllFeatures()).toHaveLength(10);
     expect(getAllStudies()).toHaveLength(1);
     expect(getAllInsights()).toHaveLength(17);
   });

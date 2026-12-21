@@ -1,3 +1,5 @@
+import { VENTURE_FEATURES } from './venture-features';
+
 import type { FeatureCategory, FeatureStatus } from './types/feature.dto';
 
 // prisma/data/features.ts
@@ -32,6 +34,7 @@ const PROJECT_STATUS_REASON_BY_SLUG: Readonly<Record<string, string>> = {
 export const getProjectStatusReason = (slug: string): string | undefined => PROJECT_STATUS_REASON_BY_SLUG[slug];
 
 export const REAL_FEATURES: SeedFeature[] = [
+  ...VENTURE_FEATURES,
   {
     slug: 'codi-harness-dx-platform',
     title: '사내 DX 하네스 v2 구축',
