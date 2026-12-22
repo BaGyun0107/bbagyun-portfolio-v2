@@ -11,18 +11,46 @@ import {
 export const ARCHIFY_PREVIEW_ROOT_MARGIN = '240px 0px';
 export const ARCHIFY_PREPARE_TIMEOUT_MS = 5_000;
 
-const ARCHIFY_EMBED_ASPECT_RATIOS: Record<FeatureArchifyUrl, number> = {
-  '/diagrams/codi-harness-dx-platform/design-development-verification.html': 869 / 836,
-  '/diagrams/codi-harness-dx-platform/cicd-secrets-deployment.html': 866 / 836,
-  '/diagrams/hanmaum-science-institute/ingestion-and-recovery.html': 805 / 836,
-  '/diagrams/hanmaum-science-institute/search-request-flow.html': 901 / 528,
-  '/diagrams/blackstone-belleforet-resort/payment-and-compensation.html': 945 / 1076,
-  '/diagrams/hipass-b2b-platform/order-payment-compensation.html': 937 / 836,
-  '/diagrams/hotel-reservation-platform/platform-change-verification-deployment.html': 1085 / 528,
-  '/diagrams/integrated-sso-server/central-account-auth-flow.html': 930 / 1316,
-  '/diagrams/integrated-reservation-platform/uat-booking-payment-flow.html': 966 / 786,
-  '/diagrams/the-siena-golf-reservation/reservation-request-and-exception-flow.html': 1362 / 652,
-  '/diagrams/integrated-reservation-platform/core-product-relationships.html': 1040 / 650
+interface ArchifyContentBounds {
+  /** 그림 파일의 viewBox 폭 */
+  width: number;
+  /** 숨기는 범례를 뺀 내용의 위쪽 끝 */
+  top: number;
+  /** 숨기는 범례를 뺀 내용의 아래쪽 끝 */
+  bottom: number;
+}
+
+export interface ArchifyViewBox {
+  y: number;
+  width: number;
+  height: number;
+}
+
+/** 내용 위아래에 남기는 여백. 그림 좌표 단위다. */
+export const ARCHIFY_CANVAS_PADDING = 24;
+
+// 그림 파일의 캔버스는 숨긴 범례 자리까지 잡아 위아래가 비므로 내용 범위만 보인다.
+// 파일을 다시 만들면 값도 다시 재야 한다. e2e/diagram-dialog.spec.ts가 어긋난 값을 잡는다.
+const ARCHIFY_CONTENT_BOUNDS: Record<FeatureArchifyUrl, ArchifyContentBounds> = {
+  '/diagrams/codi-harness-dx-platform/design-development-verification.html': { width: 834, top: 52, bottom: 404 },
+  '/diagrams/codi-harness-dx-platform/cicd-secrets-deployment.html': { width: 881, top: 52, bottom: 404 },
+  '/diagrams/hanmaum-science-institute/ingestion-and-recovery.html': { width: 941, top: 52, bottom: 404 },
+  '/diagrams/hanmaum-science-institute/search-request-flow.html': { width: 901, top: 52, bottom: 404 },
+  '/diagrams/blackstone-belleforet-resort/payment-and-compensation.html': { width: 1057, top: 52, bottom: 409 },
+  '/diagrams/hipass-b2b-platform/order-payment-compensation.html': { width: 1090, top: 52, bottom: 404 },
+  '/diagrams/hotel-reservation-platform/platform-change-verification-deployment.html': {
+    width: 1085,
+    top: 16,
+    bottom: 404
+  },
+  '/diagrams/integrated-sso-server/central-account-auth-flow.html': { width: 1066, top: 52, bottom: 528 },
+  '/diagrams/integrated-reservation-platform/uat-booking-payment-flow.html': { width: 966, top: 52, bottom: 678 },
+  '/diagrams/the-siena-golf-reservation/reservation-request-and-exception-flow.html': {
+    width: 1362,
+    top: 36,
+    bottom: 544
+  },
+  '/diagrams/integrated-reservation-platform/core-product-relationships.html': { width: 1040, top: 72, bottom: 574 }
 };
 
 const APPROVED_ARCHIFY_EMBED_URLS = new Set<string>([
@@ -103,8 +131,30 @@ const ARCHIFY_SEMANTIC_KINDS = ['frontend', 'backend', 'cloud', 'messagebus', 'e
 export const isApprovedArchifyEmbedUrl = (url: string): url is FeatureArchifyUrl =>
   APPROVED_ARCHIFY_EMBED_URLS.has(url);
 
-export const getArchifyEmbedAspectRatio = (url: string): number | undefined =>
-  isApprovedArchifyEmbedUrl(url) ? ARCHIFY_EMBED_ASPECT_RATIOS[url] : undefined;
+/** 그림에서 화면에 보일 영역. 승인되지 않은 주소면 `undefined`다. */
+export const getArchifyViewBox = (url: string): ArchifyViewBox | undefined => {
+  if (!isApprovedArchifyEmbedUrl(url)) return undefined;
+  const { width, top, bottom } = ARCHIFY_CONTENT_BOUNDS[url];
+
+  return { y: top - ARCHIFY_CANVAS_PADDING, width, height: bottom - top + ARCHIFY_CANVAS_PADDING * 2 };
+};
+
+export const getArchifyEmbedAspectRatio = (url: string): number | undefined => {
+  const viewBox = getArchifyViewBox(url);
+
+  return viewBox && viewBox.width / viewBox.height;
+};
+
+export const cropArchifyCanvas = (artifactDocument: Document, url: string): void => {
+  const viewBox = getArchifyViewBox(url);
+  if (!viewBox) return;
+
+  artifactDocument
+    .querySelector('.diagram-container > svg')
+    ?.setAttribute('viewBox', `0 ${viewBox.y} ${viewBox.width} ${viewBox.height}`);
+  // 배경 격자는 크기만 100%라서 시작점을 함께 옮기지 않으면 아래쪽이 빈다.
+  artifactDocument.querySelector('.diagram-container > svg > rect[width="100%"]')?.setAttribute('y', String(viewBox.y));
+};
 
 export const getNextArchifyEmbedState = (state: ArchifyEmbedState, event: ArchifyEmbedEvent): ArchifyEmbedState => {
   if (event === 'failed') return 'fallback';
@@ -254,6 +304,7 @@ export const prepareArchifyFrame = (
 
 const applyArchifyFrameFromPortfolioTheme = (frame: HTMLIFrameElement, mode: ArchifyEmbedMode): void => {
   prepareArchifyFrame(frame, mode, readPortfolioTheme());
+  if (frame.contentDocument) cropArchifyCanvas(frame.contentDocument, new URL(frame.src).pathname);
 };
 
 const observePortfolioTheme = (onChange: () => void): ArchifyEmbedThemeObserver | null => {
@@ -349,11 +400,6 @@ export function ArchifyEmbed({ url, mode, title, describedBy, fallback, legacySu
 
   useEffect(() => () => controller.cleanup(), [controller]);
 
-  const readyClassName =
-    mode === 'preview'
-      ? 'relative min-w-0 w-full max-w-full overflow-hidden'
-      : 'relative min-h-80 min-w-0 w-full max-w-full overflow-hidden';
-
   return (
     <div
       ref={wrapperRef}
@@ -364,7 +410,7 @@ export function ArchifyEmbed({ url, mode, title, describedBy, fallback, legacySu
       role='img'
       aria-label={`${title} ${mode === 'preview' ? '미리보기' : '상세 보기'}`}
       aria-describedby={describedBy}
-      className={view.shouldShowFallback ? 'relative min-w-0 w-full max-w-full overflow-hidden' : readyClassName}
+      className='relative min-w-0 w-full max-w-full overflow-hidden'
       style={view.aspectRatio ? { aspectRatio: view.aspectRatio } : undefined}
     >
       {view.shouldShowPlaceholder ? (
