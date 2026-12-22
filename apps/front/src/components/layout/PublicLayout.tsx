@@ -1,3 +1,4 @@
+import { HydrationSafeSlot } from './HydrationSafeSlot';
 import { SiteFooter } from './SiteFooter';
 import { SiteHeader } from './SiteHeader';
 
@@ -12,7 +13,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
       </a>
       <SiteHeader />
       <main id='main' tabIndex={-1} className='flex-1 outline-none'>
-        {children}
+        <HydrationSafeSlot>{children}</HydrationSafeSlot>
       </main>
       <SiteFooter />
     </div>

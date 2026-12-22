@@ -234,7 +234,6 @@ describe('InsightVisual', () => {
   it('data-flow의 질문·대체 설명과 정상·성공·실패·재시도 관계를 문자로 제공한다', () => {
     const html = render(dataFlow);
 
-    expect(html).toContain('aria-labelledby="settlement-retry-title"');
     expect(html).toContain(dataFlow.question);
     expect(html).toContain(dataFlow.textAlternative);
     for (const label of ['정상', '성공', '실패', '재시도']) expect(html).toContain(label);

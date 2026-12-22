@@ -10,19 +10,14 @@ interface ProjectRetrospectivesProps {
 
 export const PROJECT_RETROSPECTIVES_SECTION = { id: 'project-retrospectives', label: '이 작업의 회고' } as const;
 
-const HEADING_ID = 'project-retrospectives-title';
 const LINK_CLASS = 'inline-block text-link underline underline-offset-3 hover:text-link-hover';
 
 export function ProjectRetrospectives({ groups }: ProjectRetrospectivesProps) {
   if (groups.length === 0) return null;
 
   return (
-    <section
-      id={PROJECT_RETROSPECTIVES_SECTION.id}
-      aria-labelledby={HEADING_ID}
-      className='mt-14 min-w-0 scroll-mt-20 tablet:mt-18'
-    >
-      <h2 id={HEADING_ID} className='text-[clamp(1.5rem,2.2vw,1.875rem)] font-bold leading-[1.3] tracking-[-0.025em]'>
+    <div id={PROJECT_RETROSPECTIVES_SECTION.id} className='mt-14 min-w-0 scroll-mt-20 tablet:mt-18'>
+      <h2 className='text-[clamp(1.5rem,2.2vw,1.875rem)] font-bold leading-[1.3] tracking-[-0.025em]'>
         {PROJECT_RETROSPECTIVES_SECTION.label}
       </h2>
       {groups.map(({ series, episodes }) => (
@@ -45,6 +40,6 @@ export function ProjectRetrospectives({ groups }: ProjectRetrospectivesProps) {
           연재 전체 보기
         </Link>
       </p>
-    </section>
+    </div>
   );
 }

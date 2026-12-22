@@ -59,7 +59,7 @@ export function HomeInsights() {
               >
                 <Link
                   href={`/insights/${insight.slug}`}
-                  className={cn('group grid gap-1.5', isLead ? 'gap-2 pb-8' : 'border-t py-5')}
+                  className={cn('group grid gap-1.5', isLead ? 'gap-2.5 pb-8' : 'border-t py-5')}
                 >
                   <span className='text-[13px] leading-normal text-muted-foreground'>{getInsightMeta(insight)}</span>
                   <h3

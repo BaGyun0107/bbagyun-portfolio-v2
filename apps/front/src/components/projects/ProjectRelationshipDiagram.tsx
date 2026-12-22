@@ -134,7 +134,7 @@ export function ProjectRelationshipDiagram({ diagram }: ProjectRelationshipDiagr
 
   return (
     <article data-relationship-diagram='summary' aria-labelledby={titleId} className='mt-10 min-w-0 first:mt-0'>
-      <header className='flex flex-wrap items-center justify-between gap-x-4 gap-y-2'>
+      <header className='flex flex-wrap items-center justify-between gap-x-4 gap-y-6'>
         <h3 id={titleId} className='text-[19px] font-semibold leading-[1.45]'>
           {diagram.title}
         </h3>

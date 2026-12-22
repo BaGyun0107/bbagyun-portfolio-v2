@@ -53,16 +53,11 @@ function InsightVisualSummary({ visual }: InsightVisualProps) {
 }
 
 export function InsightVisual({ visual }: InsightVisualProps) {
-  const titleId = `${visual.id}-title`;
-
   return (
     <Dialog>
-      <section aria-labelledby={titleId} data-insight-visual-summary={visual.variant} className='min-w-0'>
-        <div className='flex flex-wrap items-start justify-between gap-x-4 gap-y-3'>
-          <h2
-            id={titleId}
-            className='min-w-0 text-[clamp(1.5rem,2.2vw,1.875rem)] font-bold leading-[1.3] tracking-[-0.025em] [overflow-wrap:anywhere]'
-          >
+      <div data-insight-visual-summary={visual.variant} className='min-w-0'>
+        <div className='flex flex-wrap items-start justify-between gap-x-4 gap-y-6'>
+          <h2 className='min-w-0 text-[clamp(1.5rem,2.2vw,1.875rem)] font-bold leading-[1.3] tracking-[-0.025em] [overflow-wrap:anywhere]'>
             {visual.title}
           </h2>
           <DialogTrigger asChild>
@@ -76,7 +71,7 @@ export function InsightVisual({ visual }: InsightVisualProps) {
           <p>{visual.textAlternative}</p>
         </div>
         <InsightVisualSummary visual={visual} />
-      </section>
+      </div>
 
       <DialogContent className='max-h-[90vh] overflow-y-auto sm:max-w-[min(72rem,calc(100%-2rem))]'>
         <DialogHeader className='pr-8'>

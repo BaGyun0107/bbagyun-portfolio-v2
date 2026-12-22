@@ -88,13 +88,11 @@ describe('작업물 상세의 회고 영역', () => {
   const renderGroups = (slug: string) =>
     renderToStaticMarkup(<ProjectRetrospectives groups={catalog.getFeatureRetrospectives(slug)} />);
 
-  it('제목 이 작업의 회고로 이름 붙은 section에 연재 제목과 그 작업물의 편만 보인다', () => {
+  it('제목 이 작업의 회고 아래에 연재 제목과 그 작업물의 편만 보인다', () => {
     const html = renderGroups('fixture-project-a');
-    const headingId = openingTags(html, 'section')[0]?.match(/aria-labelledby="([^"]+)"/)?.[1];
     const items = listItems(html);
 
-    expect(openingTags(html, 'section')).toHaveLength(1);
-    expect(html).toMatch(new RegExp(`<h2[^>]*id="${headingId}"[^>]*>이 작업의 회고</h2>`));
+    expect(html).toMatch(/^<div id="project-retrospectives"[^>]*><h2[^>]*>이 작업의 회고<\/h2>/);
     expect(html).toMatch(/<h3[^>]*>합성 연재 도전기<\/h3>/);
     expect(items.map((item) => item.match(/href="([^"]+)"/)?.[1])).toEqual([
       '/insights/fixture-retro-1',

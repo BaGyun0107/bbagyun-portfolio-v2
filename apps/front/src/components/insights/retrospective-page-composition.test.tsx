@@ -136,7 +136,7 @@ const renderProjectPage = (catalog: FixtureCatalog, slug: string) =>
     (await import('@/app/(public)/projects/[slug]/page')).default({ params: Promise.resolve({ slug }) })
   );
 
-const RETROSPECTIVES_SECTION = /<section[^>]*aria-labelledby="project-retrospectives-title"[\s\S]*?<\/section>/;
+const RETROSPECTIVES_SECTION = /<div id="project-retrospectives"[\s\S]*?연재 전체 보기<\/a>/;
 
 /** 본문 열이 끝난 뒤 처음 나오는 영역이다. */
 const AFTER_CONTENT = 'mailto:';
@@ -187,7 +187,7 @@ describe('작업물 상세 페이지 조합', () => {
 
     expect(html).toContain(AFTER_CONTENT);
     expect(html).not.toContain('이 작업의 회고');
-    expect(html).not.toContain('project-retrospectives-title');
+    expect(html).not.toContain('project-retrospectives');
     expect(html).not.toContain('fixture-retro-');
   });
 
@@ -198,7 +198,7 @@ describe('작업물 상세 페이지 조합', () => {
 
     expect(html).toContain(AFTER_CONTENT);
     expect(html).not.toContain('이 작업의 회고');
-    expect(html).not.toContain('project-retrospectives-title');
+    expect(html).not.toContain('project-retrospectives');
   });
 });
 

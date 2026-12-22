@@ -46,6 +46,8 @@ test('모든 공개 주소가 열리고 자기 제목과 설명을 가진다', a
     expect(response.status(), path).toBe(200);
     expect(html, path).toMatch(/<meta name="description" content="[^"]+"/);
     expect(html.match(/<h1/g), path).toHaveLength(1);
+    // 본문이 뒤늦게 채워지는 조각으로 오면 스크립트가 돌기 전에는 보이지 않는다. 요청할 때 만드는 태그만 예외다.
+    if (!path.startsWith('/insights/tags')) expect(html, path).not.toMatch(/hidden="" id="S:/);
     if (path.includes('?')) continue;
 
     const title = html.match(/<title>([^<]+)<\/title>/)?.[1] ?? '';

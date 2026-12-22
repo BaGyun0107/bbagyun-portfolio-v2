@@ -83,11 +83,11 @@ for (const [project, label, start, end] of [
     test.setTimeout(90_000);
     const path = `/projects/${project}`;
     await page.goto(path);
-    await expect(page.getByRole('region', { name: '이 작업의 회고' }).locator('li a')).toHaveCount(end - start + 1);
+    await expect(page.locator('#project-retrospectives li a')).toHaveCount(end - start + 1);
     await expect(page.getByRole('main').locator('img[src^="/projects/dasijang/"]')).toHaveCount(0);
 
     for (let episode = start; episode <= end; episode += 1) {
-      const link = page.getByRole('region', { name: '이 작업의 회고' }).locator(`a[href="${episodePath(episode)}"]`);
+      const link = page.locator('#project-retrospectives').locator(`a[href="${episodePath(episode)}"]`);
       await openWithKeyboard(page, link, episodePath(episode));
 
       await expect(page.getByRole('navigation', { name: `${SERIES_TITLE} 연재 이동` })).toContainText(
