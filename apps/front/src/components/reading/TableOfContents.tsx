@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from 'react';
 
+import { HashLink } from './HashLink';
+
 export interface TableOfContentsItem {
   id: string;
   label: string;
@@ -37,13 +39,13 @@ export function TableOfContents({ label, items }: TableOfContentsProps) {
       <ol className='grid gap-0.5 border-l'>
         {items.map(({ id, label: itemLabel }) => (
           <li key={id}>
-            <a
+            <HashLink
               href={`#${id}`}
               aria-current={currentId === id ? 'true' : undefined}
               className='-ml-px block border-l-2 border-transparent py-1.5 pl-4 text-sm text-muted-foreground hover:text-foreground aria-[current]:border-link aria-[current]:text-foreground'
             >
               {itemLabel}
-            </a>
+            </HashLink>
           </li>
         ))}
       </ol>

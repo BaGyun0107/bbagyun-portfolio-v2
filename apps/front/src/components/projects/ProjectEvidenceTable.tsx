@@ -45,7 +45,7 @@ export function ProjectEvidenceTable({ highlights }: ProjectEvidenceTableProps) 
               role='cell'
               className='block py-0.5 font-medium tabular-nums tablet:table-cell tablet:min-w-[9em] tablet:py-3.5 tablet:pr-4'
             >
-              {metric.value}
+              {formatKoreanPeriod(metric.value)}
             </td>
             <td role='cell' className='block py-0.5 text-muted-foreground tablet:table-cell tablet:py-3.5'>
               {getMetricNote(metric)} · {formatKoreanPeriod(metric.evidence)}

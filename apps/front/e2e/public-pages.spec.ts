@@ -68,16 +68,14 @@ test('없는 주소는 404와 되돌아갈 링크를 보인다', async ({ page }
 });
 
 for (const width of [320, 390, 768, 1024, 1440, 1920, 2560]) {
-  test(`${width}px에서 모든 틀의 화면에 가로 넘침이 없다`, async ({ page }) => {
-    test.setTimeout(90_000);
+  test(`${width}px에서 모든 틀의 화면에 가로 넘침이 없다`, async ({ page, request }) => {
+    test.setTimeout(120_000);
     await page.setViewportSize({ width, height: 900 });
     for (const path of [
       ...STATIC_PATHS,
       ...PROJECT_PATHS,
-      '/insights/modu-startup-journey-9',
-      '/insights/codi-harness-dx-platform-design',
-      '/insights/cloudflare-tunnel-zero-trust-cicd-and-troubleshooting',
-      '/insights/https-and-plaintext-password-transmission',
+      ...(await getInsightPaths(request)),
+      '/insights#series',
       '/nope'
     ]) {
       await page.goto(path);

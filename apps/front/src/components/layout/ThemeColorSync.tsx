@@ -12,10 +12,19 @@ export function ThemeColorSync() {
 
   useEffect(() => {
     if (resolvedTheme !== 'light' && resolvedTheme !== 'dark') return;
+    const color = THEME_COLORS[resolvedTheme];
 
-    document
-      .querySelectorAll('meta[name="theme-color"]')
-      .forEach((meta) => meta.setAttribute('content', THEME_COLORS[resolvedTheme]));
+    const sync = () => {
+      for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
+        if (meta.getAttribute('content') !== color) meta.setAttribute('content', color);
+      }
+    };
+    sync();
+
+    // 다른 화면으로 옮기면 Next.js가 이 태그를 서버의 값으로 다시 넣는다.
+    const observer = new MutationObserver(sync);
+    observer.observe(document.head, { childList: true, subtree: true, attributeFilter: ['content'] });
+    return () => observer.disconnect();
   }, [resolvedTheme]);
 
   return null;

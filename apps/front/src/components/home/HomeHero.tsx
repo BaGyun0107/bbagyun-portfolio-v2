@@ -7,6 +7,7 @@ import {
   hasObjectIllustration,
   type FeatureArtKey
 } from '@/components/illustrations/Illustration';
+import { HashLink } from '@/components/reading/HashLink';
 import { getAllFeatures } from '@/data/portfolio';
 import { getFeatureLabel } from '@/data/portfolio/feature-display';
 import { AUTHOR_NAME, getAuthorIntroduction } from '@/lib/author';
@@ -47,15 +48,15 @@ export function HomeHero() {
             ))}
         </p>
         <div className='mt-6 flex flex-wrap items-center gap-x-6 gap-y-3.5'>
-          <a
+          <HashLink
             href='#works'
             className='inline-flex h-12 items-center rounded-full bg-primary px-[26px] font-semibold text-primary-foreground hover:bg-primary-hover'
           >
             작업물 보기
-          </a>
-          <a href='#contact' className='font-medium text-link underline-offset-4 hover:underline'>
+          </HashLink>
+          <HashLink href='#contact' className='font-medium text-link underline-offset-4 hover:underline'>
             문의하기
-          </a>
+          </HashLink>
         </div>
         <p className='mt-[18px] text-[13px] leading-normal text-muted-foreground'>
           서울 · 코디웍스 2023년 4월부터 · 새로운 기회 탐색 중

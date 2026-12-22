@@ -14,6 +14,7 @@ export function HomeWorks() {
   return (
     <section
       id='works'
+      tabIndex={-1}
       aria-labelledby='works-title'
       className='scene-works wrap flex scroll-mt-(--header-height) flex-col justify-center py-20 tablet:py-28 desktop:min-h-svh'
     >

@@ -38,12 +38,17 @@ test.describe('테마', () => {
 
     await page.reload();
     await expect(page.locator('body')).toHaveCSS('background-color', DARK);
-    await expect(page.locator('meta[name="theme-color"]').first()).toHaveAttribute('content', '#0f1214');
 
     await page.getByRole('navigation', { name: '주요 메뉴' }).getByRole('link', { name: '소개' }).click();
     await expect(page).toHaveURL('/about');
     await expect(page.locator('body')).toHaveCSS('background-color', DARK);
     await expect(page.getByRole('button', { name: '밝은 화면으로 전환' })).toBeVisible();
+    // 다른 화면의 태그가 늦게 들어와 값을 되돌리는지 보려고 잠시 뒤에 읽는다.
+    await page.waitForTimeout(500);
+    const themeColors = await page
+      .locator('meta[name="theme-color"]')
+      .evaluateAll((metas) => metas.map((meta) => meta.getAttribute('content')));
+    expect(new Set(themeColors)).toEqual(new Set(['#0f1214']));
     expect(errors.filter((text) => /hydrat/i.test(text))).toEqual([]);
   });
 });

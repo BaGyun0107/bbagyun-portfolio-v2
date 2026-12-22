@@ -92,12 +92,14 @@ const createPinnedScene = (scene: HTMLElement): (() => void) => {
     for (const caption of captions) caption.style.opacity = String(captionIn);
     if (captionIn > 0) worksHead.querySelector('[data-line="waiting"]')?.setAttribute('data-line', 'shown');
 
-    scene.toggleAttribute('data-passive', progress > 0.3);
+    scene.toggleAttribute('data-moving', progress > 0.01);
+    scene.toggleAttribute('data-passive', textOut === 1);
     works.style.pointerEvents = progress < 0.6 ? 'none' : '';
   };
 
   const reset = () => {
     scene.removeAttribute('data-pinned');
+    scene.removeAttribute('data-moving');
     scene.removeAttribute('data-passive');
     document.documentElement.classList.remove('home-snap');
     end.removeAttribute('id');
@@ -151,10 +153,20 @@ const createPinnedScene = (scene: HTMLElement): (() => void) => {
   wide.addEventListener('change', update, { signal });
   reducedMotion.addEventListener('change', update, { signal });
   // 아직 보이지 않는 카드나 이미 사라진 히어로에 초점이 가면 그것이 보이는 끝으로 옮긴다.
-  works.addEventListener('focusin', () => isPinned() && getProgress() < 1 && scrollToProgress(1), { signal });
-  query('.scene-hero')?.addEventListener('focusin', () => isPinned() && getProgress() > 0 && scrollToProgress(0), {
-    signal
-  });
+  // 마우스로 누를 때도 초점이 가는데, 그때 옮기면 손을 떼기 전에 버튼이 자리를 벗어나 클릭이 사라진다.
+  const revealOnFocus = (area: HTMLElement | null, progress: 0 | 1) =>
+    area?.addEventListener(
+      'focusin',
+      ({ target }) => {
+        if (!isPinned() || getProgress() === progress) return;
+        if (target instanceof Element && target.matches(':focus-visible')) scrollToProgress(progress);
+      },
+      { signal }
+    );
+  revealOnFocus(works, 1);
+  revealOnFocus(query('.scene-hero'), 0);
+  // 장면 끝은 작업물 뒤에 있어, 여기서 Tab을 이으면 카드를 모두 지나친다.
+  end.addEventListener('focus', () => works.focus({ preventScroll: true }), { signal });
 
   update();
   if (isPinned() && window.location.hash === `#${WORKS_ID}`) scrollToProgress(1);

@@ -13,6 +13,7 @@ import {
 import {
   isFeatureSwimlaneArchifyUrlForSwimlane,
   type FeatureSwimlane,
+  type FeatureSwimlaneEdge,
   type FeatureSwimlaneStep
 } from '@/data/portfolio';
 import { groupFlowBranches } from '@/lib/flow-groups';
@@ -29,25 +30,44 @@ interface SwimlaneVisualProps {
   describedBy: string;
 }
 
-/**
- * 시작 단계에서 정상 진행 선만 따라 닿는 단계를 행 순서로 돌려준다. 한 단계에서 갈라진 것은 한 묶음이다.
- * 중단·복구 단계를 순서에 섞으면 늘 거치는 단계처럼 읽히므로 예외 설명과 전체 그림에만 남긴다.
- */
-export const getMainFlowSteps = ({
-  steps,
-  edges
-}: Pick<FeatureSwimlane, 'steps' | 'edges'>): FeatureSwimlaneStep[][] => {
-  const reached = new Set(steps.filter(({ shape }) => shape === 'start').map(({ id }) => id));
-  const normalEdges = edges.filter(({ kind }) => kind === 'normal');
+type MainFlowStep = FeatureSwimlaneStep & { condition?: string };
+
+/** 시작 단계에서 선을 따라 닿는 단계를 모은다. `skippedId`를 주면 그 단계를 거치지 않고 닿는 것만 남는다. */
+const getReachedIds = (steps: FeatureSwimlaneStep[], edges: FeatureSwimlaneEdge[], skippedId?: string): Set<string> => {
+  const reached = new Set(steps.filter(({ id, shape }) => shape === 'start' && id !== skippedId).map(({ id }) => id));
 
   // Set은 순회하는 동안 더해진 항목도 이어서 돌므로 닿는 단계를 끝까지 따라간다.
   for (const id of reached) {
-    for (const { from, to } of normalEdges) if (from === id) reached.add(to);
+    for (const { from, to } of edges) if (from === id && to !== skippedId) reached.add(to);
   }
 
-  const mainSteps = steps.filter(({ id }) => reached.has(id)).sort((a, b) => a.row - b.row);
+  return reached;
+};
 
-  return groupFlowBranches(mainSteps, normalEdges);
+/**
+ * 시작 단계에서 정상 진행 선만 따라 닿는 단계를 행 순서로 돌려준다. 한 단계에서 갈라진 것은 한 묶음이다.
+ * 중단·복구 단계를 순서에 섞으면 늘 거치는 단계처럼 읽히므로 예외 설명과 전체 그림에만 남긴다.
+ * 정상 진행이어도 건너뛸 수 있는 단계에는 들어가는 선에 적힌 조건을 붙인다.
+ */
+export const getMainFlowSteps = ({ steps, edges }: Pick<FeatureSwimlane, 'steps' | 'edges'>): MainFlowStep[][] => {
+  const normalEdges = edges.filter(({ kind }) => kind === 'normal');
+  const reached = getReachedIds(steps, normalEdges);
+  const mainSteps = steps.filter(({ id }) => reached.has(id)).sort((a, b) => a.row - b.row);
+  const lastSteps = mainSteps.filter(({ id }) => !normalEdges.some(({ from }) => from === id));
+  const conditions = new Map<string, string>();
+
+  return groupFlowBranches(mainSteps, normalEdges).map((group) => {
+    const [step, ...siblings] = group;
+    if (siblings.length > 0) return group;
+
+    const reachedWithout = getReachedIds(steps, normalEdges, step.id);
+    const incoming = normalEdges.filter(({ to }) => to === step.id);
+    const condition = incoming.length === 1 ? (incoming[0].label ?? conditions.get(incoming[0].from)) : undefined;
+    if (!condition || !lastSteps.some(({ id }) => reachedWithout.has(id))) return group;
+
+    conditions.set(step.id, condition);
+    return [{ ...step, condition }];
+  });
 };
 
 function ArchifySwimlaneLegend({ title }: { title: string }) {

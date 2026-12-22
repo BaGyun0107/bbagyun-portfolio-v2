@@ -152,9 +152,12 @@
     will-change: transform, opacity;
   }
 
-  /* 장면 중간에는 히어로가 작업물 위에 겹쳐 있어 클릭만 막는다. 숨기면 Shift+Tab으로 돌아갈 수 없다. */
+  /*
+   * 장면 중간에는 히어로가 작업물 위에 겹쳐 있어 클릭만 막는다. 숨기면 Shift+Tab으로 돌아갈 수 없다.
+   * 사물의 링크는 그림을 따라가지 않으므로 움직이기 시작하면 바로 막는다.
+   */
   .scene[data-passive] .scene-hero,
-  .scene[data-passive] .stage-object-link {
+  .scene[data-moving] .stage-object-link {
     pointer-events: none;
   }
 
