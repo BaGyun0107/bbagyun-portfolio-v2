@@ -175,7 +175,7 @@ describe('작업물 상세의 회고 영역', () => {
     await loadComponent('../projects/ProjectRetrospectives.tsx', 'ProjectRetrospectives');
   });
 
-  it('제목 이 프로젝트의 회고로 이름 붙은 section에 연재 제목과 그 작업물의 편만 보인다', () => {
+  it('제목 이 작업의 회고로 이름 붙은 section에 연재 제목과 그 작업물의 편만 보인다', () => {
     const html = render('ProjectRetrospectives', { groups: getFeatureGroups('fixture-project-a') });
     const section = openingTags(html, 'section')[0] ?? '';
     const headingId = section.match(/aria-labelledby="([^"]+)"/)?.[1];
@@ -183,7 +183,7 @@ describe('작업물 상세의 회고 영역', () => {
 
     expect(openingTags(html, 'section')).toHaveLength(1);
     expect(headingId).toBeTruthy();
-    expect(html).toMatch(new RegExp(`<h2[^>]*id="${headingId}"[^>]*>이 프로젝트의 회고</h2>`));
+    expect(html).toMatch(new RegExp(`<h2[^>]*id="${headingId}"[^>]*>이 작업의 회고</h2>`));
     expect(html).toMatch(/<h3[^>]*>합성 연재 도전기<\/h3>/);
     expect(items.map((item) => item.match(/href="([^"]+)"/)?.[1])).toEqual([
       '/insights/fixture-retro-1',
@@ -191,7 +191,7 @@ describe('작업물 상세의 회고 영역', () => {
       '/insights/fixture-retro-3'
     ]);
     expect(items.map((item) => item.match(/(\d+)편/)?.[1])).toEqual(['1', '2', '3']);
-    expect(items[1]).toContain('2031.03');
+    expect(items[1]).toContain('2031년 3월');
     expect(html).not.toContain('fixture-retro-4');
     expect(html).not.toContain('작업물:');
   });
@@ -213,7 +213,7 @@ describe('작업물 상세의 회고 영역', () => {
     const html = render('ProjectRetrospectives', { groups: getFeatureGroups('fixture-project-a') });
 
     expectNativeControlsOnly(html);
-    expect(openingTags(html, 'a')).toHaveLength(3);
+    expect(openingTags(html, 'a')).toHaveLength(4);
   });
 });
 

@@ -37,6 +37,7 @@ export const FIXTURE_FEATURES: FeatureDto[] = [
   {
     ...featureBase,
     id: 'fixture-feature-a',
+    order: 1,
     slug: 'fixture-project-a',
     title: '합성 작업물 가',
     description: '회고 1~3편이 연결된 합성 작업물입니다.',
@@ -47,6 +48,7 @@ export const FIXTURE_FEATURES: FeatureDto[] = [
   {
     ...featureBase,
     id: 'fixture-feature-b',
+    order: 2,
     slug: 'fixture-project-b',
     title: '합성 작업물 나',
     description: '회고 4~5편이 연결된 합성 작업물입니다.',
@@ -58,6 +60,7 @@ export const FIXTURE_FEATURES: FeatureDto[] = [
   {
     ...featureBase,
     id: 'fixture-feature-c',
+    order: 3,
     slug: 'fixture-project-c',
     title: '합성 작업물 다',
     description: '회고가 연결되지 않은 합성 작업물입니다.',

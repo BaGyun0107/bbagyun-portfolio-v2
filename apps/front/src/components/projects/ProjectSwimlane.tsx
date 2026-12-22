@@ -9,9 +9,14 @@ import {
   DialogTitle,
   DialogTrigger
 } from '@/components/ui/dialog';
-import { isFeatureSwimlaneArchifyUrlForSwimlane, type FeatureSwimlane } from '@/data/portfolio';
+import {
+  isFeatureSwimlaneArchifyUrlForSwimlane,
+  type FeatureSwimlane,
+  type FeatureSwimlaneStep
+} from '@/data/portfolio';
 
-import { ArchifySwimlaneEmbed, type ArchifyEmbedMode } from './ArchifySwimlaneEmbed';
+import { ArchifySwimlaneEmbed } from './ArchifySwimlaneEmbed';
+import { FlowSteps } from './FlowSteps';
 import { ResponsiveSwimlaneDiagram } from './ResponsiveSwimlaneDiagram';
 
 interface ProjectSwimlaneProps {
@@ -20,9 +25,24 @@ interface ProjectSwimlaneProps {
 
 interface SwimlaneVisualProps {
   swimlane: FeatureSwimlane;
-  mode: ArchifyEmbedMode;
   describedBy: string;
 }
+
+/**
+ * 시작 단계에서 정상 진행 선만 따라 닿는 단계를 행 순서로 돌려준다.
+ * 중단·복구 단계를 순서에 섞으면 늘 거치는 단계처럼 읽히므로 예외 설명과 전체 그림에만 남긴다.
+ */
+export const getMainFlowSteps = ({ steps, edges }: Pick<FeatureSwimlane, 'steps' | 'edges'>): FeatureSwimlaneStep[] => {
+  const reached = new Set(steps.filter(({ shape }) => shape === 'start').map(({ id }) => id));
+  const normalEdges = edges.filter(({ kind }) => kind === 'normal');
+
+  // Set은 순회하는 동안 더해진 항목도 이어서 돌므로 닿는 단계를 끝까지 따라간다.
+  for (const id of reached) {
+    for (const { from, to } of normalEdges) if (from === id) reached.add(to);
+  }
+
+  return steps.filter(({ id }) => reached.has(id)).sort((a, b) => a.row - b.row);
+};
 
 function ArchifySwimlaneLegend({ title }: { title: string }) {
   return (
@@ -41,11 +61,8 @@ function ArchifySwimlaneLegend({ title }: { title: string }) {
   );
 }
 
-function SwimlaneVisual({ swimlane, mode, describedBy }: SwimlaneVisualProps) {
-  const instanceKey = mode === 'preview' ? 'inline' : 'dialog';
-  const fallback = (
-    <ResponsiveSwimlaneDiagram swimlane={swimlane} describedBy={describedBy} instanceKey={instanceKey} />
-  );
+export function SwimlaneVisual({ swimlane, describedBy }: SwimlaneVisualProps) {
+  const fallback = <ResponsiveSwimlaneDiagram swimlane={swimlane} describedBy={describedBy} instanceKey='dialog' />;
 
   if (!swimlane.archify || !isFeatureSwimlaneArchifyUrlForSwimlane(swimlane.id, swimlane.archify.url)) return fallback;
 
@@ -53,7 +70,7 @@ function SwimlaneVisual({ swimlane, mode, describedBy }: SwimlaneVisualProps) {
     <div data-archify-swimlane-visual className='min-w-0'>
       <ArchifySwimlaneEmbed
         url={swimlane.archify.url}
-        mode={mode}
+        mode='dialog'
         title={swimlane.title}
         describedBy={describedBy}
         fallback={fallback}
@@ -63,7 +80,7 @@ function SwimlaneVisual({ swimlane, mode, describedBy }: SwimlaneVisualProps) {
   );
 }
 
-export function SwimlaneDialogTranscript({ swimlane }: Pick<ProjectSwimlaneProps, 'swimlane'>) {
+export function SwimlaneDialogTranscript({ swimlane }: ProjectSwimlaneProps) {
   const stepLabels = new Map(swimlane.steps.map((step) => [step.id, step.label]));
   const labeledEdges = swimlane.edges.filter(
     (edge): edge is typeof edge & { label: string } => typeof edge.label === 'string' && edge.label.length > 0
@@ -134,88 +151,68 @@ export function SwimlaneDialogTranscript({ swimlane }: Pick<ProjectSwimlaneProps
 
 export function ProjectSwimlane({ swimlane }: ProjectSwimlaneProps) {
   const titleId = `${swimlane.id}-title`;
-  const inlineSummaryId = `${swimlane.id}-inline-summary`;
   const dialogSummaryId = `${swimlane.id}-dialog-summary`;
   const hasArchifyEmbed =
     swimlane.archify !== undefined && isFeatureSwimlaneArchifyUrlForSwimlane(swimlane.id, swimlane.archify.url);
 
   return (
-    <article
-      data-swimlane-card
-      aria-labelledby={titleId}
-      className='min-w-0 space-y-5 rounded-xl border bg-card p-4 sm:p-6'
-    >
-      <header className='flex flex-col items-start gap-4 sm:flex-row sm:justify-between'>
-        <div className='min-w-0'>
-          <h3 id={titleId} className='text-xl font-semibold'>
-            {swimlane.title}
-          </h3>
-          <p className='mt-2 max-w-3xl text-sm leading-6 text-muted-foreground'>{swimlane.purpose}</p>
-        </div>
+    <article data-swimlane-card aria-labelledby={titleId} className='mt-10 min-w-0 first:mt-0'>
+      <header className='flex flex-wrap items-center justify-between gap-x-4 gap-y-2'>
+        <h3 id={titleId} className='text-[19px] font-semibold leading-[1.45]'>
+          {swimlane.title}
+        </h3>
 
-        <div data-swimlane-actions className='flex flex-wrap items-center gap-2'>
-          <Dialog>
-            <DialogTrigger asChild>
-              <Button
-                data-swimlane-expand
-                type='button'
-                variant='outline'
-                size='sm'
-                aria-label={`${swimlane.title} 크게 보기`}
-              >
-                크게 보기
-              </Button>
-            </DialogTrigger>
-            <DialogContent
-              data-swimlane-dialog
-              className='max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] max-w-[calc(100vw-2rem)] overflow-y-auto p-4 sm:max-w-[calc(100vw-2rem)] sm:p-6 2xl:max-w-[96rem]'
+        <Dialog>
+          <DialogTrigger asChild>
+            <Button
+              data-swimlane-expand
+              type='button'
+              variant='outline'
+              size='sm'
+              aria-label={`${swimlane.title} 크게 보기`}
             >
-              <DialogHeader className='pr-10'>
-                <DialogTitle>{`${swimlane.title} 크게 보기`}</DialogTitle>
-                <DialogDescription>{swimlane.purpose}</DialogDescription>
-              </DialogHeader>
+              크게 보기
+            </Button>
+          </DialogTrigger>
+          <DialogContent
+            data-swimlane-dialog
+            className='max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] max-w-[calc(100vw-2rem)] overflow-y-auto p-4 sm:max-w-[calc(100vw-2rem)] sm:p-6 2xl:max-w-[96rem]'
+          >
+            <DialogHeader className='pr-10'>
+              <DialogTitle>{`${swimlane.title} 크게 보기`}</DialogTitle>
+              <DialogDescription>{swimlane.purpose}</DialogDescription>
+            </DialogHeader>
 
-              <figure className='min-w-0 space-y-4'>
-                <div className='min-w-0 max-w-full rounded-lg border bg-muted/20'>
-                  <SwimlaneVisual swimlane={swimlane} mode='dialog' describedBy={dialogSummaryId} />
-                </div>
-                {hasArchifyEmbed ? <SwimlaneDialogTranscript swimlane={swimlane} /> : null}
-                <figcaption
-                  id={dialogSummaryId}
-                  className='rounded-lg bg-muted/40 p-4 text-sm leading-6 text-muted-foreground'
-                >
-                  {swimlane.summary}
-                </figcaption>
-              </figure>
-            </DialogContent>
-          </Dialog>
-        </div>
+            <figure className='min-w-0 space-y-4'>
+              <div className='min-w-0 max-w-full rounded-lg border bg-muted/20'>
+                <SwimlaneVisual swimlane={swimlane} describedBy={dialogSummaryId} />
+              </div>
+              {hasArchifyEmbed ? <SwimlaneDialogTranscript swimlane={swimlane} /> : null}
+              <figcaption
+                id={dialogSummaryId}
+                className='rounded-lg bg-muted/40 p-4 text-sm leading-6 text-muted-foreground'
+              >
+                {swimlane.summary}
+              </figcaption>
+            </figure>
+          </DialogContent>
+        </Dialog>
       </header>
 
-      <figure className='space-y-4'>
-        <div data-swimlane-preview className='min-w-0 max-w-full rounded-lg border bg-muted/20'>
-          <SwimlaneVisual swimlane={swimlane} mode='preview' describedBy={inlineSummaryId} />
-        </div>
-        <figcaption className='rounded-lg bg-muted/40 p-4'>
-          <h4 className='font-semibold'>전체 흐름 설명</h4>
-          <p id={inlineSummaryId} className='mt-2 text-sm leading-6 text-muted-foreground'>
-            {swimlane.summary}
-          </p>
-        </figcaption>
-      </figure>
+      <p className='mt-4 text-base leading-[1.85] tablet:text-[17px]'>{swimlane.summary}</p>
+      <FlowSteps steps={getMainFlowSteps(swimlane)} />
 
       {swimlane.exceptions.length > 0 ? (
-        <section className='space-y-3'>
-          <h4 className='font-semibold'>예외 상황과 대응</h4>
-          <ul className='grid gap-3 sm:grid-cols-2'>
-            {swimlane.exceptions.map((exception) => (
-              <li key={exception.id} className='rounded-lg border border-destructive/40 bg-muted/20 p-4'>
-                <h5 className='text-sm font-semibold text-foreground'>{exception.trigger}</h5>
-                <p className='mt-2 text-sm leading-6 text-muted-foreground'>{exception.response}</p>
+        <div className='mt-7'>
+          <h4 className='text-base font-semibold'>예외 상황과 대응</h4>
+          <ul className='mt-3 grid list-disc gap-2.5 pl-5 text-base leading-[1.7] text-muted-foreground'>
+            {swimlane.exceptions.map(({ id, trigger, response }) => (
+              <li key={id}>
+                <span className='text-foreground'>{trigger}</span> <span>{response}</span>
               </li>
             ))}
           </ul>
-        </section>
+        </div>
       ) : null}
     </article>
   );

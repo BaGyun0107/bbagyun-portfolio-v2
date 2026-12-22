@@ -125,17 +125,17 @@ const renderProjectPage = (catalog: FixtureCatalog, slug: string) =>
 
 const RETROSPECTIVES_SECTION = /<section[^>]*aria-labelledby="project-retrospectives-title"[\s\S]*?<\/section>/;
 
-/** 사이드바의 첫 카드 제목이다. 본문 열이 끝난 자리를 가리킨다. */
-const SIDEBAR_START = '>기술</h4>';
+/** 본문 열이 끝난 뒤 처음 나오는 영역이다. */
+const AFTER_CONTENT = 'mailto:';
 
 describe('작업물 상세 페이지 조합', () => {
   it('구조화 상세의 본문 열 끝에 그 작업물의 회고만 그린다', async () => {
     const html = await renderProjectPage(createFixtureCatalog(), 'fixture-project-a');
     const section = html.match(RETROSPECTIVES_SECTION)?.[0] ?? '';
 
-    expect(count(html, '이 프로젝트의 회고')).toBe(1);
-    expect(html.indexOf('이 프로젝트의 회고')).toBeGreaterThan(html.indexOf('관련 인사이트'));
-    expect(html.indexOf('이 프로젝트의 회고')).toBeLessThan(html.indexOf(SIDEBAR_START));
+    expect(count(html, '이 작업의 회고')).toBe(1);
+    expect(html.indexOf('이 작업의 회고')).toBeGreaterThan(html.indexOf('합성 다음 개선입니다.'));
+    expect(html.indexOf('이 작업의 회고')).toBeLessThan(html.indexOf(AFTER_CONTENT));
     expect(section.match(/href="\/insights\/[^"]+"/g)).toEqual([
       'href="/insights/fixture-retro-1"',
       'href="/insights/fixture-retro-2"',
@@ -143,22 +143,22 @@ describe('작업물 상세 페이지 조합', () => {
     ]);
   });
 
-  it('사이드바와 관련 인사이트에는 회고형이 없고 사례형은 그대로 있다', async () => {
+  it('관련 인사이트에는 회고형이 없고 사례형은 그대로 있다', async () => {
     const html = await renderProjectPage(createFixtureCatalog(), 'fixture-project-a');
     const outsideSection = html.replace(RETROSPECTIVES_SECTION, '');
 
     expect(outsideSection.length).toBeLessThan(html.length);
     expect(outsideSection).not.toContain('fixture-retro-');
-    expect(count(outsideSection, 'href="/insights/fixture-case-insight"')).toBe(2);
+    expect(count(outsideSection, 'href="/insights/fixture-case-insight"')).toBe(1);
   });
 
   it('예전 Markdown 상세에서도 본문 열 끝에 그린다', async () => {
     const html = await renderProjectPage(createFixtureCatalog(), 'fixture-project-b');
     const section = html.match(RETROSPECTIVES_SECTION)?.[0] ?? '';
 
-    expect(count(html, '이 프로젝트의 회고')).toBe(1);
-    expect(html.indexOf('이 프로젝트의 회고')).toBeGreaterThan(html.indexOf('예전 Markdown 상세로 그리는'));
-    expect(html.indexOf('이 프로젝트의 회고')).toBeLessThan(html.indexOf(SIDEBAR_START));
+    expect(count(html, '이 작업의 회고')).toBe(1);
+    expect(html.indexOf('이 작업의 회고')).toBeGreaterThan(html.indexOf('예전 Markdown 상세로 그리는'));
+    expect(html.indexOf('이 작업의 회고')).toBeLessThan(html.indexOf(AFTER_CONTENT));
     expect(section.match(/href="\/insights\/[^"]+"/g)).toEqual([
       'href="/insights/fixture-retro-4"',
       'href="/insights/fixture-retro-5"'
@@ -171,8 +171,8 @@ describe('작업물 상세 페이지 조합', () => {
   ])('%s에는 제목과 감싸는 요소가 없다', async (_label, catalog, slug) => {
     const html = await renderProjectPage(catalog, slug);
 
-    expect(html).toContain(SIDEBAR_START);
-    expect(html).not.toContain('이 프로젝트의 회고');
+    expect(html).toContain(AFTER_CONTENT);
+    expect(html).not.toContain('이 작업의 회고');
     expect(html).not.toContain('project-retrospectives-title');
     expect(html).not.toContain('fixture-retro-');
   });
@@ -182,8 +182,8 @@ describe('작업물 상세 페이지 조합', () => {
       await FeatureDetailPage({ params: Promise.resolve({ slug: 'codi-harness-dx-platform' }) })
     );
 
-    expect(html).toContain(SIDEBAR_START);
-    expect(html).not.toContain('이 프로젝트의 회고');
+    expect(html).toContain(AFTER_CONTENT);
+    expect(html).not.toContain('이 작업의 회고');
     expect(html).not.toContain('project-retrospectives-title');
   });
 });

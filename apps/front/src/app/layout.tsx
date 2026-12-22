@@ -1,38 +1,55 @@
-import type { Metadata } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
+import type { Metadata, Viewport } from 'next';
+import { IBM_Plex_Sans_KR, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 
-import { Toaster } from 'sonner';
+import { ThemeProvider } from 'next-themes';
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
-  subsets: ['latin']
+import { ThemeColorSync } from '@/components/layout/ThemeColorSync';
+import { Toaster } from '@/components/ui/sonner';
+import { SITE_URL } from '@/lib/site';
+
+const plexSansKr = IBM_Plex_Sans_KR({
+  variable: '--font-plex-sans-kr',
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700']
 });
 
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin']
+const jetbrainsMono = JetBrains_Mono({
+  variable: '--font-jetbrains-mono',
+  subsets: ['latin'],
+  weight: ['400', '500']
 });
+
+const SITE_TITLE = "BbaGyun's Portfolio";
+const SITE_DESCRIPTION = '구조를 설계하고 흐름을 만드는 개발자 박윤신의 포트폴리오입니다.';
 
 export const metadata: Metadata = {
-  title: "BbaGyun's Portfolio",
-  description: '구조를 설계하고 흐름을 만드는 개발자 박윤신의 포트폴리오입니다.',
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE_TITLE, template: '%s — 박윤신' },
+  description: SITE_DESCRIPTION,
   icons: {
     icon: '/BbaGyun_white_logo.png',
     apple: '/BbaGyun_white_logo.png'
   },
   openGraph: {
-    title: "BbaGyun's Portfolio",
-    description: '구조를 설계하고 흐름을 만드는 개발자 박윤신의 포트폴리오입니다.',
-    url: 'https://www.bbagyun.com/',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: '/',
     type: 'website'
   },
   twitter: {
     card: 'summary_large_image',
-    title: "BbaGyun's Portfolio",
-    description: '구조를 설계하고 흐름을 만드는 개발자 박윤신의 포트폴리오입니다.'
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION
   },
   manifest: '/manifest.json'
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#0f1214' }
+  ]
 };
 
 export default function RootLayout({
@@ -41,14 +58,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang='ko'>
-      <head>
-        <link rel='icon' href='/BbaGyun_white_logo.png' />
-        <meta name='theme-color' content='#000000' />
-      </head>
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        {children}
-        <Toaster position='bottom-right' richColors />
+    // 첫 그리기 전에 테마 스크립트가 class와 data-theme을 바꾸므로 html의 속성 차이만 허용한다.
+    <html lang='ko' className={`${plexSansKr.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
+      <body className='font-sans antialiased'>
+        <ThemeProvider attribute={['class', 'data-theme']} defaultTheme='system' enableSystem disableTransitionOnChange>
+          <ThemeColorSync />
+          {children}
+          <Toaster position='bottom-right' richColors />
+        </ThemeProvider>
       </body>
     </html>
   );

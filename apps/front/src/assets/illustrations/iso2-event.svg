@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <linearGradient id="event-paper" x2=".8" y2="1">
+      <stop stop-color="var(--ill-paper, #ffffff)"/>
+      <stop offset="1" stop-color="var(--ill-edge, #e2e2dd)"/>
+    </linearGradient>
+    <linearGradient id="event-accent" x2="1" y2="1">
+      <stop stop-color="var(--ill-accent, #0f5c4a)"/>
+      <stop offset="1" stop-color="var(--ill-deep, #0a4639)"/>
+    </linearGradient>
+    <linearGradient id="event-metal" x2="1" y2="1">
+      <stop stop-color="var(--ill-edge, #e2e2dd)"/>
+      <stop offset="1" stop-color="var(--ill-muted, #6b6b66)"/>
+    </linearGradient>
+    <radialGradient id="event-ground">
+      <stop stop-color="var(--ill-shadow, #161616)" stop-opacity=".23"/>
+      <stop offset=".65" stop-color="var(--ill-shadow, #161616)" stop-opacity=".12"/>
+      <stop offset="1" stop-color="var(--ill-shadow, #161616)" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g transform="scale(2)" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M0 0H800V500H0Z" fill="var(--ill-bg, #f4f4f1)"/>
+    <ellipse cx="400" cy="429" rx="259" ry="35" fill="url(#event-ground)"/>
+    <!-- A marquee stage with curtains and a broad raised platform -->
+    <path d="M161 129 222 89 576 130 633 169 633 332 569 374 161 327Z" fill="var(--ill-muted, #6b6b66)"/>
+    <path d="M161 129 222 89 576 130 633 169 570 210Z" fill="var(--ill-edge, #e2e2dd)"/>
+    <path d="M570 210 633 169V332L570 374Z" fill="var(--ill-deep, #0a4639)"/>
+    <path d="M156 127 570 177V363L156 315Z" fill="url(#event-accent)" stroke="var(--ill-muted, #6b6b66)" stroke-width="2"/>
+    <path d="M195 167 530 207V331L195 291Z" fill="var(--ill-screen, #161616)"/>
+    <path d="M195 167 263 175Q252 238 209 290L195 291Z" fill="var(--ill-edge, #e2e2dd)"/>
+    <path d="M530 207 462 199Q474 268 516 328L530 331Z" fill="var(--ill-edge, #e2e2dd)"/>
+    <path d="M195 167 530 207V220L195 180Z" fill="var(--ill-ink, #161616)" opacity=".16"/>
+    <path d="M195 291 530 331 564 381 238 342Z" fill="var(--ill-muted, #6b6b66)"/>
+    <path d="M128 338 555 389 650 333 224 282Z" fill="var(--ill-paper, #ffffff)" stroke="var(--ill-muted, #6b6b66)" stroke-width="2"/>
+    <path d="M128 338 555 389V413L128 362Z" fill="url(#event-metal)"/>
+    <path d="M555 389 650 333V357L555 413Z" fill="var(--ill-muted, #6b6b66)"/>
+    <path d="M172 345 525 388" fill="none" stroke="var(--ill-ink, #161616)" opacity=".22" stroke-width="3"/>
+    <g fill="var(--ill-screen-ink, #ffffff)"><ellipse cx="312" cy="204" rx="9" ry="5"/><ellipse cx="363" cy="210" rx="9" ry="5"/><ellipse cx="414" cy="216" rx="9" ry="5"/></g>
+    <g fill="var(--ill-screen-ink, #ffffff)" opacity=".15"><path d="M312 209 265 300 350 311Z"/><path d="M414 221 373 313 459 324Z"/></g>
+    <!-- Oversized event credential with hotel key silhouette -->
+    <g transform="translate(459 293) rotate(-9)">
+      <rect x="7" y="8" width="175" height="119" rx="13" fill="var(--ill-muted, #6b6b66)"/>
+      <rect width="175" height="119" rx="13" fill="url(#event-paper)" stroke="var(--ill-muted, #6b6b66)" stroke-width="2"/>
+      <path d="M0 20H175V39H0Z" fill="var(--ill-accent, #0f5c4a)"/>
+      <circle cx="54" cy="76" r="16" fill="none" stroke="var(--ill-accent, #0f5c4a)" stroke-width="9"/>
+      <path d="M70 76H122V91M103 76V87" fill="none" stroke="var(--ill-accent, #0f5c4a)" stroke-width="9"/>
+      <rect x="135" y="7" width="24" height="5" rx="2.5" fill="var(--ill-muted, #6b6b66)"/>
+    </g>
+  </g>
+</svg>

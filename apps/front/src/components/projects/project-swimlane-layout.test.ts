@@ -26,7 +26,7 @@ import {
   getNodeGeometry,
   rectanglesOverlap
 } from './project-swimlane-layout';
-import { ProjectSwimlane } from './ProjectSwimlane';
+import { SwimlaneVisual } from './ProjectSwimlane';
 
 const geometryFixture: FeatureSwimlane = {
   id: 'geometry-fixture',
@@ -144,15 +144,15 @@ const ARCHIFY_PREVIEW_TARGETS = [
   'hotel-reservation-platform'
 ] as const;
 
-describe('Archify preview 카드 경계', () => {
-  it('각 검증 artifact preview는 공통 비율과 overflow 차단을 유지한다', () => {
+describe('Archify 그림 경계', () => {
+  it('각 검증 artifact는 공통 비율과 overflow 차단을 유지한다', () => {
     for (const slug of ARCHIFY_PREVIEW_TARGETS) {
       const detail = getFeatureDetailBySlug(slug);
       if (!detail) throw new Error(`${slug} 상세을 찾을 수 없습니다.`);
 
       for (const swimlane of detail.swimlanes?.filter(({ archify }) => archify !== undefined) ?? []) {
-        const html = renderToStaticMarkup(createElement(ProjectSwimlane, { swimlane }));
-        expect(html).toContain('data-archify-swimlane="preview"');
+        const html = renderToStaticMarkup(createElement(SwimlaneVisual, { swimlane, describedBy: 'summary' }));
+        expect(html).toContain('data-archify-swimlane="dialog"');
         expect(html).toContain(`style="aspect-ratio:${getArchifyPreviewAspectRatio(swimlane.archify!.url)}"`);
         expect(html).toContain('min-w-0');
         expect(html).toContain('max-w-full');

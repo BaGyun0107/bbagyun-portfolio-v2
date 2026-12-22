@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <linearGradient id="hotel-paper" x2=".8" y2="1">
+      <stop stop-color="var(--ill-paper, #ffffff)"/>
+      <stop offset="1" stop-color="var(--ill-edge, #e2e2dd)"/>
+    </linearGradient>
+    <linearGradient id="hotel-accent" x2="1" y2="1">
+      <stop stop-color="var(--ill-accent, #0f5c4a)"/>
+      <stop offset="1" stop-color="var(--ill-deep, #0a4639)"/>
+    </linearGradient>
+    <linearGradient id="hotel-metal" x2="1" y2="1">
+      <stop stop-color="var(--ill-edge, #e2e2dd)"/>
+      <stop offset="1" stop-color="var(--ill-muted, #6b6b66)"/>
+    </linearGradient>
+    <radialGradient id="hotel-ground">
+      <stop stop-color="var(--ill-shadow, #161616)" stop-opacity=".23"/>
+      <stop offset=".65" stop-color="var(--ill-shadow, #161616)" stop-opacity=".12"/>
+      <stop offset="1" stop-color="var(--ill-shadow, #161616)" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g transform="scale(2)" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M0 0H800V500H0Z" fill="var(--ill-bg, #f4f4f1)"/>
+    <ellipse cx="400" cy="429" rx="259" ry="35" fill="url(#hotel-ground)"/>
+    <g transform="translate(-60 10) scale(1.15 .96)">
+    <!-- Exploded building elevation: lower core, configuration and room floors -->
+    <path d="M204 361 474 404 610 333 340 290Z" fill="var(--ill-edge, #e2e2dd)" stroke="var(--ill-muted, #6b6b66)" stroke-width="2"/>
+    <path d="M204 361 474 404V445L204 402Q196 401 196 392V369Q196 361 204 361Z" fill="url(#hotel-paper)" stroke="var(--ill-muted, #6b6b66)" stroke-width="2"/>
+    <path d="M474 404 610 333V374L474 445Z" fill="var(--ill-muted, #6b6b66)"/>
+    <path d="M311 416V382L371 392V426" fill="var(--ill-accent, #0f5c4a)"/>
+    <path d="M228 378 275 385M397 405 449 413" stroke="var(--ill-muted, #6b6b66)" stroke-width="13"/>
+    <!-- Middle configuration layer -->
+    <path d="M197 277 474 320 620 247 343 204Z" fill="var(--ill-edge, #e2e2dd)" stroke="var(--ill-muted, #6b6b66)" stroke-width="2"/>
+    <path d="M197 277 474 320V374L197 331Q189 330 189 322V285Q189 277 197 277Z" fill="url(#hotel-accent)"/>
+    <path d="M474 320 620 247V300L474 374Z" fill="var(--ill-deep, #0a4639)" stroke="var(--ill-muted, #6b6b66)" stroke-width="2"/>
+    <path d="M205 289 463 330" fill="none" stroke="var(--ill-on, #ffffff)" stroke-opacity=".34" stroke-width="3"/>
+    <g fill="var(--ill-on, #ffffff)" opacity=".88"><rect x="224" y="300" width="44" height="18" rx="5" transform="rotate(9 224 300)"/><rect x="307" y="312" width="44" height="18" rx="5" transform="rotate(9 307 312)"/><rect x="390" y="325" width="44" height="18" rx="5" transform="rotate(9 390 325)"/></g>
+    <!-- Hotel room floors -->
+    <path d="M225 115 368 42 600 79 462 153Z" fill="var(--ill-paper, #ffffff)" stroke="var(--ill-muted, #6b6b66)" stroke-width="2"/>
+    <path d="M225 115 462 153V290L225 252Z" fill="url(#hotel-paper)" stroke="var(--ill-muted, #6b6b66)" stroke-width="2"/>
+    <path d="M462 153 600 79V216L462 290Z" fill="url(#hotel-metal)" stroke="var(--ill-muted, #6b6b66)" stroke-width="2"/>
+    <path d="M225 115 368 42 600 79 462 153Z" fill="var(--ill-edge, #e2e2dd)"/>
+    <path d="M250 116 369 55 575 88 461 140Z" fill="var(--ill-paper, #ffffff)"/>
+    <path d="M329 87 390 55 452 65 391 98Z" fill="var(--ill-accent, #0f5c4a)"/>
+    <g fill="var(--ill-accent, #0f5c4a)">
+      <path d="M247 137 293 145V172L247 164ZM320 149 366 157V183L320 176ZM393 160 439 168V195L393 187Z"/>
+      <path d="M247 198 293 206V233L247 225ZM320 210 366 218V244L320 237ZM393 221 439 229V256L393 248Z"/>
+      <path d="M482 166 521 146V173L482 193ZM541 135 580 115V142L541 162Z"/>
+      <path d="M482 227 521 207V234L482 254ZM541 196 580 176V203L541 223Z"/>
+    </g>
+    <path d="M225 184 462 222 600 148" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="4" opacity=".6"/>
+    <path d="M231 119 461 157" fill="none" stroke="var(--ill-ink, #161616)" stroke-opacity=".2" stroke-width="3"/>
+    </g>
+  </g>
+</svg>

@@ -25,6 +25,7 @@ import {
   type ArchifyEmbedRuntimeBindings,
   type ArchifyThemeSnapshot
 } from './ArchifySwimlaneEmbed';
+import { RelationshipFigure } from './ProjectRelationshipDiagram';
 
 type HookProbeDispatcher = {
   useEffect: (create: () => void | (() => void), dependencies?: readonly unknown[]) => void;
@@ -914,12 +915,16 @@ describe('행사 호텔 예약·결제 Archify embed RED 계약', () => {
     const productionDiagram = getFeatureDetailBySlug('integrated-reservation-platform')?.relationshipDiagrams?.[0];
     expect(productionDiagram).toBeDefined();
     if (!productionDiagram) return;
-    const html = renderToStaticMarkup(
+    const summaryHtml = renderToStaticMarkup(
       createElement(rendererModule.ProjectRelationshipDiagram, { diagram: productionDiagram })
     );
-    expect(html).toContain('data-relationship-diagram="preview"');
-    expect(html).toContain('data-archify-embed="preview"');
-    expect(html).toContain(productionDiagram.summary);
+    expect(summaryHtml).toContain('data-relationship-diagram="summary"');
+    expect(summaryHtml).toContain(productionDiagram.summary);
+    expect(summaryHtml).toContain(productionDiagram.textAlternative);
+
+    const html = renderToStaticMarkup(createElement(RelationshipFigure, { diagram: productionDiagram }));
+    expect(html).toContain('data-relationship-diagram="dialog"');
+    expect(html).toContain('data-archify-embed="dialog"');
     expect(html).toContain(productionDiagram.textAlternative);
     for (const { label, description } of productionDiagram.entities) {
       expect(html).toContain(label);

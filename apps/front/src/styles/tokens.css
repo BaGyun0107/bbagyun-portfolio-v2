@@ -1,0 +1,111 @@
+:root {
+  --header-height: 57px;
+
+  --background: #ffffff;
+  --foreground: #161616;
+  --card: #ffffff;
+  --card-foreground: #161616;
+  --popover: #ffffff;
+  --popover-foreground: #161616;
+  --primary: #161616;
+  --primary-hover: #3a3a37;
+  --primary-foreground: #ffffff;
+  --secondary: #f4f4f1;
+  --secondary-foreground: #161616;
+  --muted: #f4f4f1;
+  --muted-foreground: #6b6b66;
+  --accent: #f4f4f1;
+  --accent-foreground: #161616;
+  /* 링크, 숫자, 밑줄에만 쓴다. 채운 버튼은 --primary를 쓴다. */
+  --link: #8a5700;
+  --link-hover: #6b4300;
+  --destructive: #b3261e;
+  --destructive-foreground: #ffffff;
+  --border: #e2e2dd;
+  --input: #e2e2dd;
+  --input-background: #f4f4f1;
+  --switch-background: #e2e2dd;
+  --ring: #8a5700;
+  --radius: 0.625rem;
+
+  --chart-1: #8a5700;
+  --chart-2: #6b6b66;
+  --chart-3: #e8b04a;
+  --chart-4: #3a3a37;
+  --chart-5: #c4892a;
+
+  --sidebar: #f4f4f1;
+  --sidebar-foreground: #161616;
+  --sidebar-primary: #161616;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e2e2dd;
+  --sidebar-accent-foreground: #161616;
+  --sidebar-border: #e2e2dd;
+  --sidebar-ring: #8a5700;
+
+  --ill-bg: #f4f4f1;
+  --ill-paper: #ffffff;
+  --ill-edge: #e2e2dd;
+  --ill-ink: #161616;
+  --ill-muted: #6b6b66;
+  --ill-accent: #e8b04a;
+  --ill-deep: #c4892a;
+  --ill-on: #161616;
+  --ill-shadow: #161616;
+  --ill-screen: #161616;
+  --ill-screen-ink: #ffffff;
+}
+
+.dark {
+  --background: #0f1214;
+  --foreground: #e4e7e4;
+  --card: #1a1f22;
+  --card-foreground: #e4e7e4;
+  --popover: #1a1f22;
+  --popover-foreground: #e4e7e4;
+  --primary: #e8b04a;
+  --primary-hover: #f0c36d;
+  --primary-foreground: #161616;
+  --secondary: #1a1f22;
+  --secondary-foreground: #e4e7e4;
+  --muted: #1a1f22;
+  --muted-foreground: #8d9690;
+  --accent: #2a3135;
+  --accent-foreground: #e4e7e4;
+  --link: #e8b04a;
+  --link-hover: #f0c36d;
+  --destructive: #f2897f;
+  --destructive-foreground: #161616;
+  --border: #2a3135;
+  --input: #2a3135;
+  --input-background: #1a1f22;
+  --switch-background: #2a3135;
+  --ring: #e8b04a;
+
+  --chart-1: #e8b04a;
+  --chart-2: #8d9690;
+  --chart-3: #f0c36d;
+  --chart-4: #e4e7e4;
+  --chart-5: #c4892a;
+
+  --sidebar: #1a1f22;
+  --sidebar-foreground: #e4e7e4;
+  --sidebar-primary: #e8b04a;
+  --sidebar-primary-foreground: #161616;
+  --sidebar-accent: #2a3135;
+  --sidebar-accent-foreground: #e4e7e4;
+  --sidebar-border: #2a3135;
+  --sidebar-ring: #e8b04a;
+
+  --ill-bg: #0f1214;
+  --ill-paper: #1a1f22;
+  --ill-edge: #2a3135;
+  --ill-ink: #e4e7e4;
+  --ill-muted: #8d9690;
+  --ill-accent: #e8b04a;
+  --ill-deep: #f0c36d;
+  --ill-on: #0f1214;
+  --ill-shadow: #000000;
+  --ill-screen: #0f1214;
+  --ill-screen-ink: #f0c36d;
+}

@@ -1,0 +1,140 @@
+/* Markdown이 만드는 태그에는 클래스를 줄 수 없어 긴 글의 모양은 여기서 정한다. */
+@layer components {
+  .reading {
+    font-size: 16px;
+    line-height: 1.85;
+    overflow-wrap: anywhere;
+  }
+
+  .reading > * + * {
+    margin-top: 18px;
+  }
+
+  .reading h2 {
+    margin-top: 56px;
+    font-size: clamp(1.5rem, 2.2vw, 1.875rem);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.025em;
+    scroll-margin-top: 80px;
+  }
+
+  .reading h3 {
+    margin-top: 40px;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+
+  .reading h4 {
+    margin-top: 28px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .reading > h2:first-child,
+  .reading > h3:first-child {
+    margin-top: 0;
+  }
+
+  .reading h2 + *,
+  .reading h3 + * {
+    margin-top: 16px;
+  }
+
+  .reading h4 + * {
+    margin-top: 8px;
+  }
+
+  .reading ul,
+  .reading ol {
+    display: grid;
+    gap: 8px;
+    padding-left: 20px;
+    line-height: 1.75;
+  }
+
+  .reading ul {
+    list-style: disc;
+  }
+
+  .reading ol {
+    list-style: decimal;
+  }
+
+  .reading li::marker {
+    color: var(--muted-foreground);
+  }
+
+  .reading blockquote {
+    margin-block: 28px;
+    border-left: 3px solid var(--link);
+    padding-left: 20px;
+    font-size: 17px;
+    line-height: 1.7;
+  }
+
+  /* 두 줄로 꺾인 링크의 가운데가 빈 곳이 되지 않도록 한 덩어리로 둔다. */
+  .reading a {
+    display: inline-block;
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .reading a:hover {
+    color: var(--link-hover);
+  }
+
+  .reading strong {
+    font-weight: 600;
+  }
+
+  .reading :not(pre) > code {
+    border-radius: 4px;
+    background: var(--muted);
+    padding: 2px 6px;
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+  }
+
+  .reading hr {
+    margin-block: 40px;
+    border-top: 1px solid var(--border);
+  }
+
+  .reading table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .reading th,
+  .reading td {
+    min-width: 8em;
+    border-bottom: 1px solid var(--border);
+    padding: 14px 16px 14px 0;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .reading thead th {
+    color: var(--muted-foreground);
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  @media (min-width: 761px) {
+    .reading {
+      font-size: 17px;
+    }
+
+    .reading blockquote {
+      font-size: 19px;
+    }
+  }
+}

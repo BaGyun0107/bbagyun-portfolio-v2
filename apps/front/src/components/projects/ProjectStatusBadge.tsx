@@ -1,34 +1,22 @@
-import { Badge } from '@/components/ui/badge';
 import type { FeatureStatus } from '@/data/portfolio';
 
 interface ProjectStatusBadgeProps {
   status: FeatureStatus;
 }
 
-const STATUS_PRESENTATION: Record<
-  FeatureStatus,
-  {
-    slug: string;
-    variant: 'default' | 'secondary' | 'outline';
-  }
-> = {
-  Production: { slug: 'production', variant: 'default' },
-  Beta: { slug: 'beta', variant: 'secondary' },
-  Archived: { slug: 'archived', variant: 'outline' },
-  'In Progress': { slug: 'in-progress', variant: 'secondary' },
-  'On Hold': { slug: 'on-hold', variant: 'outline' }
+const STATUS_SLUGS: Record<FeatureStatus, string> = {
+  Production: 'production',
+  Beta: 'beta',
+  Archived: 'archived',
+  'In Progress': 'in-progress',
+  'On Hold': 'on-hold'
 };
 
 export function ProjectStatusBadge({ status }: ProjectStatusBadgeProps) {
-  const presentation = STATUS_PRESENTATION[status];
-
   return (
-    <Badge
-      variant={presentation.variant}
-      data-project-status={presentation.slug}
-      aria-label={`프로젝트 상태: ${status}`}
-    >
+    <span data-project-status={STATUS_SLUGS[status]}>
+      <span className='sr-only'>프로젝트 상태: </span>
       {status}
-    </Badge>
+    </span>
   );
 }

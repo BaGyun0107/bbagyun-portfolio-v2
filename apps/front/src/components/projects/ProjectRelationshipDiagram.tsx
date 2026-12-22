@@ -15,14 +15,13 @@ import {
   type FeatureRelationshipEntityRole
 } from '@/data/portfolio';
 
-import { ArchifyEmbed, type ArchifyEmbedMode } from './ArchifyEmbed';
+import { ArchifyEmbed } from './ArchifyEmbed';
 
 interface ProjectRelationshipDiagramProps {
   diagram: FeatureRelationshipDiagram;
 }
 
 interface RelationshipVisualProps extends ProjectRelationshipDiagramProps {
-  mode: ArchifyEmbedMode;
   describedBy: string;
 }
 
@@ -46,7 +45,7 @@ function RelationshipFallback({ diagram }: ProjectRelationshipDiagramProps) {
   );
 }
 
-function RelationshipVisual({ diagram, mode, describedBy }: RelationshipVisualProps) {
+function RelationshipVisual({ diagram, describedBy }: RelationshipVisualProps) {
   const fallback = <RelationshipFallback diagram={diagram} />;
 
   if (!diagram.archify || !isFeatureRelationshipArchifyUrlForDiagram(diagram.id, diagram.archify.url)) {
@@ -56,7 +55,7 @@ function RelationshipVisual({ diagram, mode, describedBy }: RelationshipVisualPr
   return (
     <ArchifyEmbed
       url={diagram.archify.url}
-      mode={mode}
+      mode='dialog'
       title={diagram.title}
       describedBy={describedBy}
       fallback={fallback}
@@ -64,15 +63,11 @@ function RelationshipVisual({ diagram, mode, describedBy }: RelationshipVisualPr
   );
 }
 
-function RelationshipTranscript({ diagram, compact = false }: ProjectRelationshipDiagramProps & { compact?: boolean }) {
+function RelationshipTranscript({ diagram }: ProjectRelationshipDiagramProps) {
   const entityLabels = new Map(diagram.entities.map(({ id, label }) => [id, label]));
 
   return (
-    <section
-      data-relationship-transcript
-      aria-label={`${diagram.title} 엔터티와 관계 설명`}
-      className={compact ? 'space-y-4' : 'space-y-5 rounded-lg border bg-card p-4 sm:p-5'}
-    >
+    <section data-relationship-transcript aria-label={`${diagram.title} 엔터티와 관계 설명`} className='space-y-4'>
       <div className='space-y-2'>
         <h4 className='font-semibold'>엔터티</h4>
         <ul className='grid gap-2 sm:grid-cols-2 lg:grid-cols-3'>
@@ -114,24 +109,35 @@ function RelationshipTranscript({ diagram, compact = false }: ProjectRelationshi
   );
 }
 
-export function ProjectRelationshipDiagram({ diagram }: ProjectRelationshipDiagramProps) {
-  const titleId = `${diagram.id}-title`;
-  const previewSummaryId = `${diagram.id}-preview-summary`;
-  const dialogSummaryId = `${diagram.id}-dialog-summary`;
+/** 크게 보기 안에 들어가는 그림, 엔터티·관계 목록, 글 설명이다. */
+export function RelationshipFigure({ diagram }: ProjectRelationshipDiagramProps) {
+  const summaryId = `${diagram.id}-dialog-summary`;
 
   return (
-    <article
-      data-relationship-diagram='preview'
-      aria-labelledby={titleId}
-      className='min-w-0 space-y-5 rounded-xl border bg-card p-4 sm:p-6'
-    >
-      <header className='flex flex-col items-start gap-4 sm:flex-row sm:justify-between'>
-        <div className='min-w-0'>
-          <h3 id={titleId} className='text-xl font-semibold'>
-            {diagram.title}
-          </h3>
-          <p className='mt-2 max-w-3xl text-sm leading-6 text-muted-foreground'>{diagram.purpose}</p>
-        </div>
+    <figure className='min-w-0 space-y-4'>
+      <div
+        data-relationship-diagram='dialog'
+        className='min-w-0 max-w-full overflow-hidden rounded-lg border bg-muted/20'
+      >
+        <RelationshipVisual diagram={diagram} describedBy={summaryId} />
+      </div>
+      <RelationshipTranscript diagram={diagram} />
+      <figcaption id={summaryId} className='rounded-lg bg-muted/40 p-4 text-sm leading-6 text-muted-foreground'>
+        {diagram.textAlternative}
+      </figcaption>
+    </figure>
+  );
+}
+
+export function ProjectRelationshipDiagram({ diagram }: ProjectRelationshipDiagramProps) {
+  const titleId = `${diagram.id}-title`;
+
+  return (
+    <article data-relationship-diagram='summary' aria-labelledby={titleId} className='mt-10 min-w-0 first:mt-0'>
+      <header className='flex flex-wrap items-center justify-between gap-x-4 gap-y-2'>
+        <h3 id={titleId} className='text-[19px] font-semibold leading-[1.45]'>
+          {diagram.title}
+        </h3>
 
         <Dialog>
           <DialogTrigger asChild>
@@ -153,37 +159,15 @@ export function ProjectRelationshipDiagram({ diagram }: ProjectRelationshipDiagr
               <DialogTitle>{`${diagram.title} 크게 보기`}</DialogTitle>
               <DialogDescription>{diagram.purpose}</DialogDescription>
             </DialogHeader>
-            <figure className='min-w-0 space-y-4'>
-              <div
-                data-relationship-diagram='dialog'
-                className='min-w-0 max-w-full overflow-hidden rounded-lg border bg-muted/20'
-              >
-                <RelationshipVisual diagram={diagram} mode='dialog' describedBy={dialogSummaryId} />
-              </div>
-              <RelationshipTranscript diagram={diagram} compact />
-              <figcaption
-                id={dialogSummaryId}
-                className='rounded-lg bg-muted/40 p-4 text-sm leading-6 text-muted-foreground'
-              >
-                {diagram.textAlternative}
-              </figcaption>
-            </figure>
+            <RelationshipFigure diagram={diagram} />
           </DialogContent>
         </Dialog>
       </header>
 
-      <figure className='space-y-4'>
-        <div className='min-w-0 max-w-full overflow-hidden rounded-lg border bg-muted/20'>
-          <RelationshipVisual diagram={diagram} mode='preview' describedBy={previewSummaryId} />
-        </div>
-        <figcaption id={previewSummaryId} className='rounded-lg bg-muted/40 p-4'>
-          <h4 className='font-semibold'>관계 설명</h4>
-          <p className='mt-2 text-sm leading-6 text-muted-foreground'>{diagram.summary}</p>
-          <p className='mt-2 text-sm leading-6 text-muted-foreground'>{diagram.textAlternative}</p>
-        </figcaption>
-      </figure>
-
-      <RelationshipTranscript diagram={diagram} />
+      <div className='mt-4 space-y-[18px] text-base leading-[1.85] tablet:text-[17px]'>
+        <p>{diagram.summary}</p>
+        <p>{diagram.textAlternative}</p>
+      </div>
     </article>
   );
 }

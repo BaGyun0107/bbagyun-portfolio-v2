@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="1600" height="1000" preserveAspectRatio="xMidYMid meet">
+<g stroke-linejoin="round" stroke-linecap="round"><rect x="0" y="0" width="800" height="500" rx="0" fill="var(--ill-bg, #f4f4f1)" stroke="none" stroke-width="2" />
+<polyline points="0.0,0.0 0.0,500.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="20.0,0.0 20.0,500.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="40.0,0.0 40.0,500.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="60.0,0.0 60.0,500.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="80.0,0.0 80.0,500.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="100.0,0.0 100.0,500.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="120.0,0.0 120.0,500.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="140.0,0.0 140.0,500.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="160.0,0.0 160.0,500.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="180.0,0.0 180.0,500.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="200.0,0.0 200.0,500.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="220.0,0.0 220.0,500.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="240.0,0.0 240.0,500.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="260.0,0.0 260.0,500.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="280.0,0.0 280.0,500.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="300.0,0.0 300.0,500.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="320.0,0.0 320.0,500.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="340.0,0.0 340.0,500.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="360.0,0.0 360.0,500.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="380.0,0.0 380.0,500.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="400.0,0.0 400.0,500.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="420.0,0.0 420.0,500.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="440.0,0.0 440.0,500.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="460.0,0.0 460.0,500.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="480.0,0.0 480.0,500.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="500.0,0.0 500.0,500.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="520.0,0.0 520.0,500.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="540.0,0.0 540.0,500.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="560.0,0.0 560.0,500.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="580.0,0.0 580.0,500.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="600.0,0.0 600.0,500.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="620.0,0.0 620.0,500.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="640.0,0.0 640.0,500.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="660.0,0.0 660.0,500.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="680.0,0.0 680.0,500.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="700.0,0.0 700.0,500.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="720.0,0.0 720.0,500.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="740.0,0.0 740.0,500.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="760.0,0.0 760.0,500.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="780.0,0.0 780.0,500.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="800.0,0.0 800.0,500.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="0.0,0.0 800.0,0.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="0.0,20.0 800.0,20.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="0.0,40.0 800.0,40.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="0.0,60.0 800.0,60.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="0.0,80.0 800.0,80.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="0.0,100.0 800.0,100.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="0.0,120.0 800.0,120.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="0.0,140.0 800.0,140.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="0.0,160.0 800.0,160.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="0.0,180.0 800.0,180.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="0.0,200.0 800.0,200.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="0.0,220.0 800.0,220.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="0.0,240.0 800.0,240.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="0.0,260.0 800.0,260.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="0.0,280.0 800.0,280.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="0.0,300.0 800.0,300.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="0.0,320.0 800.0,320.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="0.0,340.0 800.0,340.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="0.0,360.0 800.0,360.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="0.0,380.0 800.0,380.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="0.0,400.0 800.0,400.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="0.0,420.0 800.0,420.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="0.0,440.0 800.0,440.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="0.0,460.0 800.0,460.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="0.0,480.0 800.0,480.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<polyline points="0.0,500.0 800.0,500.0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.65" opacity=".12"/>
+<rect x="27" y="27" width="746" height="446" rx="0" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="0.9" opacity=".55"/>
+<path d="M 21 27 H 33 M 27 21 V 33" fill="none" stroke="var(--ill-accent, #0f5c4a)" stroke-width="1.25" />
+<path d="M 767 27 H 779 M 773 21 V 33" fill="none" stroke="var(--ill-accent, #0f5c4a)" stroke-width="1.25" />
+<path d="M 21 473 H 33 M 27 467 V 479" fill="none" stroke="var(--ill-accent, #0f5c4a)" stroke-width="1.25" />
+<path d="M 767 473 H 779 M 773 467 V 479" fill="none" stroke="var(--ill-accent, #0f5c4a)" stroke-width="1.25" />
+<rect x="60" y="63" width="680" height="111" rx="5" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="1.4"/>
+<polyline points="176,118 258,118" fill="none" stroke="var(--ill-accent, #0f5c4a)" stroke-width="2"/>
+<path d="M 258 118 L 250.00 122.20 L 250.00 113.80 Z" fill="var(--ill-accent, #0f5c4a)" stroke="none" stroke-width="1.8"/>
+<polyline points="350,118 432,118" fill="none" stroke="var(--ill-accent, #0f5c4a)" stroke-width="2"/>
+<path d="M 432 118 L 424.00 122.20 L 424.00 113.80 Z" fill="var(--ill-accent, #0f5c4a)" stroke="none" stroke-width="1.8"/>
+<polyline points="524,118 606,118" fill="none" stroke="var(--ill-accent, #0f5c4a)" stroke-width="2"/>
+<path d="M 606 118 L 598.00 122.20 L 598.00 113.80 Z" fill="var(--ill-accent, #0f5c4a)" stroke="none" stroke-width="1.8"/>
+<rect x="84" y="82" width="92" height="72" rx="5" fill="var(--ill-paper, #ffffff)" stroke="var(--ill-muted, #6b6b66)" stroke-width="1.4"/>
+<g transform="translate(106.0 94.0)">
+<rect x="3" y="4" width="42" height="28" rx="3" fill="var(--ill-edge, #e2e2dd)" stroke="var(--ill-ink, #161616)" stroke-width="1.8"/>
+<circle cx="32" cy="12" r="3" fill="var(--ill-bg, #f4f4f1)" stroke="var(--ill-ink, #161616)" stroke-width="1.8"/>
+<path d="M 4 29 L 15 17 L 24 27 L 30 22 L 44 31" fill="none" stroke="var(--ill-ink, #161616)" stroke-width="1.8"/>
+<path d="M 7 38 H 41 M 7 44 H 28" fill="none" stroke="var(--ill-ink, #161616)" stroke-width="1.8"/>
+</g>
+<rect x="258" y="82" width="92" height="72" rx="5" fill="var(--ill-paper, #ffffff)" stroke="var(--ill-muted, #6b6b66)" stroke-width="1.4"/>
+<g transform="translate(280.0 94.0)">
+<path d="M 8 4 H 28 L 38 14 V 44 H 8 Z" fill="var(--ill-edge, #e2e2dd)" stroke="var(--ill-ink, #161616)" stroke-width="1.8"/>
+<path d="M 28 4 V 14 H 38 M 14 23 H 26 M 14 30 H 31 M 14 37 H 24" fill="none" stroke="var(--ill-ink, #161616)" stroke-width="1.8"/>
+<path d="M 37 17 Q 40 25 47 26 Q 40 28 37 35 Q 34 28 27 26 Q 34 25 37 17 Z" fill="var(--ill-accent, #0f5c4a)" stroke="var(--ill-ink, #161616)" stroke-width="1.5"/>
+</g>
+<rect x="432" y="82" width="92" height="72" rx="5" fill="var(--ill-accent, #0f5c4a)" stroke="var(--ill-accent, #0f5c4a)" stroke-width="1.4"/>
+<g transform="translate(454.0 94.0)">
+<path d="M 9 4 H 28 L 38 14 V 43 H 9 Z" fill="var(--ill-bg, #f4f4f1)" stroke="var(--ill-ink, #161616)" stroke-width="1.8"/>
+<path d="M 28 4 V 14 H 38 M 15 22 H 29 M 15 29 H 24" fill="none" stroke="var(--ill-ink, #161616)" stroke-width="1.8"/>
+<circle cx="34" cy="34" r="10" fill="var(--ill-edge, #e2e2dd)" stroke="var(--ill-ink, #161616)" stroke-width="1.8"/>
+<path d="M 29 34 L 33 38 L 40 30" fill="none" stroke="var(--ill-ink, #161616)" stroke-width="2.2"/>
+</g>
+<rect x="606" y="82" width="92" height="72" rx="5" fill="var(--ill-paper, #ffffff)" stroke="var(--ill-muted, #6b6b66)" stroke-width="1.4"/>
+<g transform="translate(628.0 94.0)">
+<rect x="3" y="5" width="42" height="38" rx="3" fill="var(--ill-edge, #e2e2dd)" stroke="var(--ill-ink, #161616)" stroke-width="1.8"/>
+<path d="M 3 15 H 45 M 10 10 H 13 M 17 10 H 20" fill="none" stroke="var(--ill-ink, #161616)" stroke-width="1.8"/>
+<rect x="10" y="21" width="12" height="14" rx="2" fill="var(--ill-paper, #ffffff)" stroke="var(--ill-ink, #161616)" stroke-width="1.4"/>
+<path d="M 27 23 H 38 M 27 29 H 38 M 27 35 H 33" fill="none" stroke="var(--ill-ink, #161616)" stroke-width="1.8"/>
+</g>
+<rect x="60" y="204" width="410" height="238" rx="5" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="1.4" stroke-dasharray="4 6"/>
+<rect x="490" y="204" width="250" height="238" rx="5" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="1.4"/>
+<polyline points="652,154 652,229" fill="none" stroke="var(--ill-accent, #0f5c4a)" stroke-width="2"/>
+<path d="M 652 229 L 647.80 221.00 L 656.20 221.00 Z" fill="var(--ill-accent, #0f5c4a)" stroke="none" stroke-width="1.8"/>
+<polyline points="652,301 652,328 560,328 560,350" fill="none" stroke="var(--ill-accent, #0f5c4a)" stroke-width="2"/>
+<path d="M 560 350 L 555.80 342.00 L 564.20 342.00 Z" fill="var(--ill-accent, #0f5c4a)" stroke="none" stroke-width="1.8"/>
+<polyline points="652,328 676,328 676,350" fill="none" stroke="var(--ill-accent, #0f5c4a)" stroke-width="2"/>
+<path d="M 676 350 L 671.80 342.00 L 680.20 342.00 Z" fill="var(--ill-accent, #0f5c4a)" stroke="none" stroke-width="1.8"/>
+<circle cx="652" cy="328" r="3.6" fill="var(--ill-paper, #ffffff)" stroke="var(--ill-accent, #0f5c4a)" stroke-width="1.5"/>
+<rect x="606" y="229" width="92" height="72" rx="5" fill="var(--ill-paper, #ffffff)" stroke="var(--ill-muted, #6b6b66)" stroke-width="1.4"/>
+<g transform="translate(628.0 241.0)">
+<circle cx="19" cy="19" r="13" fill="var(--ill-edge, #e2e2dd)" stroke="var(--ill-ink, #161616)" stroke-width="1.8"/>
+<path d="M 29 29 L 42 42" fill="none" stroke="var(--ill-ink, #161616)" stroke-width="4"/>
+<path d="M 12 19 H 26 M 16 24 H 22" fill="none" stroke="var(--ill-accent, #0f5c4a)" stroke-width="1.8"/>
+</g>
+<rect x="514" y="350" width="92" height="72" rx="5" fill="var(--ill-paper, #ffffff)" stroke="var(--ill-muted, #6b6b66)" stroke-width="1.4"/>
+<g transform="translate(536.0 362.0)">
+<path d="M 5 17 L 21 3 H 42 V 24 L 26 43 Z" fill="var(--ill-edge, #e2e2dd)" stroke="var(--ill-ink, #161616)" stroke-width="1.8"/>
+<circle cx="34" cy="11" r="3" fill="var(--ill-paper, #ffffff)" stroke="var(--ill-ink, #161616)" stroke-width="1.4"/>
+<path d="M 14 24 L 25 13 M 19 29 L 30 18" fill="none" stroke="var(--ill-ink, #161616)" stroke-width="1.8"/>
+</g>
+<rect x="630" y="350" width="92" height="72" rx="5" fill="var(--ill-paper, #ffffff)" stroke="var(--ill-muted, #6b6b66)" stroke-width="1.4"/>
+<g transform="translate(652.0 362.0)">
+<path d="M 3 12 L 16 6 L 32 12 L 45 6 V 39 L 32 45 L 16 39 L 3 45 Z" fill="var(--ill-edge, #e2e2dd)" stroke="var(--ill-ink, #161616)" stroke-width="1.8"/>
+<path d="M 16 6 V 39 M 32 12 V 45" fill="none" stroke="var(--ill-ink, #161616)" stroke-width="1.8"/>
+<path d="M 30 4 A 9 9 0 0 1 39 13 Q 39 21 30 31 Q 21 21 21 13 A 9 9 0 0 1 30 4 Z" fill="var(--ill-accent, #0f5c4a)" stroke="var(--ill-ink, #161616)" stroke-width="1.8"/>
+<circle cx="30" cy="13" r="3" fill="var(--ill-paper, #ffffff)" stroke="none" stroke-width="1.8"/>
+</g>
+<polyline points="265,301 265,328 130,328 130,350" fill="none" stroke="var(--ill-accent, #0f5c4a)" stroke-width="2"/>
+<path d="M 130 350 L 125.80 342.00 L 134.20 342.00 Z" fill="var(--ill-accent, #0f5c4a)" stroke="none" stroke-width="1.8"/>
+<polyline points="265,328 265,350" fill="none" stroke="var(--ill-accent, #0f5c4a)" stroke-width="2"/>
+<path d="M 265 350 L 260.80 342.00 L 269.20 342.00 Z" fill="var(--ill-accent, #0f5c4a)" stroke="none" stroke-width="1.8"/>
+<polyline points="265,328 400,328 400,350" fill="none" stroke="var(--ill-accent, #0f5c4a)" stroke-width="2"/>
+<path d="M 400 350 L 395.80 342.00 L 404.20 342.00 Z" fill="var(--ill-accent, #0f5c4a)" stroke="none" stroke-width="1.8"/>
+<circle cx="265" cy="328" r="3.6" fill="var(--ill-paper, #ffffff)" stroke="var(--ill-accent, #0f5c4a)" stroke-width="1.5"/>
+<rect x="219" y="229" width="92" height="72" rx="5" fill="var(--ill-paper, #ffffff)" stroke="var(--ill-muted, #6b6b66)" stroke-width="1.4"/>
+<g transform="translate(241.0 241.0)">
+<circle cx="24" cy="12" r="8" fill="var(--ill-bg, #f4f4f1)" stroke="var(--ill-ink, #161616)" stroke-width="1.8"/>
+<path d="M 8 39 V 32 Q 8 22 24 22 Q 40 22 40 32 V 39 Z" fill="var(--ill-edge, #e2e2dd)" stroke="var(--ill-ink, #161616)" stroke-width="1.8"/>
+</g>
+<rect x="84" y="350" width="92" height="72" rx="5" fill="var(--ill-paper, #ffffff)" stroke="var(--ill-muted, #6b6b66)" stroke-width="1.4"/>
+<g transform="translate(106.0 362.0)">
+<rect x="7" y="19" width="34" height="25" rx="2" fill="var(--ill-edge, #e2e2dd)" stroke="var(--ill-ink, #161616)" stroke-width="1.8"/>
+<path d="M 3 19 L 9 7 H 39 L 45 19 Q 42 24 38 20 Q 34 24 28 20 Q 24 24 20 20 Q 14 24 10 20 Q 6 24 3 19 Z" fill="var(--ill-bg, #f4f4f1)" stroke="var(--ill-ink, #161616)" stroke-width="1.8"/>
+<path d="M 12 7 L 10 19 M 24 7 V 19 M 36 7 L 38 19 M 20 44 V 31 H 28 V 44 M 12 27 H 16 M 32 27 H 36" fill="none" stroke="var(--ill-ink, #161616)" stroke-width="1.8"/>
+<circle cx="39" cy="35" r="8" fill="var(--ill-paper, #ffffff)" stroke="var(--ill-ink, #161616)" stroke-width="1.4"/>
+<path d="M 39 31 V 39 M 35 35 H 43" fill="none" stroke="var(--ill-accent, #0f5c4a)" stroke-width="2"/>
+</g>
+<rect x="219" y="350" width="92" height="72" rx="5" fill="var(--ill-paper, #ffffff)" stroke="var(--ill-muted, #6b6b66)" stroke-width="1.4"/>
+<g transform="translate(241.0 362.0)">
+<circle cx="18" cy="12" r="8" fill="var(--ill-bg, #f4f4f1)" stroke="var(--ill-ink, #161616)" stroke-width="1.8"/>
+<path d="M 3 39 V 32 Q 3 22 18 22 Q 33 22 33 32 V 39 Z" fill="var(--ill-edge, #e2e2dd)" stroke="var(--ill-ink, #161616)" stroke-width="1.8"/>
+<circle cx="35" cy="30" r="9" fill="var(--ill-paper, #ffffff)" stroke="var(--ill-ink, #161616)" stroke-width="1.4"/>
+<path d="M 35 25 V 35 M 30 30 H 40" fill="none" stroke="var(--ill-accent, #0f5c4a)" stroke-width="2"/>
+</g>
+<rect x="354" y="350" width="92" height="72" rx="5" fill="var(--ill-paper, #ffffff)" stroke="var(--ill-muted, #6b6b66)" stroke-width="1.4"/>
+<g transform="translate(376.0 362.0)">
+<path d="M 5 7 H 43 V 33 H 21 L 11 42 V 33 H 5 Z" fill="var(--ill-edge, #e2e2dd)" stroke="var(--ill-ink, #161616)" stroke-width="1.8"/>
+<path d="M 24 13 V 22" fill="none" stroke="var(--ill-ink, #161616)" stroke-width="2.4"/>
+<circle cx="24" cy="27" r="1.5" fill="var(--ill-accent, #0f5c4a)" stroke="none" stroke-width="1.8"/>
+</g>
+</g>
+</svg>

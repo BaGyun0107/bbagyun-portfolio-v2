@@ -15,10 +15,9 @@ import { FEATURE_SWIMLANE_ARCHIFY_TARGETS } from '@/data/portfolio/types/feature
 import { HEADER_HEIGHT, calculateSwimlaneLayout, getNodeGeometry } from './project-swimlane-layout';
 import { ProjectDemoLink } from './ProjectDemoLink';
 import { ProjectDetailContent } from './ProjectDetailContent';
-import { ProjectHighlights } from './ProjectHighlights';
+import { ProjectEvidenceTable } from './ProjectEvidenceTable';
 import { ProjectStatusBadge } from './ProjectStatusBadge';
-import { SwimlaneDialogTranscript } from './ProjectSwimlane';
-import { ProjectSwimlane } from './ProjectSwimlane';
+import { ProjectSwimlane, SwimlaneDialogTranscript, SwimlaneVisual, getMainFlowSteps } from './ProjectSwimlane';
 import { ProjectSwimlaneDiagram } from './ProjectSwimlaneDiagram';
 
 const detailFixture: FeatureDetailDto = {
@@ -80,8 +79,34 @@ const detailFixture: FeatureDetailDto = {
   retrospective: '멀티 세션 자동화는 후속 과제다.'
 };
 
+const SECTION_HEADINGS = [
+  '개요와 역할',
+  '문제와 제약',
+  '대안과 선택',
+  '시스템 흐름',
+  '핵심 설계',
+  '결과와 근거',
+  '회고'
+];
+
+const headingsIn = (html: string, level: 2 | 3): string[] =>
+  Array.from(html.matchAll(new RegExp(`<h${level}[^>]*>([\\s\\S]*?)</h${level}>`, 'g')), ([, content]) =>
+    content.replace(/<[^>]+>/g, '')
+  );
+
+/** 크게 보기는 열기 전에는 그려지지 않으므로 그 안의 그림을 본문 옆에 직접 그린다. */
+const renderDetailWithDiagrams = (detail: FeatureDetailDto): string =>
+  renderToStaticMarkup(
+    <>
+      <ProjectDetailContent overview='상세 개요' detail={detail} relatedInsights={[]} />
+      {detail.swimlanes?.map((swimlane) => (
+        <SwimlaneVisual key={swimlane.id} swimlane={swimlane} describedBy={`${swimlane.id}-dialog-summary`} />
+      ))}
+    </>
+  );
+
 describe('작업물 상세 렌더링', () => {
-  it('구조화 상세의 10개 공통 제목을 정해진 읽기 순서로 표시한다', () => {
+  it('공통 절을 정해진 읽기 순서로 보이고 목차가 같은 절을 가리킨다', () => {
     const html = renderToStaticMarkup(
       <ProjectDetailContent
         overview='초기화와 운영 기준을 하나로 묶었다.'
@@ -95,25 +120,14 @@ describe('작업물 상세 렌더링', () => {
         ]}
       />
     );
-    const headings = [
-      '프로젝트 개요',
-      '나의 역할과 책임 범위',
-      '핵심 결과 요약',
-      '문제 상황과 제약 조건',
-      '대안 검토와 선택',
-      '시스템 흐름',
-      '핵심 설계와 구현',
-      '결과와 검증 근거',
-      '회고와 다음 개선',
-      '관련 인사이트'
-    ];
+    const toc = html.match(/<nav[^>]*aria-label="이 작업의 목차"[\s\S]*?<\/nav>/)?.[0] ?? '';
+    const targets = Array.from(toc.matchAll(/href="#([^"]+)"[^>]*>([^<]+)</g), ([, id, label]) => ({ id, label }));
 
-    let previousIndex = -1;
-    headings.forEach((heading) => {
-      const headingIndex = html.indexOf(heading);
-      expect(headingIndex).toBeGreaterThan(previousIndex);
-      previousIndex = headingIndex;
-    });
+    expect(headingsIn(html, 2)).toEqual(SECTION_HEADINGS);
+    expect(targets.map(({ label }) => label)).toEqual(SECTION_HEADINGS);
+    for (const { id } of targets) expect(html).toContain(`<div id="${id}"`);
+    expect(html).toContain('설계와 구현을 단독으로 담당했다.');
+    expect(html).toContain('href="/insights/harness-detail"');
   });
 
   it('사용 가능한 데모 fixture는 새 창 안내와 안전한 링크 속성을 제공한다', () => {
@@ -183,19 +197,40 @@ describe('작업물 상세 렌더링', () => {
     expect(html).not.toContain('운영 확인값');
   });
 
-  it('본문 스윔레인을 가로 스크롤 없는 전체 흐름 미리보기로 표시한다', () => {
+  it('시스템 흐름을 번호 목록으로 보이고 그림은 크게 보기에만 둔다', () => {
     const html = renderToStaticMarkup(
       <ProjectDetailContent overview='개요' detail={detailFixture} relatedInsights={[]} />
     );
+    const list = html.match(/<ol[^>]*data-flow-steps[\s\S]*?<\/ol>/)?.[0] ?? '';
 
-    expect(html).toContain('data-swimlane-preview="true"');
-    expect(html).toContain('data-swimlane-view="inline"');
-    expect(html).not.toContain('data-swimlane-scroll');
-    expect(html).not.toContain('overflow-x-auto');
-    expect(html).not.toContain('role="region"');
-    expect(html).not.toContain('tabindex="0"');
-    expect(html).toContain('data-swimlane-lane-header="developer"');
-    expect(html).not.toMatch(/data-swimlane-step="[^"]+"[^>]*tabindex/);
+    expect(list.match(/<li/g)).toHaveLength(2);
+    expect(list.indexOf('승인된 계획을 작성한다.')).toBeLessThan(list.indexOf('결과를 확인한다.'));
+    expect(html).toContain('사용자가 요청하면 계획을 세우고 검증한 뒤 완료한다.');
+    expect(html).toContain('aria-label="설계·개발·검증 크게 보기"');
+    expect(html).not.toContain('data-swimlane-preview');
+    expect(html).not.toContain('<iframe');
+  });
+
+  it('번호 목록은 정상 진행 단계만 순서대로 담고 중단 경로는 예외 설명에 남긴다', () => {
+    const swimlane = getFeatureDetailBySlug('hanmaum-science-institute')?.swimlanes?.find(
+      ({ id }) => id === 'ingestion-and-recovery'
+    );
+    if (!swimlane) throw new Error('법문검색 적재 흐름을 찾을 수 없습니다.');
+
+    expect(getMainFlowSteps(swimlane).map(({ id }) => id)).toEqual([
+      'upload',
+      'convert',
+      'match',
+      'persist',
+      'verify',
+      'commit'
+    ]);
+
+    const html = renderToStaticMarkup(<ProjectSwimlane swimlane={swimlane} />);
+    for (const { trigger, response } of swimlane.exceptions) {
+      expect(html).toContain(trigger);
+      expect(html).toContain(response);
+    }
   });
 
   it('Archify metadata를 새 탭 action으로 공개하지 않는다', () => {
@@ -217,7 +252,7 @@ describe('작업물 상세 렌더링', () => {
     );
   });
 
-  it('Archify 파일럿은 안정적인 준비 영역과 기존 설명·예외·크게 보기를 보존한다', () => {
+  it('Archify 흐름은 본문에 설명·예외·크게 보기를 두고 그림은 미리 불러오지 않는다', () => {
     const detail = getFeatureDetailBySlug('hotel-reservation-platform');
     if (!detail) throw new Error('호텔 예약 시스템 상세를 찾을 수 없습니다.');
 
@@ -225,31 +260,18 @@ describe('작업물 상세 렌더링', () => {
       <ProjectDetailContent overview='호텔 예약 시스템 개요' detail={detail} relatedInsights={[]} />
     );
 
-    expect(html.match(/data-swimlane-preview="true"/g)).toHaveLength(1);
     expect(html.match(/data-swimlane-expand="true"/g)).toHaveLength(1);
-    expect(html.match(/data-archify-swimlane="preview"/g)).toHaveLength(1);
-    expect(html).not.toContain('data-archify-swimlane="dialog"');
-    expect(html).not.toContain('data-swimlane-archify');
-    expect(html).toContain('전체 흐름 설명');
     expect(html).toContain('예외 상황과 대응');
     expect(html).toContain('패리티 누락');
-    expect(html).toContain('data-archify-placeholder="preview"');
-    expect(html.match(/data-swimlane-line-legend-item=/g)).toHaveLength(2);
-    expect(html).toContain('aria-label="플랫폼 변경·검증·배포 흐름 선 의미"');
-    expect(html).toContain('data-swimlane-line-legend-item="normal"');
-    expect(html).toContain('data-swimlane-line-legend-item="exception"');
-    expect(html).toContain('일반 진행·검증 통과');
-    expect(html).toContain('예외 발견·복구 및 재검증');
-    expect(html).not.toContain('data-responsive-swimlane="inline"');
+    expect(html).not.toContain('data-archify-swimlane');
+    expect(html).not.toContain('data-swimlane-line-legend');
   });
 
-  it('여덟 대상은 preview와 Dialog READ가 공유할 정확한 artifact metadata 및 공통 legend를 제공한다', () => {
-    const targetsBySlug = new Map<string, number>();
-    FEATURE_SWIMLANE_ARCHIFY_TARGETS.forEach(({ featureSlug }) => {
-      targetsBySlug.set(featureSlug, (targetsBySlug.get(featureSlug) ?? 0) + 1);
-    });
+  it('모든 Archify 흐름이 정확한 그림에 연결되고 크게 보기를 하나씩 가진다', () => {
+    const slugs = new Set(FEATURE_SWIMLANE_ARCHIFY_TARGETS.map(({ featureSlug }) => featureSlug));
+    let total = 0;
 
-    for (const [slug, expectedPreviewCount] of targetsBySlug) {
+    for (const slug of slugs) {
       const detail = getFeatureDetailBySlug(slug);
       if (!detail) throw new Error(`${slug} 상세을 찾을 수 없습니다.`);
 
@@ -258,17 +280,18 @@ describe('작업물 상세 렌더링', () => {
       );
       const linkedSwimlanes = detail.swimlanes?.filter(({ archify }) => archify !== undefined) ?? [];
 
-      expect(linkedSwimlanes).toHaveLength(expectedPreviewCount);
       for (const swimlane of linkedSwimlanes) {
         const target = FEATURE_SWIMLANE_ARCHIFY_TARGETS.find(
           ({ featureSlug, swimlaneId }) => featureSlug === slug && swimlaneId === swimlane.id
         );
         expect(swimlane.archify?.url).toBe(target?.url);
       }
-      expect(html.match(/data-archify-swimlane="preview"/g)).toHaveLength(expectedPreviewCount);
-      expect(html.match(/data-swimlane-line-legend-item=/g)).toHaveLength(expectedPreviewCount * 2);
-      expect(html).not.toContain('data-archify-swimlane="dialog"');
+      expect(html.match(/data-swimlane-expand="true"/g)).toHaveLength(linkedSwimlanes.length);
+      expect(html.match(/data-flow-steps/g)).toHaveLength(linkedSwimlanes.length);
+      total += linkedSwimlanes.length;
     }
+
+    expect(total).toBe(FEATURE_SWIMLANE_ARCHIFY_TARGETS.length);
   });
 
   it('여덟 Dialog transcript는 단계·관계 문구와 recover/stop outcome을 14px 이상으로 읽을 수 있게 제공한다', () => {
@@ -332,9 +355,9 @@ describe('작업물 상세 렌더링', () => {
       url: '/diagrams/codi-harness-dx-platform/design-development-verification.html'
     };
 
-    const html = renderToStaticMarkup(<ProjectSwimlane swimlane={swimlane} />);
+    const html = renderToStaticMarkup(<SwimlaneVisual swimlane={swimlane} describedBy='summary' />);
 
-    expect(html).toContain('data-responsive-swimlane="inline"');
+    expect(html).toContain('data-responsive-swimlane="dialog"');
     expect(html).not.toContain('data-archify-swimlane');
     expect(html).not.toContain('data-swimlane-line-legend');
   });
@@ -354,40 +377,31 @@ describe('작업물 상세 렌더링', () => {
     const detail = structuredClone(sourceDetail);
     detail.swimlanes?.forEach((swimlane) => delete swimlane.archify);
 
-    const html = renderToStaticMarkup(
-      <ProjectDetailContent overview='하네스 상세 개요' detail={detail} relatedInsights={[]} />
-    );
+    const html = renderDetailWithDiagrams(detail);
     const designDiagram = html.match(
-      /<svg(?=[^>]*data-swimlane-view="inline")(?=[^>]*aria-labelledby="design-development-verification-inline-diagram-title")[^>]*>[\s\S]*?<\/svg>/
+      /<svg(?=[^>]*data-swimlane-view="dialog")(?=[^>]*aria-labelledby="design-development-verification-dialog-diagram-title")[^>]*>[\s\S]*?<\/svg>/
     )?.[0];
     const deploymentDiagram = html.match(
-      /<svg(?=[^>]*data-swimlane-view="inline")(?=[^>]*aria-labelledby="cicd-secrets-deployment-inline-diagram-title")[^>]*>[\s\S]*?<\/svg>/
+      /<svg(?=[^>]*data-swimlane-view="dialog")(?=[^>]*aria-labelledby="cicd-secrets-deployment-dialog-diagram-title")[^>]*>[\s\S]*?<\/svg>/
     )?.[0];
 
-    expect(html.match(/<figure/g)).toHaveLength(2);
     expect(html.match(/<svg/g)).toHaveLength(2);
     expect(designDiagram).toBeDefined();
     expect(deploymentDiagram).toBeDefined();
     expect(designDiagram).toContain('role="img"');
     expect(designDiagram).toContain(
-      'aria-describedby="design-development-verification-inline-diagram-description design-development-verification-inline-summary"'
+      'aria-describedby="design-development-verification-dialog-diagram-description design-development-verification-dialog-summary"'
     );
     expect(deploymentDiagram).toContain('role="img"');
     expect(deploymentDiagram).toContain(
-      'aria-describedby="cicd-secrets-deployment-inline-diagram-description cicd-secrets-deployment-inline-summary"'
+      'aria-describedby="cicd-secrets-deployment-dialog-diagram-description cicd-secrets-deployment-dialog-summary"'
     );
-    const designSummary = html.match(/<p id="design-development-verification-inline-summary"([^>]*)>([^<]+)<\/p>/);
-    const deploymentSummary = html.match(/<p id="cicd-secrets-deployment-inline-summary"([^>]*)>([^<]+)<\/p>/);
-
-    expect(designSummary?.[1]).not.toMatch(/hidden|sr-only/);
-    expect(designSummary?.[2]).toBe(
+    expect(html).toContain(
       '요청·맥락 전달에서 시작해 문제 정의, 명세·계획, 승인, 테스트·구현, 리뷰·검증 순서로 진행하며 검증을 통과하면 완료합니다.'
     );
-    expect(deploymentSummary?.[1]).not.toMatch(/hidden|sr-only/);
-    expect(deploymentSummary?.[2]).toBe(
+    expect(html).toContain(
       '변경 감지에서 시작해 품질 검사, 환경·대상 결정, 시크릿 조회, 병렬 배포, 결과 확인 순서로 진행합니다.'
     );
-    expect(html.match(/전체 흐름 설명/g)).toHaveLength(2);
     expect(html.match(/예외 상황과 대응/g)).toHaveLength(2);
 
     expect(designDiagram?.match(/data-edge-kind="normal"/g)).toHaveLength(6);
@@ -448,10 +462,10 @@ describe('작업물 상세 렌더링', () => {
     );
 
     expect(markerIds).toEqual([
-      'design-development-verification-inline-normal-arrow',
-      'design-development-verification-inline-exception-arrow',
-      'cicd-secrets-deployment-inline-normal-arrow',
-      'cicd-secrets-deployment-inline-exception-arrow'
+      'design-development-verification-dialog-normal-arrow',
+      'design-development-verification-dialog-exception-arrow',
+      'cicd-secrets-deployment-dialog-normal-arrow',
+      'cicd-secrets-deployment-dialog-exception-arrow'
     ]);
     expect(new Set(markerIds).size).toBe(4);
     for (const diagram of [designDiagram, deploymentDiagram]) {
@@ -494,9 +508,7 @@ describe('작업물 상세 렌더링', () => {
     const detail = structuredClone(sourceDetail);
     detail.swimlanes?.forEach((swimlane) => delete swimlane.archify);
 
-    const html = renderToStaticMarkup(
-      <ProjectDetailContent overview='하네스 상세 개요' detail={detail} relatedInsights={[]} />
-    );
+    const html = renderDetailWithDiagrams(detail);
     const diagrams = [...html.matchAll(/<svg[^>]*>[\s\S]*?<\/svg>/g)].map(([diagram]) => diagram);
 
     expect(diagrams).toHaveLength(2);
@@ -572,11 +584,9 @@ describe('작업물 상세 렌더링', () => {
     const swimlane = detail.swimlanes?.[0];
     if (!swimlane) throw new Error('Blackstone 스윔레인을 찾을 수 없습니다.');
 
-    const html = renderToStaticMarkup(
-      <ProjectDetailContent overview='Blackstone 상세 개요' detail={detail} relatedInsights={[]} />
-    );
-    const diagram = html.match(/<svg(?=[^>]*data-swimlane-view="inline")[^>]*>[\s\S]*?<\/svg>/)?.[0];
-    if (!diagram) throw new Error('inline 스윔레인 SVG를 찾을 수 없습니다.');
+    const html = renderDetailWithDiagrams(detail);
+    const diagram = html.match(/<svg(?=[^>]*data-swimlane-view="dialog")[^>]*>[\s\S]*?<\/svg>/)?.[0];
+    if (!diagram) throw new Error('스윔레인 SVG를 찾을 수 없습니다.');
 
     expect(diagram).toContain('data-swimlane-layout-width="252"');
     expect(diagram.match(/data-swimlane-lane-header=/g)).toHaveLength(swimlane.lanes.length);
@@ -592,26 +602,22 @@ describe('작업물 상세 렌더링', () => {
       diagram.indexOf(`data-swimlane-layer="${layer}"`)
     );
     expect(layerOrder).toEqual([...layerOrder].sort((left, right) => left - right));
-    expect(diagram).toContain('payment-and-compensation-inline-normal-arrow');
-    expect(diagram).toContain('payment-and-compensation-inline-exception-arrow');
+    expect(diagram).toContain('payment-and-compensation-dialog-normal-arrow');
+    expect(diagram).toContain('payment-and-compensation-dialog-exception-arrow');
   });
 
-  it('모든 스윔레인 카드에 명시적인 크게 보기 버튼과 inline 인스턴스 식별자를 표시한다', () => {
-    const sourceDetail = getFeatureDetailBySlug('codi-harness-dx-platform');
-    if (!sourceDetail) throw new Error('하네스 상세 fixture를 찾을 수 없습니다.');
-    const detail = structuredClone(sourceDetail);
-    detail.swimlanes?.forEach((swimlane) => delete swimlane.archify);
+  it('모든 흐름에 이름이 붙은 크게 보기 버튼을 표시한다', () => {
+    const detail = getFeatureDetailBySlug('codi-harness-dx-platform');
+    if (!detail) throw new Error('하네스 상세 fixture를 찾을 수 없습니다.');
 
     const html = renderToStaticMarkup(
       <ProjectDetailContent overview='하네스 상세 개요' detail={detail} relatedInsights={[]} />
     );
 
     expect(html.match(/data-swimlane-card/g)).toHaveLength(2);
-    expect(html.match(/data-swimlane-expand/g)).toHaveLength(2);
     expect(html.match(/>크게 보기</g)).toHaveLength(2);
-    expect(html.match(/data-swimlane-view="inline"/g)).toHaveLength(2);
-    expect(html).toContain('design-development-verification-inline-normal-arrow');
-    expect(html).toContain('cicd-secrets-deployment-inline-normal-arrow');
+    expect(html).toContain('aria-label="설계·개발·검증 크게 보기"');
+    expect(html).toContain('aria-label="CI/CD·시크릿·배포 크게 보기"');
   });
 
   it('inline과 dialog 다이어그램을 고유한 설명 관계와 비포커스 정적 도형으로 구분한다', () => {
@@ -688,14 +694,13 @@ describe('작업물 상세 렌더링', () => {
     ]) {
       expect(bodyOnlyHtml).not.toContain(`/insights/${removedSlug}`);
     }
-    expect(bodyOnlyHtml.match(/<figure/g)).toHaveLength(2);
-    expect(bodyOnlyHtml.match(/근거 종류/g)).toHaveLength(6);
+    expect(bodyOnlyHtml.match(/data-metric-kind=/g)).toHaveLength(6);
     expect(bodyOnlyHtml).not.toMatch(/데모|시뮬레이터|준비 중/);
   });
 
   it('지표 보충 설명을 근거 종류별 범위로 표시하고 설명이 없으면 범위 영역을 생략한다', () => {
     const html = renderToStaticMarkup(
-      <ProjectHighlights
+      <ProjectEvidenceTable
         highlights={[
           {
             id: 'estimate',
@@ -770,25 +775,8 @@ describe('하이패스 구조화 상세 렌더링', () => {
 
   it('공통 읽기 순서와 결제 스윔레인 하나를 legacy 본문 중복 없이 표시한다', () => {
     const { feature, html } = renderHipass();
-    const headings = [
-      '프로젝트 개요',
-      '나의 역할과 책임 범위',
-      '핵심 결과 요약',
-      '문제 상황과 제약 조건',
-      '대안 검토와 선택',
-      '시스템 흐름',
-      '핵심 설계와 구현',
-      '결과와 검증 근거',
-      '회고와 다음 개선',
-      '관련 인사이트'
-    ];
-    let previous = -1;
-    for (const heading of headings) {
-      const current = html.indexOf(heading);
-      expect(current, heading).toBeGreaterThan(previous);
-      previous = current;
-    }
-    expect(html.match(/data-swimlane-preview="true"/g)).toHaveLength(1);
+    expect(headingsIn(html, 2)).toEqual(SECTION_HEADINGS);
+    expect(html.match(/data-flow-steps/g)).toHaveLength(1);
     expect(feature?.content).toBeUndefined();
   });
 
@@ -823,27 +811,9 @@ describe('호텔 예약 플랫폼 구조화 상세 렌더링', () => {
 
   it('공통 읽기 순서와 플랫폼 변경 스윔레인 하나를 legacy 본문 중복 없이 표시한다', () => {
     const { feature, html } = renderHotelPlatform();
-    const headings = [
-      '프로젝트 개요',
-      '나의 역할과 책임 범위',
-      '핵심 결과 요약',
-      '문제 상황과 제약 조건',
-      '대안 검토와 선택',
-      '시스템 흐름',
-      '핵심 설계와 구현',
-      '결과와 검증 근거',
-      '회고와 다음 개선',
-      '관련 인사이트'
-    ];
-    let previous = -1;
-    for (const heading of headings) {
-      const current = html.indexOf(heading);
-      expect(current, heading).toBeGreaterThan(previous);
-      previous = current;
-    }
-    expect(html.match(/data-swimlane-preview="true"/g)).toHaveLength(1);
-    expect(html).toContain('근거 종류');
-    expect(html).toContain('기준 시점');
+    expect(headingsIn(html, 2)).toEqual(SECTION_HEADINGS);
+    expect(html.match(/data-flow-steps/g)).toHaveLength(1);
+    expect(html.match(/data-metric-kind=/g)).toHaveLength(3);
     expect(feature?.content).toBeUndefined();
   });
 
@@ -876,11 +846,12 @@ describe('시에나 골프 예약 구조화 상세 렌더링', () => {
     expect(html).toContain('로그는 남기는 것보다 조회할 수 있어야 한다: 외부 API 로그 분리기');
     expect(flow?.id).toBe(swimlaneId);
     expect(flow?.summary).toMatch(/예약.*PMS|PMS.*예약/);
-    flow?.steps.forEach(({ label, description }) => {
+    if (!flow) throw new Error('골프 예약 흐름을 찾을 수 없습니다.');
+    getMainFlowSteps(flow).forEach(({ label, description }) => {
       expect(html).toContain(label);
       expect(html).toContain(description);
     });
-    flow?.exceptions.forEach(({ trigger, response }) => {
+    flow.exceptions.forEach(({ trigger, response }) => {
       expect(html).toContain(trigger);
       expect(html).toContain(response);
     });
@@ -910,29 +881,15 @@ describe('행사 호텔 예약·결제 통합 플랫폼 상세 렌더링 RED 계
 
   it('공통 읽기 순서를 실제 detail content에 렌더링한다', () => {
     const { html } = renderIntegratedReservationDetail();
-    const headings = [
-      '프로젝트 개요',
-      '나의 역할과 책임 범위',
-      '핵심 결과 요약',
-      '문제 상황과 제약 조건',
-      '대안 검토와 선택',
-      '핵심 설계와 구현',
-      '결과와 검증 근거',
-      '회고와 다음 개선',
-      '관련 인사이트'
-    ];
-    let previous = -1;
-    for (const heading of headings) {
-      const current = html.indexOf(heading);
-      expect(current, heading).toBeGreaterThan(previous);
-      previous = current;
-    }
+    expect(headingsIn(html, 2)).toEqual(SECTION_HEADINGS.toSpliced(4, 0, '핵심 데이터 관계'));
   });
 
-  it('관계도 preview를 실제 detail content에 렌더링한다', () => {
+  it('관계 설명과 크게 보기를 실제 detail content에 렌더링한다', () => {
     const { html } = renderIntegratedReservationDetail();
 
-    expect(html).toContain('data-relationship-diagram="preview"');
+    expect(html).toContain('data-relationship-diagram="summary"');
+    expect(html).toContain('data-relationship-expand="true"');
+    expect(html).not.toContain('data-archify-embed');
   });
 
   it('핵심 데이터 관계 섹션을 시스템 흐름 뒤에 렌더링한다', () => {

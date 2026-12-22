@@ -1,95 +1,20 @@
-'use client';
-
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { useState } from 'react';
-
-import { Menu, X, Github } from 'lucide-react';
-
-import { cn } from '@/lib/utils';
+import { SiteFooter } from './SiteFooter';
+import { SiteHeader } from './SiteHeader';
 
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const pathname = usePathname();
-
-  const navItems = [
-    { label: '메인', path: '/' },
-    { label: '작업물', path: '/projects' },
-    { label: '공부', path: '/study' },
-    { label: '인사이트', path: '/insights' },
-    { label: '소개', path: '/about' },
-    { label: '문의하기', path: '/contact' }
-  ];
-
   return (
-    <div className='min-h-screen bg-background text-foreground flex flex-col font-sans antialiased selection:bg-zinc-800 selection:text-zinc-100'>
-      <header className='sticky top-0 z-40 w-full border-b bg-background/80 backdrop-blur-md'>
-        <div className='container mx-auto px-4 h-16 flex items-center justify-between'>
-          <Link href='/' className='flex items-center gap-2'>
-            <span className='font-bold text-xl tracking-tighter'>BbaGyun</span>
-          </Link>
-
-          {/* Desktop Nav */}
-          <nav className='hidden md:flex items-center gap-6'>
-            {navItems.map((item) => (
-              <Link
-                key={item.path}
-                href={item.path}
-                className={cn(
-                  'text-sm font-medium transition-colors hover:text-primary',
-                  pathname === item.path ? 'text-primary' : 'text-muted-foreground'
-                )}
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-
-          {/* Mobile Menu Toggle */}
-          <button className='md:hidden' onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
-            {isMobileMenuOpen ? <X /> : <Menu />}
-          </button>
-        </div>
-
-        {/* Mobile Nav */}
-        {isMobileMenuOpen && (
-          <div className='md:hidden border-t p-4 bg-background'>
-            <nav className='flex flex-col gap-4'>
-              {navItems.map((item) => (
-                <Link
-                  key={item.path}
-                  href={item.path}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className={cn(
-                    'text-sm font-medium transition-colors hover:text-primary',
-                    pathname === item.path ? 'text-primary' : 'text-muted-foreground'
-                  )}
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </nav>
-          </div>
-        )}
-      </header>
-
-      <main className='flex-1'>{children}</main>
-
-      <footer className='border-t py-8 bg-zinc-50 dark:bg-zinc-900/50'>
-        <div className='container mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-6'>
-          <div className='text-sm text-muted-foreground'>© 2026 BbaGyun. Built with Next.js & Tailwind.</div>
-          <div className='flex gap-4'>
-            <a
-              href='https://github.com/BaGyun0107'
-              target='_blank'
-              rel='noopener noreferrer'
-              className='text-muted-foreground hover:text-primary transition-colors'
-            >
-              <Github className='h-5 w-5' />
-            </a>
-          </div>
-        </div>
-      </footer>
+    <div className='flex min-h-screen flex-col'>
+      <a
+        href='#main'
+        className='skip-link absolute left-3 top-[-60px] z-50 rounded-lg border bg-background px-3.5 py-2.5 focus:top-3'
+      >
+        본문으로 건너뛰기
+      </a>
+      <SiteHeader />
+      <main id='main' tabIndex={-1} className='flex-1 outline-none'>
+        {children}
+      </main>
+      <SiteFooter />
     </div>
   );
 }

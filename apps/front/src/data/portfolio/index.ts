@@ -74,6 +74,7 @@ const BUILD_TIME = new Date().toISOString();
 const featureToDto = (f: SeedFeature): FeatureDto => ({
   id: `feature-${f.slug}`,
   slug: f.slug,
+  order: f.order,
   title: f.title,
   description: f.description,
   iconName: f.iconName,
@@ -141,24 +142,7 @@ const insightToDto = (i: SeedInsight): InsightDto => ({
   updatedAt: BUILD_TIME
 });
 
-const getPeriodSortTime = (period?: string): number => {
-  if (!period) return 0;
-  if (/현재|진행|present|now/i.test(period)) return Number.MAX_SAFE_INTEGER;
-
-  const matches = Array.from(period.matchAll(/(\d{4})\.(\d{2})/g));
-  const latest = matches.at(-1);
-
-  if (!latest) return 0;
-
-  const year = Number(latest[1]);
-  const month = Number(latest[2]);
-
-  return year * 100 + month;
-};
-
-const FEATURES: FeatureDto[] = REAL_FEATURES.map(featureToDto).sort(
-  (a, b) => getPeriodSortTime(b.period) - getPeriodSortTime(a.period)
-);
+const FEATURES: FeatureDto[] = REAL_FEATURES.map(featureToDto).sort((a, b) => a.order - b.order);
 const STUDIES: StudyDto[] = REAL_STUDIES.map(studyToDto);
 const INSIGHTS: InsightDto[] = REAL_INSIGHTS.map(insightToDto).sort(
   (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
@@ -195,6 +179,29 @@ export const resolveInsightAlias = (slug: string): string | null => INSIGHT_ALIA
 export const getAllFeatures = (): FeatureDto[] => FEATURES;
 
 export const getFeatureBySlug = (slug: string): FeatureDto | null => FEATURES.find((f) => f.slug === slug) ?? null;
+
+export type FeatureNavigation = {
+  /** 1부터 세는 위치 */
+  position: number;
+  total: number;
+  prev: FeatureDto;
+  next: FeatureDto;
+};
+
+/** 작업물 상세의 진행 위치와 앞뒤 작업물. 처음과 끝은 서로 이어진다. 없는 slug면 `null`이다. */
+export const getFeatureNavigation = (slug: string): FeatureNavigation | null => {
+  const index = FEATURES.findIndex((feature) => feature.slug === slug);
+  if (index === -1) return null;
+
+  const total = FEATURES.length;
+
+  return {
+    position: index + 1,
+    total,
+    prev: FEATURES[(index - 1 + total) % total],
+    next: FEATURES[(index + 1) % total]
+  };
+};
 
 export { getFeatureDetailBySlug, validateFeatureDetail };
 

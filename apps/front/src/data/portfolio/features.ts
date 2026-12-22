@@ -15,6 +15,8 @@ import type { FeatureCategory, FeatureStatus } from './types/feature.dto';
 
 export type SeedFeature = {
   slug: string;
+  /** 목록, 진행 위치, 이전·다음이 함께 쓰는 순서. 1부터 빈틈과 중복 없이 이어진다 */
+  order: number;
   title: string;
   description: string;
   iconName: string;
@@ -37,6 +39,7 @@ export const REAL_FEATURES: SeedFeature[] = [
   ...VENTURE_FEATURES,
   {
     slug: 'codi-harness-dx-platform',
+    order: 3,
     title: '사내 DX 하네스 v2 구축',
     description:
       '팀원과 AI 에이전트가 프로젝트마다 다르게 수행하던 설계·검증·배포 절차를 공통 정책, CLI와 CI/CD로 집행하는 사내 개발 운영 플랫폼입니다.',
@@ -51,6 +54,7 @@ export const REAL_FEATURES: SeedFeature[] = [
   },
   {
     slug: 'the-siena-golf-reservation',
+    order: 9,
     title: '골프 예약 시스템 구축',
     description:
       '입사 후 처음 맡은 프로젝트로, 외부 파트너사 예약 API를 연동한 골프 예약·마이페이지를 구현하고 운영 중 조회하기 어려워진 통신 로그를 업무 DB에서 시스템 로그로 분리했습니다.',
@@ -65,6 +69,7 @@ export const REAL_FEATURES: SeedFeature[] = [
   },
   {
     slug: 'hanmaum-science-institute',
+    order: 10,
     title: '법문검색 엔진 구축',
     description:
       '약 77만 자의 Word 교재를 검색 가능한 데이터로 옮기고, 외부 검색 인프라 없이 레거시 데이터베이스 안에서 2단계 검색 구조를 만들어 응답 시간을 줄인 백엔드 단독 프로젝트입니다.',
@@ -79,6 +84,7 @@ export const REAL_FEATURES: SeedFeature[] = [
   },
   {
     slug: 'blackstone-belleforet-resort',
+    order: 8,
     title: '리조트 웹사이트 리뉴얼 및 예약 시스템 구축',
     description:
       '기존 그누보드 자산 위에 PHP와 React를 결합해 신규 리조트 서비스를 구축하고, 결제·예약 불일치와 API Key 노출 문제를 원인별로 보강한 프로젝트입니다.',
@@ -93,6 +99,7 @@ export const REAL_FEATURES: SeedFeature[] = [
   },
   {
     slug: 'integrated-sso-server',
+    order: 7,
     title: '중앙 회원 관리·인증 서버 설계 및 구축',
     description:
       '서비스마다 회원·비밀번호·인증 로직을 반복하지 않도록 회원 원본과 인증 책임을 중앙 서버로 분리하고, 첫 운영 서비스에서 UUID 기반 데이터 연결과 로컬 토큰 검증을 구현한 프로젝트입니다.',
@@ -107,6 +114,7 @@ export const REAL_FEATURES: SeedFeature[] = [
   },
   {
     slug: 'hipass-b2b-platform',
+    order: 6,
     title: '화훼 도소매 B2B 주문 플랫폼',
     description:
       '전화·팩스·카카오톡 주문과 계좌이체에 의존하던 화훼 거래를 온라인 주문·승인·배송·결제·정산 흐름으로 새로 구축한 B2B 플랫폼입니다.',
@@ -121,6 +129,7 @@ export const REAL_FEATURES: SeedFeature[] = [
   },
   {
     slug: 'hotel-reservation-platform',
+    order: 4,
     title: '호텔 예약 시스템 플랫폼화 및 구조 고도화',
     description:
       '하나의 코드베이스에 누적된 호텔별 조건 분기를 설정 중심 구조로 정리하고, 2026년에는 core·rsConfig·platform 경계의 단일 기준 소스로 리빌딩한 예약 플랫폼입니다.',
@@ -135,6 +144,7 @@ export const REAL_FEATURES: SeedFeature[] = [
   },
   {
     slug: 'integrated-reservation-platform',
+    order: 5,
     title: '행사 호텔 예약·결제 통합 플랫폼',
     description: '행사별 호텔 예약·결제 운영을 위해 신규 구축한 시스템입니다.',
     iconName: 'Server',

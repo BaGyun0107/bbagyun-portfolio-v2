@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <linearGradient id="flower-paper" x2=".8" y2="1">
+      <stop stop-color="var(--ill-paper, #ffffff)"/>
+      <stop offset="1" stop-color="var(--ill-edge, #e2e2dd)"/>
+    </linearGradient>
+    <linearGradient id="flower-accent" x2="1" y2="1">
+      <stop stop-color="var(--ill-accent, #0f5c4a)"/>
+      <stop offset="1" stop-color="var(--ill-deep, #0a4639)"/>
+    </linearGradient>
+    <linearGradient id="flower-metal" x2="1" y2="1">
+      <stop stop-color="var(--ill-edge, #e2e2dd)"/>
+      <stop offset="1" stop-color="var(--ill-muted, #6b6b66)"/>
+    </linearGradient>
+    <radialGradient id="flower-ground">
+      <stop stop-color="var(--ill-shadow, #161616)" stop-opacity=".23"/>
+      <stop offset=".65" stop-color="var(--ill-shadow, #161616)" stop-opacity=".12"/>
+      <stop offset="1" stop-color="var(--ill-shadow, #161616)" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g transform="scale(2)" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M0 0H800V500H0Z" fill="var(--ill-bg, #f4f4f1)"/>
+    <ellipse cx="400" cy="429" rx="259" ry="35" fill="url(#flower-ground)"/>
+    <!-- Cart, with wheels tucked underneath -->
+    <path d="M176 361 492 405 622 337 306 293Z" fill="var(--ill-edge, #e2e2dd)" stroke="var(--ill-muted, #6b6b66)" stroke-width="2"/>
+    <path d="M176 361 492 405V426L176 382Z" fill="var(--ill-muted, #6b6b66)"/>
+    <path d="M492 405 622 337V358L492 426Z" fill="var(--ill-ink, #161616)"/>
+    <g fill="var(--ill-screen, #161616)" stroke="var(--ill-muted, #6b6b66)" stroke-width="3"><ellipse cx="226" cy="405" rx="27" ry="34"/><ellipse cx="459" cy="433" rx="27" ry="34"/><ellipse cx="574" cy="383" rx="22" ry="29"/></g>
+    <g fill="var(--ill-edge, #e2e2dd)"><ellipse cx="224" cy="405" rx="10" ry="14"/><ellipse cx="457" cy="433" rx="10" ry="14"/><ellipse cx="572" cy="383" rx="8" ry="12"/></g>
+    <path d="M597 347 626 240 657 221" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="15"/>
+    <path d="M630 237 657 221" stroke="var(--ill-ink, #161616)" stroke-width="21"/>
+    <!-- Crate and stems -->
+    <path d="M203 266 487 305 595 247 311 208Z" fill="var(--ill-deep, #0a4639)"/>
+    <g stroke="var(--ill-accent, #0f5c4a)" fill="none" stroke-width="10">
+      <path d="M340 292 285 112M374 294 368 90M411 295 490 106M390 300 442 179M319 285 235 182"/>
+    </g>
+    <g fill="url(#flower-accent)" stroke="var(--ill-deep, #0a4639)" stroke-width="1.5">
+      <path d="M339 244Q262 240 248 175 310 177 339 244Z"/>
+      <path d="M371 218Q401 151 452 158 444 214 371 218Z"/>
+      <path d="M415 240Q486 188 526 211 483 259 415 240Z"/>
+      <path d="M364 167Q307 154 310 99 353 109 364 167Z"/>
+      <path d="M317 236Q346 171 373 191 363 231 317 236Z"/>
+    </g>
+    <!-- Large blossoms, each with a central disc -->
+    <g transform="translate(285 112)">
+      <g fill="url(#flower-metal)" stroke="var(--ill-muted, #6b6b66)" stroke-width="2"><ellipse cy="-27" rx="26" ry="37"/><ellipse cy="-27" rx="26" ry="37" transform="rotate(72)"/><ellipse cy="-27" rx="26" ry="37" transform="rotate(144)"/><ellipse cy="-27" rx="26" ry="37" transform="rotate(216)"/><ellipse cy="-27" rx="26" ry="37" transform="rotate(288)"/></g><circle r="22" fill="var(--ill-accent, #0f5c4a)"/><circle cx="-6" cy="-6" r="7" fill="var(--ill-on, #ffffff)" opacity=".4"/>
+    </g>
+    <g transform="translate(385 88) scale(1.05)">
+      <g fill="url(#flower-accent)" stroke="var(--ill-deep, #0a4639)" stroke-width="2"><ellipse cy="-26" rx="25" ry="36"/><ellipse cy="-26" rx="25" ry="36" transform="rotate(72)"/><ellipse cy="-26" rx="25" ry="36" transform="rotate(144)"/><ellipse cy="-26" rx="25" ry="36" transform="rotate(216)"/><ellipse cy="-26" rx="25" ry="36" transform="rotate(288)"/></g><circle r="22" fill="var(--ill-paper, #ffffff)" stroke="var(--ill-muted, #6b6b66)" stroke-width="2"/><circle cx="-6" cy="-6" r="7" fill="var(--ill-muted, #6b6b66)" opacity=".4"/>
+    </g>
+    <g transform="translate(490 121) scale(.95)">
+      <g fill="url(#flower-metal)" stroke="var(--ill-muted, #6b6b66)" stroke-width="2"><ellipse cy="-26" rx="25" ry="36"/><ellipse cy="-26" rx="25" ry="36" transform="rotate(72)"/><ellipse cy="-26" rx="25" ry="36" transform="rotate(144)"/><ellipse cy="-26" rx="25" ry="36" transform="rotate(216)"/><ellipse cy="-26" rx="25" ry="36" transform="rotate(288)"/></g><circle r="20" fill="var(--ill-accent, #0f5c4a)"/>
+    </g>
+    <g transform="translate(234 185) scale(.68)"><g fill="var(--ill-edge, #e2e2dd)" stroke="var(--ill-muted, #6b6b66)" stroke-width="2"><ellipse cy="-26" rx="25" ry="36"/><ellipse cy="-26" rx="25" ry="36" transform="rotate(72)"/><ellipse cy="-26" rx="25" ry="36" transform="rotate(144)"/><ellipse cy="-26" rx="25" ry="36" transform="rotate(216)"/><ellipse cy="-26" rx="25" ry="36" transform="rotate(288)"/></g><circle r="22" fill="var(--ill-accent, #0f5c4a)"/></g>
+    <!-- Front and right slatted sides -->
+    <path d="M203 251 487 291V383L203 343Z" fill="url(#flower-paper)" stroke="var(--ill-muted, #6b6b66)" stroke-width="2"/>
+    <path d="M487 291 595 233V325L487 383Z" fill="url(#flower-metal)" stroke="var(--ill-muted, #6b6b66)" stroke-width="2"/>
+    <path d="M203 251 487 291V309L203 269Z" fill="var(--ill-accent, #0f5c4a)"/>
+    <path d="M487 291 595 233V251L487 309Z" fill="var(--ill-deep, #0a4639)"/>
+    <g fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="5" opacity=".72"><path d="M212 288 478 326M212 316 478 354M496 326 585 278M496 354 585 306"/></g>
+    <path d="M212 255 477 292" fill="none" stroke="var(--ill-on, #ffffff)" stroke-width="3" opacity=".62"/>
+  </g>
+</svg>
