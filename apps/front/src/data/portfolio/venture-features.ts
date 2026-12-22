@@ -3,6 +3,7 @@ import type { SeedFeature } from './features';
 export const VENTURE_FEATURES: SeedFeature[] = [
   {
     slug: 'pickeat',
+    order: 2,
     title: 'pickEat — 전통시장 장보기 서비스의 v1·v2',
     description:
       '온라인 최저가 비교로 시작한 서비스를, 처음 질문으로 돌아가 "시장 안에서 무엇을 어디서 파는가"로 다시 설계하고, 1기 탈락 뒤 직접 멘토를 찾아가 B2G 방향과 상도시장을 얻기까지의 과정입니다.',
@@ -28,6 +29,7 @@ export const VENTURE_FEATURES: SeedFeature[] = [
   },
   {
     slug: 'dasijang',
+    order: 1,
     title: '다시장 — 혼자서 팀처럼 개발한 전통시장 장보기 서비스',
     description:
       '상인이 사진이나 짧은 글로 상품을 올리고 손님이 시장 지도에서 가게를 찾는 서비스입니다. 개발을 혼자 맡으면서 AI 에이전트의 구현, 리뷰, 검증 역할을 나눴습니다.',

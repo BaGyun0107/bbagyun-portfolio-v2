@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <linearGradient id="harness-paper" x2=".8" y2="1">
+      <stop stop-color="var(--ill-paper, #ffffff)"/>
+      <stop offset="1" stop-color="var(--ill-edge, #e2e2dd)"/>
+    </linearGradient>
+    <linearGradient id="harness-accent" x2="1" y2="1">
+      <stop stop-color="var(--ill-accent, #0f5c4a)"/>
+      <stop offset="1" stop-color="var(--ill-deep, #0a4639)"/>
+    </linearGradient>
+    <linearGradient id="harness-metal" x2="1" y2="1">
+      <stop stop-color="var(--ill-edge, #e2e2dd)"/>
+      <stop offset="1" stop-color="var(--ill-muted, #6b6b66)"/>
+    </linearGradient>
+    <radialGradient id="harness-ground">
+      <stop stop-color="var(--ill-shadow, #161616)" stop-opacity=".23"/>
+      <stop offset=".65" stop-color="var(--ill-shadow, #161616)" stop-opacity=".12"/>
+      <stop offset="1" stop-color="var(--ill-shadow, #161616)" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g transform="scale(2)" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M0 0H800V500H0Z" fill="var(--ill-bg, #f4f4f1)"/>
+    <ellipse cx="400" cy="429" rx="259" ry="35" fill="url(#harness-ground)"/>
+    <!-- Console chassis, screen and integrated policy badge -->
+    <path d="M150 124 215 86Q222 82 236 84L606 128Q626 131 626 151V349Q626 366 610 374L556 410 150 359Z" fill="url(#harness-metal)" stroke="var(--ill-muted, #6b6b66)" stroke-width="2"/>
+    <path d="M150 124 215 86Q222 82 236 84L606 128Q620 131 623 140L551 181Z" fill="var(--ill-edge, #e2e2dd)"/>
+    <path d="M550 173 625 135V349Q625 366 610 374L554 410Z" fill="var(--ill-muted, #6b6b66)"/>
+    <path d="M154 121 545 168Q561 170 561 186V393Q561 412 544 410L154 362Q138 360 138 344V137Q138 119 154 121Z" fill="url(#harness-paper)" stroke="var(--ill-muted, #6b6b66)" stroke-width="2"/>
+    <path d="M158 145 536 191V355L158 309Z" fill="var(--ill-screen, #161616)"/>
+    <path d="M158 145 536 191V219L158 173Z" fill="var(--ill-accent, #0f5c4a)"/>
+    <g fill="var(--ill-on, #ffffff)" opacity=".8"><circle cx="174" cy="160" r="5"/><circle cx="191" cy="162" r="5"/><circle cx="208" cy="164" r="5"/></g>
+    <g stroke="var(--ill-screen-ink, #ffffff)" stroke-width="9" fill="none">
+      <path d="M186 211 211 232 186 246M229 252 279 258"/>
+      <path d="M187 276 272 286M291 288 341 294" opacity=".42"/>
+    </g>
+    <path d="M162 329 284 344M162 344 239 353" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="3" opacity=".65"/>
+    <path d="M407 392 571 413 645 372 483 353Z" fill="var(--ill-shadow, #161616)" opacity=".12"/>
+    <!-- Shield forms the policy gate -->
+    <path d="M405 200Q476 204 531 184L646 243V311Q646 382 570 422L548 434 468 396Q405 364 405 291Z" fill="var(--ill-muted, #6b6b66)"/>
+    <path d="M396 203Q440 214 486 195L548 181 610 213V300Q610 370 548 407L499 433 451 395Q396 348 396 283Z" fill="url(#harness-accent)" stroke="var(--ill-deep, #0a4639)" stroke-width="3"/>
+    <path d="M416 225Q452 230 486 216L548 200 588 222V297Q588 351 546 385L500 410" fill="none" stroke="var(--ill-on, #ffffff)" stroke-opacity=".35" stroke-width="4"/>
+    <path d="M453 308 490 347 556 263" fill="none" stroke="var(--ill-on, #ffffff)" stroke-width="19"/>
+  </g>
+</svg>

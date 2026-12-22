@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <linearGradient id="golf-paper" x2=".8" y2="1">
+      <stop stop-color="var(--ill-paper, #ffffff)"/>
+      <stop offset="1" stop-color="var(--ill-edge, #e2e2dd)"/>
+    </linearGradient>
+    <linearGradient id="golf-accent" x2="1" y2="1">
+      <stop stop-color="var(--ill-accent, #0f5c4a)"/>
+      <stop offset="1" stop-color="var(--ill-deep, #0a4639)"/>
+    </linearGradient>
+    <linearGradient id="golf-metal" x2="1" y2="1">
+      <stop stop-color="var(--ill-edge, #e2e2dd)"/>
+      <stop offset="1" stop-color="var(--ill-muted, #6b6b66)"/>
+    </linearGradient>
+    <radialGradient id="golf-ground">
+      <stop stop-color="var(--ill-shadow, #161616)" stop-opacity=".23"/>
+      <stop offset=".65" stop-color="var(--ill-shadow, #161616)" stop-opacity=".12"/>
+      <stop offset="1" stop-color="var(--ill-shadow, #161616)" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g transform="scale(2)" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M0 0H800V500H0Z" fill="var(--ill-bg, #f4f4f1)"/>
+    <ellipse cx="400" cy="429" rx="259" ry="35" fill="url(#golf-ground)"/>
+    <!-- Raised oval green with sculpted contours -->
+    <path d="M135 303C135 250 242 227 389 231S662 260 665 318L665 350C660 409 534 438 387 437 238 436 135 403 135 348Z" fill="url(#golf-accent)" stroke="var(--ill-deep, #0a4639)" stroke-width="2"/>
+    <path d="M135 303C135 249 247 209 391 215S661 255 665 309 544 407 393 407 135 363 135 303Z" fill="var(--ill-accent, #0f5c4a)"/>
+    <path d="M169 304C174 267 270 237 389 241S625 275 628 309 529 381 397 379 172 346 169 304Z" fill="var(--ill-on, #ffffff)" opacity=".13"/>
+    <path d="M178 311C216 356 336 373 428 362" fill="none" stroke="var(--ill-on, #ffffff)" stroke-width="3" opacity=".45"/>
+    <ellipse cx="354" cy="304" rx="57" ry="22" fill="var(--ill-deep, #0a4639)"/>
+    <ellipse cx="354" cy="304" rx="32" ry="13" fill="var(--ill-shadow, #161616)" opacity=".7"/>
+    <path d="M354 303V73" stroke="var(--ill-muted, #6b6b66)" stroke-width="15"/>
+    <path d="M350 299V73" stroke="var(--ill-ink, #161616)" stroke-width="5"/>
+    <circle cx="354" cy="72" r="9" fill="var(--ill-ink, #161616)"/>
+    <path d="M365 84Q421 82 486 111L557 147Q475 162 365 155Z" fill="var(--ill-ink, #161616)" stroke="var(--ill-muted, #6b6b66)" stroke-width="2"/>
+    <path d="M365 85Q416 85 463 103L463 159Q411 160 365 155Z" fill="var(--ill-muted, #6b6b66)"/>
+    <path d="M366 88Q424 88 479 112" fill="none" stroke="var(--ill-ink, #161616)" opacity=".17" stroke-width="3"/>
+    <ellipse cx="294" cy="339" rx="17" ry="8" fill="var(--ill-shadow, #161616)" opacity=".22"/>
+    <circle cx="288" cy="326" r="15" fill="url(#golf-paper)" stroke="var(--ill-muted, #6b6b66)" stroke-width="1.5"/>
+    <circle cx="284" cy="321" r="4" fill="var(--ill-ink, #161616)" opacity=".13"/>
+    <!-- Ticket in the foreground -->
+    <g transform="translate(483 310) rotate(-9)">
+      <path d="M0 8H178Q187 8 187 17V36Q161 38 161 57T187 78V95Q187 104 178 104H0Q-9 104 -9 95V78Q13 77 13 57T-9 36V17Q-9 8 0 8Z" fill="var(--ill-muted, #6b6b66)"/>
+      <path d="M0 0H178Q187 0 187 9V28Q161 30 161 49T187 70V87Q187 96 178 96H0Q-9 96 -9 87V70Q13 69 13 49T-9 28V9Q-9 0 0 0Z" fill="url(#golf-paper)" stroke="var(--ill-muted, #6b6b66)" stroke-width="2"/>
+      <path d="M125 8V88" stroke="var(--ill-muted, #6b6b66)" stroke-width="3" stroke-dasharray="6 8"/>
+      <circle cx="64" cy="48" r="25" fill="var(--ill-accent, #0f5c4a)"/>
+      <path d="m51 48 9 9 17-19" fill="none" stroke="var(--ill-on, #ffffff)" stroke-width="6"/>
+    </g>
+  </g>
+</svg>

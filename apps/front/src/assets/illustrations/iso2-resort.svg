@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <linearGradient id="resort-paper" x2=".8" y2="1">
+      <stop stop-color="var(--ill-paper, #ffffff)"/>
+      <stop offset="1" stop-color="var(--ill-edge, #e2e2dd)"/>
+    </linearGradient>
+    <linearGradient id="resort-accent" x2="1" y2="1">
+      <stop stop-color="var(--ill-accent, #0f5c4a)"/>
+      <stop offset="1" stop-color="var(--ill-deep, #0a4639)"/>
+    </linearGradient>
+    <linearGradient id="resort-metal" x2="1" y2="1">
+      <stop stop-color="var(--ill-edge, #e2e2dd)"/>
+      <stop offset="1" stop-color="var(--ill-muted, #6b6b66)"/>
+    </linearGradient>
+    <radialGradient id="resort-ground">
+      <stop stop-color="var(--ill-shadow, #161616)" stop-opacity=".23"/>
+      <stop offset=".65" stop-color="var(--ill-shadow, #161616)" stop-opacity=".12"/>
+      <stop offset="1" stop-color="var(--ill-shadow, #161616)" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g transform="scale(2)" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M0 0H800V500H0Z" fill="var(--ill-bg, #f4f4f1)"/>
+    <ellipse cx="400" cy="429" rx="259" ry="35" fill="url(#resort-ground)"/>
+    <g transform="translate(24 18) scale(.94)">
+    <!-- Lodge volume and timber entrance -->
+    <path d="M163 213 351 245 573 145V335L351 433 163 400Z" fill="url(#resort-paper)" stroke="var(--ill-muted, #6b6b66)" stroke-width="2"/>
+    <path d="M351 245 573 145V335L351 433Z" fill="url(#resort-metal)" stroke="var(--ill-muted, #6b6b66)" stroke-width="2"/>
+    <path d="M142 214 258 77 373 251Z" fill="var(--ill-accent, #0f5c4a)"/>
+    <path d="M258 77 469 19 594 158 373 251Z" fill="url(#resort-accent)" stroke="var(--ill-deep, #0a4639)" stroke-width="2"/>
+    <path d="M258 77 469 19 480 30 267 90Z" fill="var(--ill-on, #ffffff)" opacity=".24"/>
+    <path d="M142 214 258 77 373 251 351 265 257 117 163 225Z" fill="var(--ill-deep, #0a4639)"/>
+    <path d="M189 245 229 252V309L189 302ZM285 260 325 267V324L285 317Z" fill="var(--ill-accent, #0f5c4a)" stroke="var(--ill-muted, #6b6b66)" stroke-width="2"/>
+    <path d="M236 282 279 289V420L236 412Z" fill="var(--ill-screen, #161616)"/>
+    <circle cx="268" cy="354" r="4" fill="var(--ill-screen-ink, #ffffff)"/>
+    <path d="M382 265 432 243V306L382 327ZM452 233 502 210V273L452 295ZM522 201 553 187V250L522 264Z" fill="var(--ill-accent, #0f5c4a)" stroke="var(--ill-muted, #6b6b66)" stroke-width="2"/>
+    <path d="M202 359 224 363M289 373 326 379" stroke="var(--ill-muted, #6b6b66)" stroke-width="5" opacity=".6"/>
+    <!-- Pool in front of lodge, rounded basin rather than shared platform -->
+    <path d="M377 364 547 284Q561 277 575 283L665 317Q685 325 669 338L496 426Q484 432 468 427L377 392Q361 385 377 364Z" fill="var(--ill-muted, #6b6b66)"/>
+    <path d="M377 354 547 274Q561 267 575 273L665 307Q685 315 669 328L496 416Q484 422 468 417L377 382Q361 375 377 354Z" fill="var(--ill-edge, #e2e2dd)" stroke="var(--ill-muted, #6b6b66)" stroke-width="2"/>
+    <path d="M396 355 549 285Q562 280 575 286L648 313Q657 317 647 322L490 403Q482 407 472 403L396 375Q384 370 396 355Z" fill="var(--ill-accent, #0f5c4a)"/>
+    <path d="M415 359Q439 346 461 353T507 346 553 336 600 325M455 381Q477 368 499 375T545 366" fill="none" stroke="var(--ill-on, #ffffff)" stroke-width="4" opacity=".66"/>
+    <path d="M559 291V267Q559 251 571 248M583 300V276Q583 260 595 257M559 275 583 284" stroke="var(--ill-ink, #161616)" stroke-width="6" fill="none"/>
+    </g>
+  </g>
+</svg>

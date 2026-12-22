@@ -1,12 +1,16 @@
-import Link from 'next/link';
+import type { ReactNode } from 'react';
 
-import type { FeatureDetailDto } from '@/data/portfolio';
+import { DetailList } from '@/components/reading/DetailList';
+import { ReadingLayout } from '@/components/reading/ReadingLayout';
+import { TextLink } from '@/components/reading/TextLink';
+import type { FeatureDetailDto, FeatureRetrospectiveGroup } from '@/data/portfolio';
 
 import { ProjectDemoLink } from './ProjectDemoLink';
-import { ProjectHighlights } from './ProjectHighlights';
+import { ProjectEvidenceTable } from './ProjectEvidenceTable';
 import { ProjectMarkdown } from './ProjectMarkdown';
-import { ProjectNarrative } from './ProjectNarrative';
 import { ProjectRelationshipDiagram } from './ProjectRelationshipDiagram';
+import { PROJECT_RETROSPECTIVES_SECTION, ProjectRetrospectives } from './ProjectRetrospectives';
+import { ProjectSection } from './ProjectSection';
 import { ProjectSwimlane } from './ProjectSwimlane';
 
 interface RelatedInsightSummary {
@@ -19,84 +23,117 @@ interface ProjectDetailContentProps {
   overview: string;
   detail: FeatureDetailDto;
   relatedInsights: RelatedInsightSummary[];
+  techStack?: string[];
+  retrospectives?: FeatureRetrospectiveGroup[];
 }
 
-export function ProjectDetailContent(_props: ProjectDetailContentProps) {
-  const { overview, detail, relatedInsights } = _props;
+interface DetailSection {
+  id: string;
+  label: string;
+  content: ReactNode;
+}
+
+const getSections = (overview: string, detail: FeatureDetailDto): DetailSection[] => {
+  const { swimlanes = [], relationshipDiagrams = [] } = detail;
+
+  return [
+    {
+      id: 'overview',
+      label: '개요와 역할',
+      content: (
+        <>
+          <ProjectMarkdown content={overview} />
+          <ProjectMarkdown content={detail.role} />
+          <ProjectDemoLink demo={detail.demo} />
+        </>
+      )
+    },
+    {
+      id: 'problem',
+      label: '문제와 제약',
+      content: (
+        <>
+          <ProjectMarkdown content={detail.problem} />
+          <ProjectMarkdown content={detail.constraints} />
+        </>
+      )
+    },
+    { id: 'choice', label: '대안과 선택', content: <ProjectMarkdown content={detail.alternatives} /> },
+    ...(swimlanes.length > 0
+      ? [
+          {
+            id: 'flow',
+            label: '시스템 흐름',
+            content: swimlanes.map((swimlane) => <ProjectSwimlane key={swimlane.id} swimlane={swimlane} />)
+          }
+        ]
+      : []),
+    ...(relationshipDiagrams.length > 0
+      ? [
+          {
+            id: 'data',
+            label: '핵심 데이터 관계',
+            content: relationshipDiagrams.map((diagram) => (
+              <ProjectRelationshipDiagram key={diagram.id} diagram={diagram} />
+            ))
+          }
+        ]
+      : []),
+    { id: 'design', label: '핵심 설계', content: <ProjectMarkdown content={detail.implementation} /> },
+    {
+      id: 'result',
+      label: '결과와 근거',
+      content: (
+        // 결과 본문이 '위 지표'를 가리키므로 근거 표가 먼저 온다.
+        <>
+          <ProjectEvidenceTable highlights={detail.highlights} />
+          <ProjectMarkdown content={detail.outcomes} />
+        </>
+      )
+    },
+    { id: 'retrospective', label: '회고', content: <ProjectMarkdown content={detail.retrospective} /> }
+  ];
+};
+
+export function ProjectDetailContent({
+  overview,
+  detail,
+  relatedInsights,
+  techStack = [],
+  retrospectives = []
+}: ProjectDetailContentProps) {
+  const sections = getSections(overview, detail);
 
   return (
-    <div className='space-y-10'>
-      <section className='space-y-4'>
-        <h2 className='border-b pb-2 text-2xl font-semibold'>프로젝트 개요</h2>
-        <ProjectMarkdown content={overview} />
-        <ProjectDemoLink demo={detail.demo} />
-      </section>
-
-      <ProjectNarrative title='나의 역할과 책임 범위' content={detail.role} />
-
-      <section className='space-y-4'>
-        <h2 className='border-b pb-2 text-2xl font-semibold'>핵심 결과 요약</h2>
-        <ProjectHighlights highlights={detail.highlights} />
-      </section>
-
-      <section className='space-y-6'>
-        <h2 className='border-b pb-2 text-2xl font-semibold'>문제 상황과 제약 조건</h2>
-        <div>
-          <h3 className='mb-2 text-lg font-semibold'>문제 상황</h3>
-          <ProjectMarkdown content={detail.problem} />
-        </div>
-        <div>
-          <h3 className='mb-2 text-lg font-semibold'>제약 조건</h3>
-          <ProjectMarkdown content={detail.constraints} />
-        </div>
-      </section>
-
-      <ProjectNarrative title='대안 검토와 선택' content={detail.alternatives} />
-
-      {detail.swimlanes?.length ? (
-        <section className='space-y-4'>
-          <h2 className='border-b pb-2 text-2xl font-semibold'>시스템 흐름</h2>
-          <div className='space-y-6'>
-            {detail.swimlanes.map((swimlane) => (
-              <ProjectSwimlane key={swimlane.id} swimlane={swimlane} />
-            ))}
-          </div>
-        </section>
-      ) : null}
-
-      {detail.relationshipDiagrams?.length ? (
-        <section className='space-y-4'>
-          <h2 className='border-b pb-2 text-2xl font-semibold'>핵심 데이터 관계</h2>
-          <div className='space-y-6'>
-            {detail.relationshipDiagrams.map((diagram) => (
-              <ProjectRelationshipDiagram key={diagram.id} diagram={diagram} />
-            ))}
-          </div>
-        </section>
-      ) : null}
-
-      <ProjectNarrative title='핵심 설계와 구현' content={detail.implementation} />
-      <ProjectNarrative title='결과와 검증 근거' content={detail.outcomes} />
-      <ProjectNarrative title='회고와 다음 개선' content={detail.retrospective} />
-
-      {relatedInsights.length ? (
-        <section className='space-y-4'>
-          <h2 className='border-b pb-2 text-2xl font-semibold'>관련 인사이트</h2>
-          <ul className='grid gap-3 sm:grid-cols-2'>
-            {relatedInsights.map((insight) => (
-              <li key={insight.slug}>
-                <Link
-                  href={`/insights/${insight.slug}`}
-                  className='block rounded-xl border bg-card p-4 transition-colors hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
-                >
-                  <span className='font-medium'>{insight.title}</span>
-                  <span className='mt-2 block text-sm leading-6 text-muted-foreground'>{insight.excerpt}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-    </div>
+    <ReadingLayout
+      tocLabel='이 작업의 목차'
+      sections={[
+        ...sections.map(({ id, label }) => ({ id, label })),
+        ...(retrospectives.length > 0 ? [PROJECT_RETROSPECTIVES_SECTION] : [])
+      ]}
+      className='pt-12 tablet:pt-18'
+    >
+      <article>
+        {sections.map(({ id, label, content }) => (
+          <ProjectSection key={id} id={id} title={label}>
+            {content}
+          </ProjectSection>
+        ))}
+        <ProjectRetrospectives groups={retrospectives} />
+        <DetailList
+          items={[
+            { term: '기술', content: techStack.join(' · ') },
+            {
+              term: '관련 인사이트',
+              content: relatedInsights.map(({ slug, title }) => (
+                <TextLink key={slug} href={`/insights/${slug}`}>
+                  {title}
+                </TextLink>
+              ))
+            }
+          ]}
+        />
+      </article>
+    </ReadingLayout>
   );
 }

@@ -1,54 +1,56 @@
 import Link from 'next/link';
 
-import { Badge } from '@/components/ui/badge';
+import { ContactBand } from '@/components/layout/ContactBand';
+import { PageHeader } from '@/components/layout/PageHeader';
+import { TextLink } from '@/components/reading/TextLink';
 import { getInsightArchive } from '@/data/portfolio';
 import { RETROSPECTIVE_BADGE_LABEL } from '@/data/portfolio/insight-editorial-labels';
+import { createPageMetadata } from '@/lib/site';
+
+const LEAD = '기록된 모든 인사이트를 연도별로 확인하세요.';
+
+export const metadata = createPageMetadata({ title: '아카이브', description: LEAD, path: '/insights/archive' });
 
 export default function InsightsArchivePage() {
-  const archives = getInsightArchive();
-
   return (
-    <div className='container mx-auto px-4 py-12 md:py-20 max-w-4xl'>
-      <div className='mb-12'>
-        <h1 className='text-4xl font-bold tracking-tight mb-4'>아카이브</h1>
-        <p className='text-xl font-medium text-zinc-600 dark:text-zinc-400'>
-          기록된 모든 인사이트를 연도별로 확인하세요.
+    <>
+      <PageHeader title='아카이브' lead={LEAD}>
+        <p className='mt-6 text-[15px]'>
+          <TextLink href='/insights'>인사이트 목록</TextLink>
         </p>
-      </div>
-
-      <div className='space-y-16'>
-        {archives.map((group) => (
-          <section key={group.year} className='space-y-6'>
-            <h2 className='text-3xl font-bold border-b pb-4'>{group.year}</h2>
-            <ul className='space-y-4'>
-              {group.insights.map((insight) => {
-                const dateObj = new Date(insight.date);
-                const mm = String(dateObj.getMonth() + 1).padStart(2, '0');
-                const dd = String(dateObj.getDate()).padStart(2, '0');
+      </PageHeader>
+      <div className='wrap grid gap-12 pb-20 tablet:pb-28'>
+        {getInsightArchive().map(({ year, insights }) => (
+          <div key={year} className='grid gap-5 border-t pt-7 tablet:grid-cols-[120px_minmax(0,1fr)] tablet:gap-8'>
+            <h2 className='text-[15px] font-semibold leading-normal'>{year}</h2>
+            <ul>
+              {insights.map(({ id, slug, title, date, isRetrospective }) => {
+                const written = new Date(date);
 
                 return (
-                  <li key={insight.id} className='flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-4 group'>
-                    <span className='text-zinc-500 font-mono text-sm sm:text-base min-w-[6rem]'>
-                      {mm}월 {dd}일
-                    </span>
-                    <span className='hidden sm:inline text-zinc-300 dark:text-zinc-700'>-</span>
+                  <li key={id} className='border-b first:-mt-3'>
                     <Link
-                      href={`/insights/${insight.slug}`}
-                      className='text-lg font-medium group-hover:text-primary transition-colors hover:underline underline-offset-4'
+                      href={`/insights/${slug}`}
+                      className='group grid gap-1 py-3 tablet:grid-cols-[88px_minmax(0,1fr)_auto] tablet:items-baseline tablet:gap-4'
                     >
-                      {insight.title}
+                      <time dateTime={written.toISOString().slice(0, 10)} className='text-[13px] text-muted-foreground'>
+                        {written.getUTCMonth() + 1}월 {written.getUTCDate()}일
+                      </time>
+                      <span className='text-base font-medium leading-normal [overflow-wrap:anywhere] group-hover:text-link'>
+                        {title}
+                      </span>
+                      {isRetrospective ? (
+                        <span className='text-[13px] text-muted-foreground'>{RETROSPECTIVE_BADGE_LABEL}</span>
+                      ) : null}
                     </Link>
-                    {insight.isRetrospective ? <Badge variant='outline'>{RETROSPECTIVE_BADGE_LABEL}</Badge> : null}
                   </li>
                 );
               })}
             </ul>
-          </section>
+          </div>
         ))}
-        {archives.length === 0 && (
-          <p className='text-muted-foreground pt-8 text-center'>아카이브된 인사이트가 없습니다.</p>
-        )}
       </div>
-    </div>
+      <ContactBand />
+    </>
   );
 }

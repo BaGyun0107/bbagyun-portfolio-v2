@@ -35,7 +35,7 @@ test.describe('하이패스 구조화 상세와 인사이트 시각 자료', () 
 
     await page.goto(SETTLEMENT_PATH);
     await expect(page.getByRole('heading', { name: SETTLEMENT_TITLE, exact: true })).toBeVisible();
-    await expect(page.locator('[data-insight-visual="data-flow"]')).toHaveCount(1);
+    await expect(page.locator('[data-insight-visual-summary="data-flow"]')).toHaveCount(1);
     await expect(
       page.getByText('지급 판단 상태와 재처리 입력은 어디에 있고 성공·실패 뒤 어떻게 바뀌는가?', {
         exact: true
@@ -45,7 +45,7 @@ test.describe('하이패스 구조화 상세와 인사이트 시각 자료', () 
 
     await page.goto(SOCKET_PATH);
     await expect(page.getByRole('heading', { name: SOCKET_TITLE, exact: true })).toBeVisible();
-    await expect(page.locator('[data-insight-visual="before-after"]')).toHaveCount(1);
+    await expect(page.locator('[data-insight-visual-summary="before-after"]')).toHaveCount(1);
     await expect(
       page.getByText('공용 Room에서 화원별 User Room으로 바꾸자 주문 이벤트의 수신 대상은 어떻게 달라졌는가?', {
         exact: true
@@ -57,7 +57,7 @@ test.describe('하이패스 구조화 상세와 인사이트 시각 자료', () 
   test('typed visual이 없는 기존 인사이트에는 빈 시각 자료 영역을 만들지 않는다', async ({ page }) => {
     await page.goto('/insights/https-and-plaintext-password-transmission');
 
-    await expect(page.locator('[data-insight-visual]')).toHaveCount(0);
+    await expect(page.locator('[data-insight-visual-summary]')).toHaveCount(0);
     await expect(
       page.getByRole('heading', {
         name: '구글과 네이버는 왜 비밀번호를 평문으로 보낼까? (개발자 도구의 착시와 HTTPS의 진실)'
@@ -82,11 +82,10 @@ test.describe('하이패스 구조화 상세와 인사이트 시각 자료', () 
         expect(overflow, `${target.path}: document overflow`).toBeLessThanOrEqual(1);
 
         if (target.type === 'project') {
-          const preview = page.locator('[data-archify-swimlane="preview"]');
-          await preview.scrollIntoViewIfNeeded();
-          await expect(preview).toHaveAttribute('data-archify-state', 'ready', { timeout: 15_000 });
+          await expect(page.locator('[data-flow-steps]')).toBeVisible();
           return;
         }
+        await page.getByRole('button', { name: /크게 보기$/ }).click();
 
         const visual = page.locator(`[data-insight-visual="${target.type}"]`);
         await expect(visual).toBeVisible();

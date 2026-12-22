@@ -2,7 +2,7 @@ import { expect, test, type FrameLocator, type Locator, type Page } from '@playw
 
 const PROJECT_PATH = '/projects/integrated-reservation-platform';
 const PROJECT_TITLE = '행사 호텔 예약·결제 통합 플랫폼';
-const PROJECT_STATUS = 'On Hold';
+const PROJECT_STATUS = '정식 운영 전 보류';
 const WORKFLOW_TITLE = '고객사 UAT 예약·결제 흐름';
 const RELATIONSHIP_TITLE = 'Core Product 관계도';
 const WORKFLOW_ARTIFACT = '/diagrams/integrated-reservation-platform/uat-booking-payment-flow.html';
@@ -106,17 +106,16 @@ const expectArchifyViewportFit = async (content: FrameLocator, description: stri
 
 const expectArchifyReady = async (
   container: Locator,
-  mode: 'preview' | 'dialog',
   artifact: string,
   nodes: number,
   edges: number,
   description: string
 ) => {
-  const embed = container.locator(`[data-archify-embed="${mode}"]`);
+  const embed = container.locator('[data-archify-embed="dialog"]');
   await embed.scrollIntoViewIfNeeded();
   await expect(embed).toHaveAttribute('data-archify-state', 'ready', { timeout: 15_000 });
 
-  const frame = embed.locator(`[data-archify-frame="${mode}"]`);
+  const frame = embed.locator('[data-archify-frame="dialog"]');
   await expect(frame).toHaveAttribute('src', artifact);
   const content = frame.contentFrame();
   await expect(content.locator('g[data-node-id]')).toHaveCount(nodes);
@@ -128,15 +127,7 @@ const expectArchifyReady = async (
 
 const expectInsightVisual = async (page: Page, title: string, width: number) => {
   const trigger = page.getByRole('button', { name: `${title} 크게 보기`, exact: true });
-  const figure = trigger.locator('xpath=ancestor::figure[1]');
-  const preview = figure.locator('[data-insight-visual="before-after"]');
-
-  await expect(preview).toHaveCount(1);
-  await expectVisibleItemsFit(
-    preview.locator('[data-insight-actor], [data-insight-connection]'),
-    `${title} @ ${width}px preview`
-  );
-  await expectContainerFits(figure, `${title} @ ${width}px preview figure`);
+  await expect(page.locator('[data-insight-visual-summary="before-after"]')).toHaveCount(1);
 
   await trigger.click();
   const dialog = page.getByRole('dialog');
@@ -178,7 +169,7 @@ test.describe('행사 호텔 예약·결제 통합 플랫폼 구조화 상세', 
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(new RegExp(`${PROJECT_PATH}$`));
     await expect(page.getByRole('heading', { level: 1, name: PROJECT_TITLE, exact: true })).toBeVisible();
-    await expect(page.getByText(PROJECT_STATUS, { exact: true })).toBeVisible();
+    await expect(page.locator('[data-project-facts]')).toContainText(PROJECT_STATUS);
 
     for (const insight of INSIGHTS) {
       await page.goto(PROJECT_PATH);
@@ -204,19 +195,16 @@ test.describe('행사 호텔 예약·결제 통합 플랫폼 구조화 상세', 
   });
 
   for (const width of [320, 768, 1024, 1440]) {
-    test(`${width}px에서 작업물 두 visual과 인사이트 두 visual의 preview·Dialog가 잘리지 않는다`, async ({ page }) => {
+    test(`${width}px에서 작업물 두 visual과 인사이트 두 visual의 크게 보기가 잘리지 않는다`, async ({ page }) => {
       test.setTimeout(90_000);
       await page.setViewportSize({ width, height: 900 });
       await page.goto(PROJECT_PATH);
       await expectNoDocumentOverflow(page, `project @ ${width}px`);
 
       const workflowTrigger = page.getByRole('button', { name: `${WORKFLOW_TITLE} 크게 보기`, exact: true });
-      const workflowCard = workflowTrigger.locator('xpath=ancestor::article[@data-swimlane-card]');
-      await workflowCard.scrollIntoViewIfNeeded();
-      await expectArchifyReady(workflowCard, 'preview', WORKFLOW_ARTIFACT, 9, 8, `workflow @ ${width}px preview`);
       await workflowTrigger.click();
       const workflowDialog = page.getByRole('dialog');
-      await expectArchifyReady(workflowDialog, 'dialog', WORKFLOW_ARTIFACT, 9, 8, `workflow @ ${width}px dialog`);
+      await expectArchifyReady(workflowDialog, WORKFLOW_ARTIFACT, 9, 8, `workflow @ ${width}px dialog`);
       await expectDialogContained(page, workflowDialog, `workflow @ ${width}px dialog`);
       await page.keyboard.press('Escape');
       await expect(workflowDialog).toBeHidden();
@@ -226,26 +214,9 @@ test.describe('행사 호텔 예약·결제 통합 플랫폼 구조화 상세', 
         name: `${RELATIONSHIP_TITLE} 크게 보기`,
         exact: true
       });
-      const relationshipCard = relationshipTrigger.locator('xpath=ancestor::article[@data-relationship-diagram]');
-      await relationshipCard.scrollIntoViewIfNeeded();
-      await expectArchifyReady(
-        relationshipCard,
-        'preview',
-        RELATIONSHIP_ARTIFACT,
-        6,
-        6,
-        `relationship @ ${width}px preview`
-      );
       await relationshipTrigger.click();
       const relationshipDialog = page.getByRole('dialog');
-      await expectArchifyReady(
-        relationshipDialog,
-        'dialog',
-        RELATIONSHIP_ARTIFACT,
-        6,
-        6,
-        `relationship @ ${width}px dialog`
-      );
+      await expectArchifyReady(relationshipDialog, RELATIONSHIP_ARTIFACT, 6, 6, `relationship @ ${width}px dialog`);
       await expectDialogContained(page, relationshipDialog, `relationship @ ${width}px dialog`);
       await page.keyboard.press('Escape');
       await expect(relationshipDialog).toBeHidden();
@@ -261,7 +232,7 @@ test.describe('행사 호텔 예약·결제 통합 플랫폼 구조화 상세', 
       }
 
       await page.goto(INSIGHTS[2].path);
-      await expect(page.locator('[data-insight-visual]')).toHaveCount(0);
+      await expect(page.locator('[data-insight-visual-summary]')).toHaveCount(0);
       await expect(page.getByRole('button', { name: /크게 보기/ })).toHaveCount(0);
       await expectNoDocumentOverflow(page, `${INSIGHTS[2].path} @ ${width}px`);
     });

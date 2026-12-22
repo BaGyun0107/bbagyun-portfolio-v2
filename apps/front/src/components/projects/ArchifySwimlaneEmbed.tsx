@@ -7,6 +7,7 @@ import type { FeatureSwimlaneArchifyUrl } from '@/data/portfolio/types/feature-d
 import { ArchifyEmbed, getArchifyEmbedAspectRatio } from './ArchifyEmbed';
 
 export {
+  ARCHIFY_CANVAS_PADDING,
   ARCHIFY_PREPARE_TIMEOUT_MS,
   ARCHIFY_PREVIEW_ROOT_MARGIN,
   ARCHIFY_EMBED_CONTROLLER_BINDING,
@@ -15,8 +16,10 @@ export {
   applyArchifyPresentation,
   createArchifyEmbedController,
   createArchifyPreviewLoadLifecycle,
+  cropArchifyCanvas,
   getArchifyEmbedAspectRatio,
   getArchifyEmbedView,
+  getArchifyViewBox,
   getInitialArchifyEmbedState,
   getNextArchifyEmbedState,
   isApprovedArchifyEmbedUrl,

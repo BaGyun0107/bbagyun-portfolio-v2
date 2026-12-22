@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <linearGradient id="sso-paper" x2=".8" y2="1">
+      <stop stop-color="var(--ill-paper, #ffffff)"/>
+      <stop offset="1" stop-color="var(--ill-edge, #e2e2dd)"/>
+    </linearGradient>
+    <linearGradient id="sso-accent" x2="1" y2="1">
+      <stop stop-color="var(--ill-accent, #0f5c4a)"/>
+      <stop offset="1" stop-color="var(--ill-deep, #0a4639)"/>
+    </linearGradient>
+    <linearGradient id="sso-metal" x2="1" y2="1">
+      <stop stop-color="var(--ill-edge, #e2e2dd)"/>
+      <stop offset="1" stop-color="var(--ill-muted, #6b6b66)"/>
+    </linearGradient>
+    <radialGradient id="sso-ground">
+      <stop stop-color="var(--ill-shadow, #161616)" stop-opacity=".23"/>
+      <stop offset=".65" stop-color="var(--ill-shadow, #161616)" stop-opacity=".12"/>
+      <stop offset="1" stop-color="var(--ill-shadow, #161616)" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g transform="scale(2)" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M0 0H800V500H0Z" fill="var(--ill-bg, #f4f4f1)"/>
+    <ellipse cx="400" cy="429" rx="259" ry="35" fill="url(#sso-ground)"/>
+    <!-- Small connected service blocks, left and right -->
+    <g fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="5" stroke-dasharray="8 11"><path d="M207 346 356 368M474 366 588 304"/></g>
+    <g transform="translate(118 277)">
+      <path d="M0 39 72 0 160 15 88 54Z" fill="var(--ill-edge, #e2e2dd)" stroke="var(--ill-muted, #6b6b66)" stroke-width="2"/>
+      <path d="M0 39 88 54V125L0 110Z" fill="url(#sso-paper)" stroke="var(--ill-muted, #6b6b66)" stroke-width="2"/>
+      <path d="M88 54 160 15V86L88 125Z" fill="var(--ill-muted, #6b6b66)"/>
+      <path d="M16 60 72 69V90L16 81Z" fill="var(--ill-accent, #0f5c4a)"/>
+    </g>
+    <g transform="translate(551 244)">
+      <path d="M0 36 58 5 134 18 76 49Z" fill="var(--ill-edge, #e2e2dd)" stroke="var(--ill-muted, #6b6b66)" stroke-width="2"/>
+      <path d="M0 36 76 49V112L0 99Z" fill="url(#sso-paper)" stroke="var(--ill-muted, #6b6b66)" stroke-width="2"/>
+      <path d="M76 49 134 18V81L76 112Z" fill="var(--ill-muted, #6b6b66)"/>
+      <path d="M14 57 62 65V84L14 76Z" fill="var(--ill-accent, #0f5c4a)"/>
+    </g>
+    <!-- Shackle, shaded behind a bevelled lock body -->
+    <path d="M315 224V141Q315 63 401 62 487 62 487 139V226" fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="53"/>
+    <path d="M303 221V136Q303 61 389 60 475 60 475 136V224" fill="none" stroke="url(#sso-metal)" stroke-width="43"/>
+    <path d="M292 216V137Q292 51 383 49" fill="none" stroke="var(--ill-ink, #161616)" opacity=".48" stroke-width="5"/>
+    <path d="M262 199 318 169 514 197Q534 200 534 220V372Q534 390 518 399L463 429 262 391Z" fill="var(--ill-deep, #0a4639)" stroke="var(--ill-muted, #6b6b66)" stroke-width="2"/>
+    <path d="M262 199 318 169 514 197 462 225Z" fill="var(--ill-accent, #0f5c4a)"/>
+    <path d="M461 225 534 205V372Q534 390 518 399L463 429Z" fill="var(--ill-deep, #0a4639)"/>
+    <path d="M266 193 461 223Q477 225 477 243V409Q477 428 460 429L266 399Q248 397 248 378V209Q248 191 266 193Z" fill="url(#sso-accent)" stroke="var(--ill-muted, #6b6b66)" stroke-width="2"/>
+    <path d="M263 218Q263 207 276 209L447 236" stroke="var(--ill-on, #ffffff)" stroke-width="5" opacity=".48" fill="none"/>
+    <path d="M356 275C330 271 315 287 315 308 315 324 324 336 337 342L332 378 386 386 379 349C394 342 401 330 401 313 401 293 380 279 356 275Z" fill="var(--ill-screen, #161616)"/>
+    <path d="M352 288Q332 285 329 306" stroke="var(--ill-screen-ink, #ffffff)" stroke-width="4" fill="none" opacity=".5"/>
+  </g>
+</svg>

@@ -8,16 +8,22 @@ import { resolve } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 
 import { getFeatureDetailBySlug, type FeatureRelationshipDiagram } from '@/data/portfolio';
+import {
+  FEATURE_RELATIONSHIP_ARCHIFY_URLS,
+  FEATURE_SWIMLANE_ARCHIFY_URLS
+} from '@/data/portfolio/types/feature-detail.dto';
 
 import {
+  ARCHIFY_CANVAS_PADDING,
   ARCHIFY_PREVIEW_ROOT_MARGIN,
   ARCHIFY_PREPARE_TIMEOUT_MS,
   ArchifyEmbed,
   ArchifySwimlaneEmbed,
   applyArchifyPresentation,
   createArchifyPreviewLoadLifecycle,
+  cropArchifyCanvas,
   getArchifyEmbedAspectRatio,
-  getArchifyPreviewAspectRatio,
+  getArchifyViewBox,
   getInitialArchifyEmbedState,
   getNextArchifyEmbedState,
   prepareArchifyFrame,
@@ -25,6 +31,7 @@ import {
   type ArchifyEmbedRuntimeBindings,
   type ArchifyThemeSnapshot
 } from './ArchifySwimlaneEmbed';
+import { RelationshipFigure } from './ProjectRelationshipDiagram';
 
 type HookProbeDispatcher = {
   useEffect: (create: () => void | (() => void), dependencies?: readonly unknown[]) => void;
@@ -212,16 +219,21 @@ const createArchifyDocument = () => {
 };
 
 describe('ArchifySwimlaneEmbed', () => {
-  it('artifact별 실제 viewBox 비율을 preview 컨테이너에 적용해 세로형 흐름을 자르지 않는다', () => {
-    expect(
-      getArchifyPreviewAspectRatio('/diagrams/hotel-reservation-platform/platform-change-verification-deployment.html')
-    ).toBeCloseTo(1085 / 528);
-    expect(getArchifyPreviewAspectRatio('/diagrams/integrated-sso-server/central-account-auth-flow.html')).toBeCloseTo(
-      930 / 1316
-    );
-    expect(getArchifyPreviewAspectRatio('/diagrams/hipass-b2b-platform/order-payment-compensation.html')).toBeCloseTo(
-      937 / 836
-    );
+  it('모든 그림의 표시 영역이 실제 캔버스 안에 있고 컨테이너 비율과 같다', () => {
+    for (const url of [...FEATURE_SWIMLANE_ARCHIFY_URLS, ...FEATURE_RELATIONSHIP_ARCHIFY_URLS]) {
+      const artifact = readFileSync(resolve(process.cwd(), `public${url}`), 'utf8');
+      const canvas = artifact
+        .match(/<svg viewBox="0 0 (\d+) (\d+)"/)
+        ?.slice(1)
+        .map(Number);
+      const viewBox = getArchifyViewBox(url);
+      if (!canvas || !viewBox) throw new Error(`${url}의 캔버스를 찾을 수 없습니다.`);
+
+      expect(viewBox.width, url).toBe(canvas[0]);
+      expect(viewBox.y, url).toBeGreaterThanOrEqual(-ARCHIFY_CANVAS_PADDING);
+      expect(viewBox.y + viewBox.height, url).toBeLessThanOrEqual(canvas[1]);
+      expect(getArchifyEmbedAspectRatio(url), url).toBeCloseTo(viewBox.width / viewBox.height);
+    }
   });
 
   it('시에나 예약 artifact는 생략되지 않는 양수 preview 캔버스를 렌더링한다', () => {
@@ -389,7 +401,7 @@ describe('ArchifySwimlaneEmbed', () => {
     expect(html).toContain('role="img"');
     expect(html).toContain('aria-describedby="flow-summary"');
     expect(html).toContain('data-archify-placeholder="preview"');
-    expect(html).toContain('style="aspect-ratio:2.054924242424242"');
+    expect(html).toContain(`style="aspect-ratio:${1085 / 436}"`);
     expect(html).not.toContain('data-existing-swimlane="true"');
     expect(html).not.toContain('<iframe');
   });
@@ -421,7 +433,7 @@ describe('ArchifySwimlaneEmbed', () => {
 
     expect(html).toContain('data-archify-swimlane="dialog"');
     expect(html).toContain('data-archify-state="loading"');
-    expect(html).toContain('style="aspect-ratio:2.054924242424242"');
+    expect(html).toContain(`style="aspect-ratio:${1085 / 436}"`);
     expect(html).not.toContain('h-[min(70dvh,48rem)]');
     expect(html).toContain('<iframe');
     expect(html).toContain('loading="eager"');
@@ -465,20 +477,22 @@ describe('행사 호텔 예약·결제 Archify embed RED 계약', () => {
   const workflowUrl = '/diagrams/integrated-reservation-platform/uat-booking-payment-flow.html';
   const architectureUrl = '/diagrams/integrated-reservation-platform/core-product-relationships.html';
 
-  it('전달된 두 SVG의 실제 viewBox 비율을 공통 preview metadata에 사용한다', () => {
-    const workflowArtifact = readFileSync(
-      resolve(process.cwd(), 'public/diagrams/integrated-reservation-platform/uat-booking-payment-flow.html'),
-      'utf8'
-    );
-    const architectureArtifact = readFileSync(
-      resolve(process.cwd(), 'public/diagrams/integrated-reservation-platform/core-product-relationships.html'),
-      'utf8'
-    );
+  it('그림을 표시 영역에 맞춰 자르고 배경 격자도 같은 영역으로 옮긴다', () => {
+    const { document, svg } = createArchifyDocument();
+    const grid = createFakeElement();
+    const documentWithGrid = {
+      ...document,
+      querySelector: (selector: string) =>
+        selector === '.diagram-container > svg > rect[width="100%"]' ? grid : document.querySelector(selector)
+    } as unknown as Document;
 
-    expect(workflowArtifact).toContain('<svg viewBox="0 0 966 786"');
-    expect(architectureArtifact).toContain('<svg viewBox="0 0 1040 650"');
-    expect(getArchifyPreviewAspectRatio(workflowUrl as never)).toBeCloseTo(966 / 786);
-    expect(getArchifyEmbedAspectRatio(architectureUrl)).toBeCloseTo(1040 / 650);
+    cropArchifyCanvas(documentWithGrid, architectureUrl);
+
+    const viewBox = getArchifyViewBox(architectureUrl);
+    expect((svg as unknown as FakeElement).attributes.get('viewBox')).toBe(
+      `0 ${viewBox?.y} ${viewBox?.width} ${viewBox?.height}`
+    );
+    expect(grid.attributes.get('y')).toBe(String(viewBox?.y));
   });
 
   type CommonArchifyEmbedApi = {
@@ -914,12 +928,16 @@ describe('행사 호텔 예약·결제 Archify embed RED 계약', () => {
     const productionDiagram = getFeatureDetailBySlug('integrated-reservation-platform')?.relationshipDiagrams?.[0];
     expect(productionDiagram).toBeDefined();
     if (!productionDiagram) return;
-    const html = renderToStaticMarkup(
+    const summaryHtml = renderToStaticMarkup(
       createElement(rendererModule.ProjectRelationshipDiagram, { diagram: productionDiagram })
     );
-    expect(html).toContain('data-relationship-diagram="preview"');
-    expect(html).toContain('data-archify-embed="preview"');
-    expect(html).toContain(productionDiagram.summary);
+    expect(summaryHtml).toContain('data-relationship-diagram="summary"');
+    expect(summaryHtml).toContain(productionDiagram.summary);
+    expect(summaryHtml).toContain(productionDiagram.textAlternative);
+
+    const html = renderToStaticMarkup(createElement(RelationshipFigure, { diagram: productionDiagram }));
+    expect(html).toContain('data-relationship-diagram="dialog"');
+    expect(html).toContain('data-archify-embed="dialog"');
     expect(html).toContain(productionDiagram.textAlternative);
     for (const { label, description } of productionDiagram.entities) {
       expect(html).toContain(label);

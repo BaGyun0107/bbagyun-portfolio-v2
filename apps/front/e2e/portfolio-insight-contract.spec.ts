@@ -356,9 +356,9 @@ test.describe('포트폴리오 인사이트 편집 계약', () => {
         exact: true
       })
     ).toBeVisible();
-    await expect(article.getByText('2026.07.07', { exact: true })).toBeVisible();
+    await expect(article.getByText('2026년 7월 7일', { exact: true })).toBeVisible();
     await expect(article.getByText(/기존 Jenkins 구성은 제가 설계하거나 설정한 영역이 아니/)).toBeVisible();
-    await expect(article.getByText(/구조가 복잡한 프로젝트를 거의 마지막에 이전/)).toBeVisible();
+    await expect(article.getByRole('heading', { name: /구조가 복잡한 프로젝트를 거의 마지막에 이전/ })).toBeVisible();
     await expect(article.getByText(/공통 코드가 변경되면 다섯 호텔 전체/)).toBeVisible();
     await expect(article.getByText(/특정 호텔의 코드만 변경되면 해당 호텔만/)).toBeVisible();
     await expect(article.getByText(/실행 화면을 비교한 관찰값/)).toBeVisible();
@@ -380,9 +380,7 @@ test.describe('포트폴리오 인사이트 편집 계약', () => {
       await expect(page.getByRole('heading', { level: 1, name: fixture.sourceTitle, exact: true })).toBeVisible();
 
       const main = page.getByRole('main');
-      const insightLink = fixture.sourcePath.startsWith('/projects/')
-        ? main.locator('a:not([target="_blank"])').filter({ hasText: fixture.insightTitle }).first()
-        : main.getByRole('heading', { level: 4, name: fixture.insightTitle, exact: true }).locator('..');
+      const insightLink = main.getByRole('link', { name: fixture.insightTitle, exact: true }).last();
       await expect(insightLink).toBeVisible();
       await expect(insightLink).toHaveAttribute('href', fixture.insightPath);
       await focusWithBoundedTabTraversal(page, insightLink, `${fixture.sourcePath} source link`);
@@ -393,7 +391,10 @@ test.describe('포트폴리오 인사이트 편집 계약', () => {
       await expect(article.getByRole('heading', { level: 1, name: fixture.insightTitle, exact: true })).toBeVisible();
       await expect(article.getByText(fixture.label, { exact: true })).toBeVisible();
 
-      const sourceLink = page.getByRole('main').getByRole('link', { name: accessibleName(fixture.sourceTitle) });
+      const sourceLink = page
+        .getByRole('main')
+        .getByRole('link', { name: accessibleName(fixture.sourceTitle) })
+        .last();
       await expect(sourceLink).toBeVisible();
       await expect(sourceLink).toHaveAttribute('href', fixture.sourcePath);
       await focusWithBoundedTabTraversal(page, sourceLink, `${fixture.insightPath} reverse link`);

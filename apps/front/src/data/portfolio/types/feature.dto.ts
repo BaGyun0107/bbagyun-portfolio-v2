@@ -14,6 +14,8 @@ export type FeatureStatus = 'Production' | 'Beta' | 'Archived' | 'In Progress' |
 export interface FeatureDto {
   id: string;
   slug: string;
+  /** 1부터 빈틈과 중복 없이 이어지는 공개 순서 */
+  order: number;
   title: string;
   description: string;
   iconName: string;

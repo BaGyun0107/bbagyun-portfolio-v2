@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <linearGradient id="search-paper" x2=".8" y2="1">
+      <stop stop-color="var(--ill-paper, #ffffff)"/>
+      <stop offset="1" stop-color="var(--ill-edge, #e2e2dd)"/>
+    </linearGradient>
+    <linearGradient id="search-accent" x2="1" y2="1">
+      <stop stop-color="var(--ill-accent, #0f5c4a)"/>
+      <stop offset="1" stop-color="var(--ill-deep, #0a4639)"/>
+    </linearGradient>
+    <linearGradient id="search-metal" x2="1" y2="1">
+      <stop stop-color="var(--ill-edge, #e2e2dd)"/>
+      <stop offset="1" stop-color="var(--ill-muted, #6b6b66)"/>
+    </linearGradient>
+    <radialGradient id="search-ground">
+      <stop stop-color="var(--ill-shadow, #161616)" stop-opacity=".23"/>
+      <stop offset=".65" stop-color="var(--ill-shadow, #161616)" stop-opacity=".12"/>
+      <stop offset="1" stop-color="var(--ill-shadow, #161616)" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g transform="scale(2)" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M0 0H800V500H0Z" fill="var(--ill-bg, #f4f4f1)"/>
+    <ellipse cx="400" cy="429" rx="259" ry="35" fill="url(#search-ground)"/>
+    <!-- Open bound book, curved sheets and thick spine -->
+    <path d="M127 249Q253 211 387 278 497 211 640 237L681 369Q511 350 407 442Q265 375 127 405Z" fill="var(--ill-deep, #0a4639)" stroke="var(--ill-muted, #6b6b66)" stroke-width="2"/>
+    <path d="M138 226Q262 188 387 254 496 184 631 211L671 349Q519 329 407 418Q274 354 138 384Z" fill="url(#search-metal)" stroke="var(--ill-muted, #6b6b66)" stroke-width="2"/>
+    <path d="M148 210Q280 173 389 239 500 175 624 198L660 331Q523 313 406 398Q268 333 148 366Z" fill="url(#search-paper)" stroke="var(--ill-muted, #6b6b66)" stroke-width="2"/>
+    <path d="M148 210Q280 173 389 239L406 398Q268 333 148 366Z" fill="var(--ill-paper, #ffffff)"/>
+    <path d="M389 239Q500 175 624 198L660 331Q523 313 406 398Z" fill="url(#search-paper)"/>
+    <path d="M389 239 406 398" stroke="var(--ill-muted, #6b6b66)" stroke-width="4"/>
+    <path d="M152 374Q268 344 406 409 523 326 666 340" fill="none" stroke="var(--ill-ink, #161616)" stroke-width="2" opacity=".34"/>
+    <g fill="none" stroke="var(--ill-muted, #6b6b66)" stroke-width="5" opacity=".72"><path d="M177 239Q264 224 360 265M177 269Q264 255 363 295M177 298Q266 285 366 326M177 327Q266 315 370 355"/><path d="M431 257Q512 212 601 230M434 283Q521 242 611 257M438 310Q526 268 619 286M441 338Q535 298 628 313"/></g>
+    <!-- Oversized angled magnifier and handle -->
+    <path d="M481 237 607 355" stroke="var(--ill-muted, #6b6b66)" stroke-width="40"/>
+    <path d="M486 229 612 347" stroke="var(--ill-deep, #0a4639)" stroke-width="36"/>
+    <path d="M492 231 608 339" stroke="var(--ill-accent, #0f5c4a)" stroke-width="23"/>
+    <path d="M505 241 598 326" stroke="var(--ill-on, #ffffff)" stroke-width="4" opacity=".42"/>
+    <ellipse cx="407" cy="179" rx="125" ry="105" transform="rotate(17 407 179)" fill="var(--ill-shadow, #161616)" opacity=".15"/>
+    <ellipse cx="401" cy="169" rx="125" ry="105" transform="rotate(17 401 169)" fill="var(--ill-paper, #ffffff)" fill-opacity=".48" stroke="var(--ill-deep, #0a4639)" stroke-width="27"/>
+    <ellipse cx="397" cy="160" rx="125" ry="105" transform="rotate(17 397 160)" fill="var(--ill-bg, #f4f4f1)" fill-opacity=".18" stroke="var(--ill-accent, #0f5c4a)" stroke-width="24"/>
+    <path d="M287 136Q305 77 368 67" fill="none" stroke="var(--ill-on, #ffffff)" stroke-width="5" opacity=".58"/>
+    <path d="M316 138Q332 108 362 99" fill="none" stroke="var(--ill-ink, #161616)" stroke-width="7" opacity=".24"/>
+  </g>
+</svg>

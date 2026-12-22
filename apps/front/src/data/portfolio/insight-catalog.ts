@@ -1,3 +1,5 @@
+import { formatReadTime } from '@/lib/format-date';
+
 import { formatRetrospectivePeriod } from './insight-retrospective';
 
 import type { SeedRetrospective } from './retrospectives';
@@ -29,6 +31,8 @@ export type RetrospectiveEpisodeSummary = {
   episode: number;
   /** 화면에 쓰는 회고 대상 시기. 예: `2026.04 – 2026.05` */
   periodLabel: string;
+  /** 화면에 쓰는 읽는 시간. 예: `2분` */
+  readTimeLabel: string;
   feature: Pick<FeatureDto, 'slug' | 'title'>;
 };
 
@@ -104,6 +108,7 @@ const collectEpisodes = ({
             title: insight.title,
             episode: metadata.episode,
             periodLabel: formatRetrospectivePeriod(metadata.period),
+            readTimeLabel: formatReadTime(insight.readTime),
             feature: { slug: feature.slug, title: feature.title }
           } satisfies RetrospectiveEpisodeSummary
         }

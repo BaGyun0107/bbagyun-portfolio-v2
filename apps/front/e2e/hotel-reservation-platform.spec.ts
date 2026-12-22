@@ -4,19 +4,19 @@ const ROUTES = [
   {
     path: '/projects/hotel-reservation-platform',
     heading: '호텔 예약 시스템 플랫폼화 및 구조 고도화',
-    visualSelector: '[data-swimlane-preview]',
-    question: '변경의 성격에 따라 코드를 배치하고 플랫폼별로 검증·배포하며'
+    visualSelector: '[data-swimlane-card]',
+    question: '모든 플랫폼의 공통 동작은 core, 값 차이는 rsConfig, 화면·로직 차이는 platform에 둡니다.'
   },
   {
     path: '/insights/config-driven-architecture-react',
     heading: 'Config 이후의 경계: 멀티플랫폼 React를 core·rsConfig·platform으로 나눈 이유',
-    visualSelector: '[data-insight-visual="data-flow"]',
+    visualSelector: '[data-insight-visual-summary="data-flow"]',
     question: '공통 동작, 값 차이, 화면·로직 차이는 각각 어디에 배치할 것인가?'
   },
   {
     path: '/insights/context-api-encapsulation-and-router-level-isolation',
     heading: 'Props Drilling을 줄이기 위해 예약 Context의 생명주기를 라우터에 둔 이유',
-    visualSelector: '[data-insight-visual="before-after"]',
+    visualSelector: '[data-insight-visual-summary="before-after"]',
     question: '예약 단계가 공유하는 상태의 소유 범위와 전달 경로를 어디에 둘 것인가?'
   }
 ] as const;
@@ -81,8 +81,13 @@ test.describe('호텔 예약 플랫폼 작업물과 인사이트 시각 계약',
   test('두 인사이트는 NICEPAY 전용 visual을 추가하지 않는다', async ({ page }) => {
     for (const fixture of ROUTES.slice(1)) {
       await page.goto(fixture.path);
-      await expect(page.locator('[data-insight-visual]')).toHaveCount(1);
-      await expect(page.locator('figure').filter({ hasText: /NICEPAY|결제 복귀/ })).toHaveCount(0);
+      await expect(page.locator('[data-insight-visual-summary]')).toHaveCount(1);
+      await expect(
+        page
+          .locator('main')
+          .locator('[data-insight-visual-summary]')
+          .filter({ hasText: /NICEPAY|결제 복귀/ })
+      ).toHaveCount(0);
     }
   });
 
@@ -97,7 +102,8 @@ test.describe('호텔 예약 플랫폼 작업물과 인사이트 시각 계약',
         await expectNoDocumentOverflow(page, `${fixture.path} @ ${width}px`);
 
         if (fixture.path.startsWith('/insights/')) {
-          const visual = page.locator(fixture.visualSelector);
+          await page.getByRole('button', { name: /크게 보기$/ }).click();
+          const visual = page.locator('[data-insight-visual]');
           await expectVisibleItemsFit(
             visual.locator('[data-insight-node], [data-insight-edge], [data-insight-actor], [data-insight-connection]'),
             `${fixture.path} @ ${width}px`
