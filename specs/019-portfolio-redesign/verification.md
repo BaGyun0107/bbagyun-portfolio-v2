@@ -47,4 +47,5 @@
 - Safari와 실제 휴대폰에서는 보지 않았다.
 - `ArchifyEmbed`의 preview 방식은 이제 화면에서 쓰지 않는다. 공통 수명 주기 테스트와 얽혀 있어 따로 정리한다.
 - `react-icons`, `@tailwindcss/typography`와 예전부터 쓰지 않던 의존성은 지우지 않았다.
+- 빌드가 Google에서 서체를 받는다. 한 번 응답 형식이 달라 빌드가 실패했고 다시 하니 성공했다(3회 중 1회). 예전 서체도 같은 방식이었다.
 - `public/diagrams`를 다시 만들면 `ARCHIFY_CONTENT_BOUNDS`도 다시 재야 한다.
