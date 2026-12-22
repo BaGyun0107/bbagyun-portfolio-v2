@@ -25,6 +25,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { InlineMarkdown } from '@/components/ui/InlineMarkdown';
 import { getAllFeatures, getAllInsights } from '@/data/portfolio';
+import { getCareerYear } from '@/lib/career';
 
 export default function HomePage() {
   const FEATURES = getAllFeatures();
@@ -87,8 +88,7 @@ export default function HomePage() {
         <p className='text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed break-keep'>
           사용자를 위한 매끄러운 경험과 팀을 위한 견고한 아키텍처.
           <br className='hidden md:block' />
-          시스템의 방향을 설계하고 기술의 깊이를 더하는 {Math.max(1, new Date().getFullYear() - 2023)}년 차 백엔드 중심
-          풀스택 개발자입니다.
+          시스템의 방향을 설계하고 기술의 깊이를 더하는 {getCareerYear()}년 차 백엔드 중심 풀스택 개발자입니다.
         </p>
         <div className='flex items-center justify-center gap-4 pt-4'>
           <Button size='lg' asChild>
@@ -140,7 +140,7 @@ export default function HomePage() {
               <CardTitle className='text-sm font-medium text-muted-foreground'>연차</CardTitle>
             </CardHeader>
             <CardContent>
-              <div className='text-4xl font-bold'>{Math.max(1, new Date().getFullYear() - 2023)}+</div>
+              <div className='text-4xl font-bold'>{getCareerYear()}년 차</div>
             </CardContent>
           </Card>
         </div>

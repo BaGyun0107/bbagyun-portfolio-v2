@@ -6,6 +6,7 @@ import { Github } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import { getCareerYear } from '@/lib/career';
 
 export default function AboutPage() {
   return (
@@ -38,9 +39,7 @@ export default function AboutPage() {
               </div>
               <div className='flex justify-between border-b pb-2'>
                 <span>경력</span>
-                <span className='font-medium text-foreground'>
-                  {Math.max(1, new Date().getFullYear() - 2023)}+년 차
-                </span>
+                <span className='font-medium text-foreground'>{getCareerYear()}년 차</span>
               </div>
               <div className='flex justify-between border-b pb-2'>
                 <span>상태</span>
@@ -55,10 +54,9 @@ export default function AboutPage() {
             <div className='prose dark:prose-invert'>
               <p className='text-2xl font-bold'>방향을 정하고 깊이를 더하는 개발자, 박윤신입니다.</p>
               <p className='text-lg text-muted-foreground'>
-                예약, 결제, 정산, 인증처럼 데이터 정합성과 운영 안정성이 중요한 기능을 주로 설계해 온{' '}
-                {Math.max(1, new Date().getFullYear() - 2023)}+년 차 백엔드 중심 풀스택 개발자입니다. Node.js와 NestJS
-                기반의 서버 설계부터 React 기반 화면 구현까지 경험했지만, 강점은 시스템 전체 흐름을 이해하고 안정적으로
-                운영될 수 있는 구조를 만드는 데 있습니다.
+                예약, 결제, 정산, 인증처럼 데이터 정합성과 운영 안정성이 중요한 기능을 주로 설계해 온 {getCareerYear()}
+                년 차 백엔드 중심 풀스택 개발자입니다. Node.js와 NestJS 기반의 서버 설계부터 React 기반 화면 구현까지
+                경험했지만, 강점은 시스템 전체 흐름을 이해하고 안정적으로 운영될 수 있는 구조를 만드는 데 있습니다.
                 <br />
                 <br />
                 <span className='font-bold'>[요구사항의 목적을 함께 보는 개발자]</span>
