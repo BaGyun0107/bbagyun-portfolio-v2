@@ -17,6 +17,8 @@ export function Avatar({ alt, className }: AvatarProps) {
         alt={alt}
         width={460}
         height={460}
+        // 이미 작은 사진이라 변환 서버를 거치지 않는다. 변환이 멈추면 사진이 비어 보인다.
+        unoptimized
         className='absolute -left-[83%] -top-[96%] h-auto w-[230%] max-w-none'
       />
     </span>

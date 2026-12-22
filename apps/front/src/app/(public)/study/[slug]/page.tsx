@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import { ContactBand } from '@/components/layout/ContactBand';
@@ -38,17 +39,18 @@ export default async function StudyDetailPage({ params }: StudyDetailPageProps) 
 
   return (
     <>
+      <nav aria-label='공부 이동' className='wrap flex h-16 items-center'>
+        <Link href='/study' className='text-sm font-semibold hover:text-link'>
+          공부 목록
+        </Link>
+      </nav>
       <article>
         <PageHeader
           title={study.title}
           lead={study.description}
           meta={[study.period && formatKoreanPeriod(study.period), study.category].filter(Boolean).join(' · ')}
           className='pb-0 tablet:pb-0'
-        >
-          <p className='mt-6 text-[15px]'>
-            <TextLink href='/study'>공부 목록</TextLink>
-          </p>
-        </PageHeader>
+        />
         <ReadingLayout
           tocLabel='이 기록의 목차'
           sections={extractMarkdownHeadings(content)}

@@ -58,7 +58,9 @@ export function HomeWorks() {
                     {display?.shortTitle ?? title}
                   </span>
                   <span className='text-xs leading-normal text-muted-foreground tablet:text-[13px]'>
-                    {[period && formatKoreanPeriod(period), display?.shortTeam ?? team].filter(Boolean).join(' · ')}
+                    {period ? <span className='max-tablet:block'>{formatKoreanPeriod(period)}</span> : null}
+                    <span className='max-tablet:hidden'> · </span>
+                    <span className='max-tablet:block'>{display?.shortTeam ?? team}</span>
                   </span>
                 </span>
               </Link>

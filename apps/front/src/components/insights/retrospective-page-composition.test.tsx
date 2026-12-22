@@ -146,9 +146,10 @@ describe('작업물 상세 페이지 조합', () => {
     const html = await renderProjectPage(createFixtureCatalog(), 'fixture-project-a');
     const section = html.match(RETROSPECTIVES_SECTION)?.[0] ?? '';
 
-    expect(count(html, '이 작업의 회고')).toBe(1);
-    expect(html.indexOf('이 작업의 회고')).toBeGreaterThan(html.indexOf('합성 다음 개선입니다.'));
-    expect(html.indexOf('이 작업의 회고')).toBeLessThan(html.indexOf(AFTER_CONTENT));
+    expect(count(html, '이 작업의 회고</h2>')).toBe(1);
+    expect(html).toMatch(/<a[^>]*href="#project-retrospectives"[^>]*>이 작업의 회고<\/a>/);
+    expect(html.indexOf(section)).toBeGreaterThan(html.indexOf('합성 다음 개선입니다.'));
+    expect(html.indexOf(section)).toBeLessThan(html.indexOf(AFTER_CONTENT));
     expect(section.match(/href="\/insights\/[^"]+"/g)).toEqual([
       'href="/insights/fixture-retro-1"',
       'href="/insights/fixture-retro-2"',

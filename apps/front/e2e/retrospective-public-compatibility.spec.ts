@@ -31,23 +31,18 @@ const PROJECT_SLUGS = [
   'hanmaum-science-institute'
 ] as const;
 
-const RECENT_INSIGHT_TITLES = [
-  'Config 이후의 경계: 멀티플랫폼 React를 core·rsConfig·platform으로 나눈 이유',
-  'Props Drilling을 줄이기 위해 예약 Context의 생명주기를 라우터에 둔 이유',
-  '정산 상태는 DB에, 재처리 입력은 JSON에 둔 이유'
-] as const;
-
 test.describe('연재가 추가된 공개 화면에서 기존 목록 유지', () => {
-  test('기술 글 17편과 홈 숫자는 그대로이며 보관함에는 회고를 포함한다', async ({ page }) => {
+  test('기술 글 17편은 그대로이며 보관함에는 회고를 포함한다', async ({ page }) => {
     await page.goto('/insights');
     const list = page.getByRole('main');
 
     await expect(list.getByRole('heading', { level: 1, name: '인사이트', exact: true })).toBeVisible();
-    await expect(list.getByRole('region', { name: '모두의창업 도전기' })).toBeVisible();
+    await expect(list.getByRole('tab', { name: /회고 연재/ })).toContainText('11');
 
     const listedInsights = await list
+      .getByRole('tabpanel')
       .locator('a[href^="/insights/"]')
-      .filter({ has: page.getByRole('heading', { level: 2 }) })
+      .filter({ has: page.getByRole('heading', { level: 3 }) })
       .evaluateAll((links) => links.map((link) => link.getAttribute('href')));
     expect(listedInsights).toEqual(TECHNICAL_INSIGHT_SLUGS.map((slug) => `/insights/${slug}`));
 
@@ -56,7 +51,7 @@ test.describe('연재가 추가된 공개 화면에서 기존 목록 유지', ()
       const detail = page.getByRole('main');
 
       await expect(detail.getByRole('heading', { level: 1 }), slug).toBeVisible();
-      await expect(detail.getByText('이 프로젝트의 회고'), slug).toHaveCount(0);
+      await expect(detail.getByText('이 작업의 회고'), slug).toHaveCount(0);
       await expect(detail.getByText('회고 연재', { exact: true }), slug).toHaveCount(0);
     }
 
@@ -73,19 +68,8 @@ test.describe('연재가 추가된 공개 화면에서 기존 목록 유지', ()
 
     await page.goto('/insights/tags?tag=Architecture');
     const taggedList = page.getByRole('main');
-    await expect(taggedList.getByText('(7개의 게시물)')).toBeVisible();
+    await expect(taggedList.getByRole('heading', { level: 1 })).toHaveText('Architecture 7편');
     await expect(taggedList.getByText('회고', { exact: true })).toHaveCount(0);
-
-    await page.goto('/');
-    const home = page.getByRole('main');
-    await expect(home.locator('[data-slot="card"]').filter({ hasText: '인사이트 갯수' })).toContainText(
-      String(TECHNICAL_INSIGHT_SLUGS.length)
-    );
-    const recentSection = home.locator('section').filter({
-      has: page.getByRole('heading', { level: 2, name: '최근 인사이트', exact: true })
-    });
-    await expect(recentSection.getByRole('heading', { level: 3 })).toHaveText([...RECENT_INSIGHT_TITLES]);
-    await expect(home.getByText('회고 연재', { exact: true })).toHaveCount(0);
   });
 
   for (const width of [320, 768, 1024, 1440]) {

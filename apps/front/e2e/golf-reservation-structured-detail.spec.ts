@@ -24,11 +24,11 @@ const expectNoDocumentOverflow = async (page: Page, description: string) => {
   expect(overflow, description).toBeLessThanOrEqual(1);
 };
 
-const expectSienaEmbedReady = async (container: Locator, mode: 'preview' | 'dialog') => {
-  const embed = container.locator(`[data-archify-swimlane="${mode}"]`);
+const expectSienaEmbedReady = async (container: Locator) => {
+  const embed = container.locator('[data-archify-swimlane="dialog"]');
 
   await expect(embed).toHaveAttribute('data-archify-state', 'ready', { timeout: 15_000 });
-  const frame = embed.locator(`[data-archify-frame="${mode}"]`);
+  const frame = embed.locator('[data-archify-frame="dialog"]');
   await expect(frame).toHaveAttribute('src', SIENA_ARTIFACT_URL, { timeout: 15_000 });
 
   return { embed, frame, content: frame.contentFrame() };
@@ -127,7 +127,7 @@ test.describe('골프 예약 구조화 상세 browser 계약', () => {
   });
 
   for (const width of [320, 768, 1024, 1440]) {
-    test(`${width}px에서 Siena preview/dialog 흐름·핵심 geometry·Escape focus 복귀를 보장한다`, async ({ page }) => {
+    test(`${width}px에서 Siena 크게 보기의 흐름·핵심 geometry·Escape focus 복귀를 보장한다`, async ({ page }) => {
       test.setTimeout(60_000);
       await page.setViewportSize({ width, height: 900 });
       await page.goto(SIENA_PROJECT_PATH);
@@ -137,20 +137,13 @@ test.describe('골프 예약 구조화 상세 browser 계약', () => {
 
       const trigger = page.getByRole('button', { name: `${SIENA_FLOW_TITLE} 크게 보기`, exact: true });
       const card = trigger.locator('xpath=ancestor::article[@data-swimlane-card]');
-      const preview = card.locator('[data-archify-swimlane="preview"]');
-      await preview.scrollIntoViewIfNeeded();
-
-      const previewArtifact = await expectSienaEmbedReady(card, 'preview');
-      await expect(previewArtifact.content.locator('g[data-node-id]')).toHaveCount(9);
-      await expect(previewArtifact.content.locator('path[data-edge-id]')).toHaveCount(10);
-      await expectCoreDiagramGeometry(previewArtifact.content, `${width}px preview`);
       expect(await card.evaluate((element) => element.scrollWidth - element.clientWidth)).toBeLessThanOrEqual(1);
 
       await trigger.click();
       const dialog = page.getByRole('dialog');
       await expect(dialog).toBeVisible();
       await expect(dialog.getByRole('heading', { name: `${SIENA_FLOW_TITLE} 크게 보기`, exact: true })).toBeVisible();
-      const dialogArtifact = await expectSienaEmbedReady(dialog, 'dialog');
+      const dialogArtifact = await expectSienaEmbedReady(dialog);
       await expect(dialogArtifact.content.locator('.diagram-container')).toHaveAttribute('data-detail-level', 'read');
       await expect(dialogArtifact.content.locator('g[data-node-id]')).toHaveCount(9);
       await expect(dialogArtifact.content.locator('path[data-edge-id]')).toHaveCount(10);

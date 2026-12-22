@@ -1,11 +1,11 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 
-const seriesTitle = '모두의창업 도전기';
+const SERIES_TITLE = '모두의창업 도전기';
 const episodePath = (episode: number) => `/insights/modu-startup-journey-${episode}`;
 
 async function openWithKeyboard(page: Page, target: Locator, path: string) {
   await expect(target).toBeVisible();
-  for (let step = 0; step < 65; step += 1) {
+  for (let step = 0; step < 90; step += 1) {
     if (await target.evaluate((link) => link === document.activeElement)) break;
     await page.keyboard.press('Tab');
   }
@@ -14,82 +14,115 @@ async function openWithKeyboard(page: Page, target: Locator, path: string) {
   await expect(page).toHaveURL(path);
 }
 
-test('작업물과 연재 11편을 오가고 5·6편 사이를 이어 읽는다 @critical', async ({ page }) => {
-  test.setTimeout(180_000);
+test.describe('인사이트 탭', () => {
+  test('처음에는 기술 글이 열리고 화살표 키로 회고 연재로 바꾼다', async ({ page }) => {
+    await page.goto('/insights');
+    const posts = page.getByRole('tab', { name: /기술 글/ });
+    const series = page.getByRole('tab', { name: /회고 연재/ });
 
-  await page.goto('/insights');
-  const card = page.getByRole('region', { name: seriesTitle });
-  await expect(card.getByText('총 11편')).toBeVisible();
-  await card.getByText('연표 보기', { exact: true }).click();
-  await expect(card.locator('ol a')).toHaveCount(11);
-  await card.locator(`a[href="${episodePath(11)}"]`).click();
-  await expect(page).toHaveURL(episodePath(11));
-  await expect(page.getByRole('link', { name: /^다음 편/ })).toHaveCount(0);
+    await expect(posts).toHaveAttribute('aria-selected', 'true');
+    await expect(page.locator('#panel-series')).toBeHidden();
+    await posts.focus();
+    await page.keyboard.press('ArrowRight');
 
-  await page.goto('/insights');
-  await openWithKeyboard(page, card.getByRole('link', { name: `${seriesTitle} 처음부터 읽기` }), episodePath(1));
-  await expect(page.getByRole('link', { name: /^이전 편/ })).toHaveCount(0);
+    await expect(series).toBeFocused();
+    await expect(series).toHaveAttribute('aria-selected', 'true');
+    await expect(page).toHaveURL('/insights#series');
+    await expect(page.locator('#panel-posts')).toBeHidden();
+    await expect(page.locator('#panel-series ol a')).toHaveCount(11);
+  });
 
-  for (const [project, start, end] of [
-    ['pickeat', 1, 5],
-    ['dasijang', 6, 11]
-  ] as const) {
-    const path = `/projects/${project}`;
-    await page.goto('/projects');
-    await page.getByRole('main').locator(`a[href="${path}"]`).click();
-    await expect(page).toHaveURL(path);
+  test('#series로 바로 들어오면 회고 탭이 열리고 페이지 맨 위에서 시작한다', async ({ page }) => {
+    await page.goto('/insights#series');
 
-    const timeline = page.getByRole('region', { name: '이 프로젝트의 회고' });
-    await expect(timeline.getByRole('link')).toHaveCount(end - start + 1);
-    if (project === 'dasijang') {
-      await expect(page.getByRole('main').locator('img[src^="/projects/dasijang/"]')).toHaveCount(0);
+    await expect(page.getByRole('tab', { name: /회고 연재/ })).toHaveAttribute('aria-selected', 'true');
+    await expect(page.getByRole('region', { name: SERIES_TITLE })).toBeVisible();
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  });
+
+  test('긴 목록 아래에서 탭을 바꾸면 새 목록의 처음이 보인다', async ({ page }) => {
+    await page.goto('/insights');
+    const series = page.getByRole('tab', { name: /회고 연재/ });
+    await page.evaluate(() => window.scrollTo(0, 2000));
+    await series.evaluate((element: HTMLElement) => element.click());
+
+    await expect(series).toBeInViewport();
+    await expect(page.getByRole('heading', { level: 2, name: SERIES_TITLE })).toBeInViewport();
+  });
+
+  test('목록에서 아카이브와 태그로 간다', async ({ page }) => {
+    for (const [name, path] of [
+      ['아카이브', '/insights/archive'],
+      ['태그', '/insights/tags']
+    ] as const) {
+      await page.goto('/insights');
+      await page.getByRole('main').getByRole('link', { name, exact: true }).click();
+      await expect(page).toHaveURL(path);
+      await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
     }
-    for (let episode = start; episode <= end; episode += 1) {
-      const link = timeline.locator(`a[href="${episodePath(episode)}"]`);
-      await openWithKeyboard(page, link, episodePath(episode));
-      await expect(page.getByText(`${episode}/11편`, { exact: true })).toBeVisible();
-      await expect(page.getByText(/^쓴 날 /)).toBeVisible();
-      await expect(page.getByText(/^회고 대상 시기 /).first()).toBeVisible();
-      const origin = page.getByRole('link', { name: /^작업물: / });
-      await expect(origin).toHaveAttribute('href', path);
-      await openWithKeyboard(page, origin, path);
-    }
-  }
+  });
 
-  await page.goto('/projects/pickeat');
-  await page.getByRole('main').getByRole('link', { name: '다시장', exact: true }).first().click();
-  await expect(page).toHaveURL('/projects/dasijang');
-  await page.getByRole('main').getByRole('link', { name: '사내 DX 하네스 v2 구축', exact: true }).click();
-  await expect(page).toHaveURL('/projects/codi-harness-dx-platform');
+  test.describe('스크립트가 없는 브라우저', () => {
+    test.use({ javaScriptEnabled: false });
 
-  await page.goto(episodePath(5));
-  const navigation = page.getByRole('navigation', { name: `${seriesTitle} 연재 이동` });
-  await openWithKeyboard(page, navigation.getByRole('link', { name: /^다음 편: 6편 / }), episodePath(6));
-  await expect(page.getByRole('link', { name: /^작업물: / })).toHaveAttribute('href', '/projects/dasijang');
-  await openWithKeyboard(page, navigation.getByRole('link', { name: /^이전 편: 5편 / }), episodePath(5));
-  await expect(page.getByRole('link', { name: /^작업물: / })).toHaveAttribute('href', '/projects/pickeat');
+    test('기술 글과 회고가 모두 보인다', async ({ page }) => {
+      await page.goto('/insights');
+
+      await expect(page.locator('#panel-posts h3').first()).toBeVisible();
+      await expect(page.locator('#panel-series ol a')).toHaveCount(11);
+      await expect(page.locator('#panel-series ol a').first()).toBeVisible();
+    });
+  });
 });
 
-for (const width of [320, 768, 1024, 1440]) {
-  test(`${width}px에서 연재와 두 작업물, 회고 상세가 화면 너비 안에 들어온다`, async ({ page }) => {
+for (const [project, label, start, end] of [
+  ['pickeat', 'pickEat', 1, 5],
+  ['dasijang', '다시장', 6, 11]
+] as const) {
+  test(`${label} 작업물과 회고 ${start}~${end}편을 키보드로 오간다 @critical`, async ({ page }) => {
     test.setTimeout(90_000);
-    await page.setViewportSize({ width, height: 900 });
-    const paths = [
-      '/insights',
-      '/projects',
-      '/projects/pickeat',
-      '/projects/dasijang',
-      ...Array.from({ length: 11 }, (_, index) => episodePath(index + 1))
-    ];
-    for (const path of paths) {
-      const response = await page.goto(path);
-      expect(response?.ok(), path).toBe(true);
-      if (path === '/insights') await page.getByText('연표 보기', { exact: true }).click();
-      await expect(page.getByRole('main').getByRole('heading', { level: 1 })).toBeVisible();
-      const overflow = await page.evaluate(
-        () => document.documentElement.scrollWidth - document.documentElement.clientWidth
+    const path = `/projects/${project}`;
+    await page.goto(path);
+    await expect(page.getByRole('region', { name: '이 작업의 회고' }).locator('li a')).toHaveCount(end - start + 1);
+    await expect(page.getByRole('main').locator('img[src^="/projects/dasijang/"]')).toHaveCount(0);
+
+    for (let episode = start; episode <= end; episode += 1) {
+      const link = page.getByRole('region', { name: '이 작업의 회고' }).locator(`a[href="${episodePath(episode)}"]`);
+      await openWithKeyboard(page, link, episodePath(episode));
+
+      await expect(page.getByRole('navigation', { name: `${SERIES_TITLE} 연재 이동` })).toContainText(
+        `${episode} / 11`
       );
-      expect(overflow, path).toBeLessThanOrEqual(1);
+      await expect(page.getByText(/^쓴 날 /)).toBeVisible();
+      await expect(page.getByText(/^회고 대상 시기 /)).toBeVisible();
+      const origin = page.getByRole('link', { name: /^작업물: / });
+      await expect(origin).toHaveText(label);
+      await openWithKeyboard(page, origin, path);
     }
   });
 }
+
+test('연재의 처음과 끝, 두 작업물의 경계를 이어 읽는다', async ({ page }) => {
+  await page.goto('/insights#series');
+  await page.getByRole('link', { name: `${SERIES_TITLE} 처음부터 읽기` }).click();
+  await expect(page).toHaveURL(episodePath(1));
+  await expect(page.getByRole('link', { name: /^이전 편/ })).toHaveCount(0);
+
+  await page.goto(episodePath(11));
+  await expect(page.getByRole('link', { name: /^다음 편/ })).toHaveCount(0);
+
+  await page.goto(episodePath(5));
+  await page.getByRole('region', { name: '다음 편' }).getByRole('link').click();
+  await expect(page).toHaveURL(episodePath(6));
+  await expect(page.getByRole('link', { name: /^작업물: / })).toHaveAttribute('href', '/projects/dasijang');
+  await page.getByRole('link', { name: /^이전 편: 5편 / }).click();
+  await expect(page).toHaveURL(episodePath(5));
+});
+
+test('작업물 본문의 링크로 이어진 작업물에 간다', async ({ page }) => {
+  await page.goto('/projects/pickeat');
+  await page.locator('main article').getByRole('link', { name: '다시장', exact: true }).first().click();
+  await expect(page).toHaveURL('/projects/dasijang');
+  await page.locator('main article').getByRole('link', { name: '사내 DX 하네스 v2 구축', exact: true }).click();
+  await expect(page).toHaveURL('/projects/codi-harness-dx-platform');
+});

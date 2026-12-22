@@ -9,7 +9,7 @@ import { ProjectDemoLink } from './ProjectDemoLink';
 import { ProjectEvidenceTable } from './ProjectEvidenceTable';
 import { ProjectMarkdown } from './ProjectMarkdown';
 import { ProjectRelationshipDiagram } from './ProjectRelationshipDiagram';
-import { ProjectRetrospectives } from './ProjectRetrospectives';
+import { PROJECT_RETROSPECTIVES_SECTION, ProjectRetrospectives } from './ProjectRetrospectives';
 import { ProjectSection } from './ProjectSection';
 import { ProjectSwimlane } from './ProjectSwimlane';
 
@@ -107,7 +107,10 @@ export function ProjectDetailContent({
   return (
     <ReadingLayout
       tocLabel='이 작업의 목차'
-      sections={sections.map(({ id, label }) => ({ id, label }))}
+      sections={[
+        ...sections.map(({ id, label }) => ({ id, label })),
+        ...(retrospectives.length > 0 ? [PROJECT_RETROSPECTIVES_SECTION] : [])
+      ]}
       className='pt-12 tablet:pt-18'
     >
       <article>
