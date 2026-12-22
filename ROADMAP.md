@@ -164,12 +164,16 @@
   합성 고정 데이터로 검증했다. 실제 작업물과 회고 본문, 글이 채워진 화면의 브라우저 검증은 spec 017·018로
   넘긴다. 증거는 `specs/016-retrospective-insights/verification.md`에 있다.
 
+- [pickEat 작업물과 회고 1~5편](specs/017-pickeat-retrospectives/spec.md)
+  — 승인된 pickEat 상세와 연재 전반부를 반영하고 이동을 검증했다. PR #12로 병합했다.
+- [다시장 작업물과 회고 6~11편](specs/018-dasijang-retrospectives/spec.md)
+  — 승인된 다시장 상세와 연재 후반부를 반영하고 이동을 검증했다. PR #12로 병합했다.
+
 ## In progress
 
-- [pickEat 작업물과 회고 1~5편](specs/017-pickeat-retrospectives/spec.md)
-  — 승인된 pickEat 상세와 연재 전반부를 반영하고 이동을 검증했다. PR 병합 대기.
-- [다시장 작업물과 회고 6~11편](specs/018-dasijang-retrospectives/spec.md)
-  — 승인된 다시장 상세와 연재 후반부를 반영하고 이동을 검증했다. PR 병합 대기.
+- [포트폴리오 전체 화면 개편](specs/019-portfolio-redesign/spec.md)
+  — 새 시안으로 메인·작업물·인사이트·공부·소개·문의를 옮기고 흐름도의 크게 보기, 아카이브, 태그를
+  유지했다. 단위·브라우저 검증과 독립 리뷰를 마쳤다. PR 병합 대기.
 
 ## Next interviews
 
