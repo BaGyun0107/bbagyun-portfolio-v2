@@ -99,6 +99,44 @@
     font-size: 0.875em;
   }
 
+  /* 코드는 두 테마 모두 어두운 바탕에 둔다. 짧은 토큰 색만으로 구분하고 외부 테마 파일은 받지 않는다. */
+  .reading pre {
+    margin-block: 28px;
+    overflow-x: auto;
+    border: 1px solid var(--code-border);
+    border-radius: 12px;
+    background: var(--code-background);
+    padding: 20px;
+    color: var(--code-foreground);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+
+  .reading .hljs-comment,
+  .reading .hljs-quote,
+  .reading .hljs-meta {
+    color: var(--code-muted);
+  }
+
+  .reading .hljs-keyword,
+  .reading .hljs-selector-tag,
+  .reading .hljs-built_in,
+  .reading .hljs-title,
+  .reading .hljs-section,
+  .reading .hljs-attr,
+  .reading .hljs-attribute {
+    color: var(--code-accent);
+  }
+
+  .reading .hljs-string,
+  .reading .hljs-number,
+  .reading .hljs-literal {
+    color: var(--code-string);
+  }
+
   .reading hr {
     margin-block: 40px;
     border-top: 1px solid var(--border);
@@ -128,9 +166,23 @@
     font-weight: 500;
   }
 
+  /* 회고처럼 목차 없이 이어 읽는 짧은 글 */
+  .reading-essay > * + * {
+    margin-top: 22px;
+  }
+
   @media (min-width: 761px) {
     .reading {
       font-size: 17px;
+    }
+
+    .reading-essay {
+      font-size: 18px;
+      line-height: 1.9;
+    }
+
+    .reading-essay blockquote {
+      font-size: 22px;
     }
 
     .reading blockquote {

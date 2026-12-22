@@ -526,6 +526,7 @@ type EpisodeSummary = {
   title: string;
   episode: number;
   periodLabel: string;
+  readTimeLabel: string;
   feature: { slug: string; title: string };
 };
 
@@ -547,6 +548,7 @@ const FIXTURE_EPISODES: EpisodeSummary[] = [
     title: '합성 1편: 시작한 달',
     episode: 1,
     periodLabel: '2031.01 – 2031.02',
+    readTimeLabel: '4분',
     feature: FIXTURE_FEATURE_A
   },
   {
@@ -554,6 +556,7 @@ const FIXTURE_EPISODES: EpisodeSummary[] = [
     title: '합성 2편: 한 달의 기록',
     episode: 2,
     periodLabel: '2031.03',
+    readTimeLabel: '5분',
     feature: FIXTURE_FEATURE_A
   },
   {
@@ -561,6 +564,7 @@ const FIXTURE_EPISODES: EpisodeSummary[] = [
     title: FIXTURE_LONG_TITLE,
     episode: 3,
     periodLabel: '2031.04 – 2031.05',
+    readTimeLabel: '3분',
     feature: FIXTURE_FEATURE_A
   },
   {
@@ -568,6 +572,7 @@ const FIXTURE_EPISODES: EpisodeSummary[] = [
     title: '합성 4편: 두 번째 작업물로',
     episode: 4,
     periodLabel: '2031.06',
+    readTimeLabel: '6분',
     feature: FIXTURE_FEATURE_B
   },
   {
@@ -575,6 +580,7 @@ const FIXTURE_EPISODES: EpisodeSummary[] = [
     title: '합성 5편: 마지막 편',
     episode: 5,
     periodLabel: '2031.06 – 2031.07',
+    readTimeLabel: '2분',
     feature: FIXTURE_FEATURE_B
   }
 ];

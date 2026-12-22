@@ -1,0 +1,229 @@
+/* 메인의 사물 무대와 핀 장면. 위치와 단계가 서로 맞물려 있어 유틸리티 클래스로 나누지 않고 한곳에 둔다. */
+@layer components {
+  .stage {
+    --ill-bg: transparent;
+
+    position: relative;
+    aspect-ratio: 1 / 0.82;
+  }
+
+  /* 사물 칸은 서로 겹치므로 누르지 않고, 몸통 크기의 링크만 누를 수 있게 한다. */
+  .stage-object {
+    position: absolute;
+    pointer-events: none;
+  }
+
+  .stage-object-link {
+    position: absolute;
+    inset: 12% 18% 16%;
+    border-radius: 18px;
+    pointer-events: auto;
+  }
+
+  .stage-object-label {
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    visibility: hidden;
+    transform: translateX(-50%);
+    border-radius: 999px;
+    background: var(--foreground);
+    padding: 4px 10px;
+    color: var(--background);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .stage-object-link:hover .stage-object-label,
+  .stage-object-link:focus-visible .stage-object-label {
+    visibility: visible;
+  }
+
+  .stage-object[data-object='harness'] {
+    top: 24%;
+    left: 23%;
+    z-index: 3;
+    width: 54%;
+  }
+
+  .stage-object[data-object='harness'] .stage-object-link {
+    inset: 10% 10% 8% 12%;
+  }
+
+  .stage-object[data-object='hotel'] {
+    top: 0;
+    left: 0;
+    width: 36%;
+  }
+
+  .stage-object[data-object='search'] {
+    top: 2%;
+    right: 0;
+    width: 34%;
+  }
+
+  .stage-object[data-object='flower'] {
+    top: 44%;
+    left: 62%;
+    z-index: 4;
+    width: 36%;
+  }
+
+  .stage-object[data-object='flower'] .stage-object-link {
+    left: 28%;
+  }
+
+  .stage-object[data-object='sso'] {
+    top: 46%;
+    left: 3%;
+    z-index: 4;
+    width: 28%;
+  }
+
+  .stage-object[data-object='event'] {
+    top: 0;
+    left: 38%;
+    width: 30%;
+  }
+
+  .stage-object[data-object='golf'] {
+    top: 72%;
+    left: 18%;
+    z-index: 5;
+    width: 32%;
+  }
+
+  .stage-object[data-object='resort'] {
+    top: 72%;
+    left: 50%;
+    z-index: 5;
+    width: 30%;
+  }
+
+  .scene {
+    position: relative;
+  }
+
+  .scene-end {
+    position: absolute;
+    bottom: calc(100svh - var(--header-height));
+    left: 0;
+    width: 1px;
+    height: 1px;
+  }
+
+  .line-mask {
+    display: block;
+    overflow: hidden;
+    margin-bottom: -0.08em;
+    padding-bottom: 0.08em;
+  }
+
+  .line-mask > span {
+    display: block;
+  }
+
+  .scene[data-pinned] {
+    height: calc((100svh - var(--header-height)) * 2.6);
+  }
+
+  .scene[data-pinned] .scene-frame {
+    position: sticky;
+    top: var(--header-height);
+    height: calc(100svh - var(--header-height));
+    overflow: hidden;
+  }
+
+  .scene[data-pinned] .scene-hero,
+  .scene[data-pinned] .scene-works {
+    position: absolute;
+    inset: 0;
+    min-height: 0;
+    margin-inline: auto;
+  }
+
+  .scene[data-pinned] .scene-works {
+    padding-block: 0;
+  }
+
+  .scene[data-pinned] [data-object-art] {
+    transform-origin: 0 0;
+    will-change: transform, opacity;
+  }
+
+  /* 장면 중간에는 히어로가 작업물 위에 겹쳐 있어 클릭만 막는다. 숨기면 Shift+Tab으로 돌아갈 수 없다. */
+  .scene[data-passive] .scene-hero,
+  .scene[data-passive] .stage-object-link {
+    pointer-events: none;
+  }
+
+  html.home-snap {
+    scroll-padding-top: var(--header-height);
+    scroll-snap-type: y proximity;
+  }
+
+  html.home-snap [data-snap] {
+    scroll-snap-align: start;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .stage-object svg {
+      transition: transform 0.2s ease;
+    }
+
+    .stage-object:has(.stage-object-link:hover) svg,
+    .stage-object:has(.stage-object-link:focus-visible) svg {
+      transform: translateY(-4px);
+    }
+
+    .hero-word {
+      display: inline-block;
+      animation: home-rise 1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+      animation-delay: calc(0.15s + var(--order) * 0.05s);
+
+      --rise: 20px;
+    }
+
+    .stage-object:not([data-object='harness']) {
+      animation: home-rise 0.75s cubic-bezier(0.23, 1, 0.32, 1) backwards;
+      animation-delay: calc(0.2s + var(--order) * 0.1s);
+
+      --rise: 40px;
+    }
+
+    [data-reveal='waiting'] {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+
+    [data-reveal='shown'] {
+      transition:
+        opacity 0.75s cubic-bezier(0.23, 1, 0.32, 1),
+        transform 0.75s cubic-bezier(0.23, 1, 0.32, 1);
+      transition-delay: var(--reveal-delay, 0s);
+    }
+
+    [data-line='waiting'] > span {
+      transform: translateY(105%);
+    }
+
+    [data-line='shown'] > span {
+      transition: transform 1.15s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* 핀 장면에서는 카드의 자리를 재므로 따로 떠오르지 않는다. */
+    .scene[data-pinned] [data-reveal] {
+      transform: none;
+      opacity: 1;
+      transition: none;
+    }
+  }
+}
+
+@keyframes home-rise {
+  from {
+    transform: translateY(var(--rise));
+    opacity: 0;
+  }
+}

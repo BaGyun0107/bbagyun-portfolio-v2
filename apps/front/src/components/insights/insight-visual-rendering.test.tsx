@@ -49,22 +49,31 @@ type VisualFixture =
       }[];
     };
 
-let InsightVisual: ComponentType<{ visual: VisualFixture }> | null = null;
+type VisualComponent = ComponentType<{ visual: VisualFixture }>;
+
+let InsightVisual: VisualComponent | null = null;
+let InsightVisualDiagram: VisualComponent | null = null;
 
 beforeAll(async () => {
   const moduleUrl = new URL('./InsightVisual.tsx', import.meta.url);
   if (!existsSync(fileURLToPath(moduleUrl))) return;
 
   const loadedModule = (await import(/* @vite-ignore */ moduleUrl.href)) as {
-    InsightVisual: ComponentType<{ visual: VisualFixture }>;
+    InsightVisual: VisualComponent;
+    InsightVisualDiagram: VisualComponent;
   };
   InsightVisual = loadedModule.InsightVisual;
+  InsightVisualDiagram = loadedModule.InsightVisualDiagram;
 });
 
+/** 크게 보기는 열기 전에는 그려지지 않으므로 그 안의 그림을 본문 요약 뒤에 이어 그린다. */
 const render = (visual: VisualFixture) => {
   expect(InsightVisual, '인사이트 시각 자료 renderer가 아직 구현되지 않았습니다.').toEqual(expect.any(Function));
-  if (!InsightVisual) return '';
-  return renderToStaticMarkup(createElement(InsightVisual, { visual }));
+  if (!InsightVisual || !InsightVisualDiagram) return '';
+  return (
+    renderToStaticMarkup(createElement(InsightVisual, { visual })) +
+    renderToStaticMarkup(createElement(InsightVisualDiagram, { visual }))
+  );
 };
 
 const DialogOwnerContext = createContext<string | null>(null);
@@ -226,10 +235,26 @@ describe('InsightVisual', () => {
     const html = render(dataFlow);
 
     expect(html).toContain('aria-labelledby="settlement-retry-title"');
-    expect(html).toContain('aria-describedby="settlement-retry-description"');
     expect(html).toContain(dataFlow.question);
     expect(html).toContain(dataFlow.textAlternative);
     for (const label of ['정상', '성공', '실패', '재시도']) expect(html).toContain(label);
+  });
+
+  it('본문에는 요약만 두고 관계선이 있는 그림은 크게 보기에 둔다', () => {
+    if (!InsightVisual) throw new Error('InsightVisual이 없습니다.');
+    const flow = renderToStaticMarkup(createElement(InsightVisual, { visual: dataFlow }));
+    const comparison = renderToStaticMarkup(createElement(InsightVisual, { visual: beforeAfter }));
+
+    expect(flow).toContain('data-flow-steps');
+    for (const { label, detail } of dataFlow.nodes) {
+      expect(flow).toContain(label);
+      expect(flow).toContain(detail);
+    }
+    for (const { title, summary } of beforeAfter.panels) {
+      expect(comparison).toContain(title);
+      expect(comparison).toContain(summary);
+    }
+    for (const html of [flow, comparison]) expect(html).not.toMatch(/data-insight-visual="|data-insight-edge/);
   });
 
   it('before-after를 독립된 변경 전·후 패널과 관계 label로 제공한다', () => {

@@ -18,8 +18,10 @@ const FEATURE_ART_KEYS = {
   'hanmaum-science-institute': 'search'
 } as const;
 
-type FeatureArtKey = (typeof FEATURE_ART_KEYS)[keyof typeof FEATURE_ART_KEYS];
-export type IllustrationName = `blueprint-${FeatureArtKey}` | `iso2-${Exclude<FeatureArtKey, 'dasijang' | 'pickeat'>}`;
+export type FeatureArtKey = (typeof FEATURE_ART_KEYS)[keyof typeof FEATURE_ART_KEYS];
+/** 다시장과 pickEat에는 메인 무대의 사물 그림이 없다. */
+type ObjectArtKey = Exclude<FeatureArtKey, 'dasijang' | 'pickeat'>;
+export type IllustrationName = `blueprint-${FeatureArtKey}` | `iso2-${ObjectArtKey}`;
 
 interface IllustrationProps {
   name: IllustrationName;
@@ -54,6 +56,9 @@ export function Illustration({ name, instance, className }: IllustrationProps) {
 
 export const getFeatureArtKey = (slug: string): FeatureArtKey | null =>
   slug in FEATURE_ART_KEYS ? FEATURE_ART_KEYS[slug as keyof typeof FEATURE_ART_KEYS] : null;
+
+export const hasObjectIllustration = (key: FeatureArtKey): key is ObjectArtKey =>
+  key !== 'dasijang' && key !== 'pickeat';
 
 interface FeatureBlueprintProps {
   slug: string;

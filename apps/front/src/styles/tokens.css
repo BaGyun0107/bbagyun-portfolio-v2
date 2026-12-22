@@ -43,6 +43,13 @@
   --sidebar-border: #e2e2dd;
   --sidebar-ring: #8a5700;
 
+  --code-background: #161616;
+  --code-foreground: #f4f4f1;
+  --code-border: #161616;
+  --code-muted: #a3a39d;
+  --code-accent: #f0c36d;
+  --code-string: #d9d9c8;
+
   --ill-bg: #f4f4f1;
   --ill-paper: #ffffff;
   --ill-edge: #e2e2dd;
@@ -96,6 +103,10 @@
   --sidebar-accent-foreground: #e4e7e4;
   --sidebar-border: #2a3135;
   --sidebar-ring: #e8b04a;
+
+  --code-background: #1a1f22;
+  --code-foreground: #e4e7e4;
+  --code-border: #2a3135;
 
   --ill-bg: #0f1214;
   --ill-paper: #1a1f22;

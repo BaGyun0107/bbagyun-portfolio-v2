@@ -29,12 +29,6 @@ export type SeedFeature = {
   content?: string | null;
 };
 
-const PROJECT_STATUS_REASON_BY_SLUG: Readonly<Record<string, string>> = {
-  'integrated-reservation-platform': '고객사 측 사업 여건으로 개발 보류'
-};
-
-export const getProjectStatusReason = (slug: string): string | undefined => PROJECT_STATUS_REASON_BY_SLUG[slug];
-
 export const REAL_FEATURES: SeedFeature[] = [
   ...VENTURE_FEATURES,
   {

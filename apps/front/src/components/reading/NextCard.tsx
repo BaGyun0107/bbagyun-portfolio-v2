@@ -22,10 +22,10 @@ export function NextCard({ label, meta, href, title, description, art }: NextCar
         href={href}
         className={cn(
           'group grid items-center gap-6 border-t pt-10 desktop:gap-14',
-          art ? 'desktop:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]' : 'max-w-[720px]'
+          art && 'desktop:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]'
         )}
       >
-        <span className='grid gap-2.5'>
+        <span className='grid max-w-[720px] gap-2.5'>
           <span className='text-[13px] leading-normal text-muted-foreground'>
             {label} · {meta}
           </span>

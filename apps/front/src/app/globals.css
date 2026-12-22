@@ -2,6 +2,7 @@
 @import 'tw-animate-css';
 @import '../styles/tokens.css';
 @import '../styles/reading.css';
+@import '../styles/home.css';
 @plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:is(.dark *));

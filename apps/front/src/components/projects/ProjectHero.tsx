@@ -1,21 +1,36 @@
 import { FeatureBlueprint } from '@/components/illustrations/Illustration';
 import { InlineMarkdown } from '@/components/ui/InlineMarkdown';
 import type { FeatureDto, FeatureMetric } from '@/data/portfolio';
+import { getFeatureDisplay } from '@/data/portfolio/feature-display';
 import { formatKoreanPeriod } from '@/lib/format-date';
 
 import { getMetricNote } from './metric-labels';
-import { ProjectStatusBadge } from './ProjectStatusBadge';
 
 interface ProjectHeroProps {
   feature: Pick<FeatureDto, 'slug' | 'title' | 'description' | 'period' | 'team' | 'status'>;
   highlights: FeatureMetric[];
-  statusReason?: string;
 }
 
-const HERO_METRIC_LIMIT = 2;
+export function ProjectHero({ feature, highlights }: ProjectHeroProps) {
+  const display = getFeatureDisplay(feature.slug);
+  const metrics = (display?.heroMetrics ?? []).flatMap(({ id, value, note }) => {
+    const metric = highlights.find((highlight) => highlight.id === id);
+    if (!metric) return [];
 
-export function ProjectHero({ feature, highlights, statusReason }: ProjectHeroProps) {
-  const metrics = highlights.slice(0, HERO_METRIC_LIMIT);
+    return [
+      {
+        id,
+        label: metric.label,
+        value: formatKoreanPeriod(value ?? metric.value),
+        note: [getMetricNote(metric), note].filter(Boolean).join(' · ')
+      }
+    ];
+  });
+  const facts = [
+    feature.period && formatKoreanPeriod(feature.period),
+    feature.team,
+    display?.statusLabel ?? feature.status
+  ].filter(Boolean);
 
   return (
     <section
@@ -36,29 +51,31 @@ export function ProjectHero({ feature, highlights, statusReason }: ProjectHeroPr
         />
         {metrics.length > 0 ? (
           <dl className='mt-8 grid grid-cols-2 gap-5 border-t pt-[22px]'>
-            {metrics.map((metric) => (
-              <div key={metric.id}>
-                <dt className='text-[13px] text-muted-foreground'>{metric.label}</dt>
+            {metrics.map(({ id, label, value, note }) => (
+              <div key={id}>
+                <dt className='text-[13px] text-muted-foreground'>{label}</dt>
                 <dd className='mt-1.5 grid gap-0.5'>
                   <span className='text-balance text-[clamp(18px,1.5vw,21px)] font-semibold leading-[1.3] tracking-[-0.02em] tabular-nums text-link'>
-                    {metric.value}
+                    {value}
                   </span>
-                  <span className='text-xs text-muted-foreground'>{getMetricNote(metric)}</span>
+                  <span className='text-xs text-muted-foreground'>{note}</span>
                 </dd>
               </div>
             ))}
           </dl>
         ) : null}
-        <p className='mt-7 text-[13px] leading-normal text-muted-foreground'>
-          {feature.period ? <>{formatKoreanPeriod(feature.period)} · </> : null}
-          {feature.team ? <>{feature.team} · </> : null}
-          <ProjectStatusBadge status={feature.status} />
-          {statusReason ? <> · {statusReason}</> : null}
+        <p data-project-facts className='mt-7 text-[13px] leading-normal text-muted-foreground'>
+          {facts.join(' · ')}
         </p>
       </div>
 
       <figure className='min-w-0'>
         <FeatureBlueprint slug={feature.slug} className='border' />
+        {display ? (
+          <figcaption className='mt-2.5 text-[13px] leading-normal text-muted-foreground'>
+            {display.blueprintCaption}
+          </figcaption>
+        ) : null}
       </figure>
     </section>
   );

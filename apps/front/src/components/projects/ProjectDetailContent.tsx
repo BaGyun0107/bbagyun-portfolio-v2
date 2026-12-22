@@ -1,7 +1,8 @@
-import Link from 'next/link';
 import type { ReactNode } from 'react';
 
-import { TableOfContents } from '@/components/reading/TableOfContents';
+import { DetailList } from '@/components/reading/DetailList';
+import { ReadingLayout } from '@/components/reading/ReadingLayout';
+import { TextLink } from '@/components/reading/TextLink';
 import type { FeatureDetailDto, FeatureRetrospectiveGroup } from '@/data/portfolio';
 
 import { ProjectDemoLink } from './ProjectDemoLink';
@@ -104,44 +105,32 @@ export function ProjectDetailContent({
   const sections = getSections(overview, detail);
 
   return (
-    <div className='wrap grid grid-cols-[minmax(0,720px)] pb-10 pt-12 tablet:pt-18 desktop:grid-cols-[200px_minmax(0,720px)] desktop:gap-20'>
-      <TableOfContents label='이 작업의 목차' items={sections.map(({ id, label }) => ({ id, label }))} />
-
-      <article className='min-w-0'>
+    <ReadingLayout
+      tocLabel='이 작업의 목차'
+      sections={sections.map(({ id, label }) => ({ id, label }))}
+      className='pt-12 tablet:pt-18'
+    >
+      <article>
         {sections.map(({ id, label, content }) => (
           <ProjectSection key={id} id={id} title={label}>
             {content}
           </ProjectSection>
         ))}
-
         <ProjectRetrospectives groups={retrospectives} />
-
-        {techStack.length > 0 || relatedInsights.length > 0 ? (
-          <dl className='mt-10 grid gap-[18px] border-t pt-6 text-[15px] leading-[1.7]'>
-            {techStack.length > 0 ? (
-              <div>
-                <dt className='text-[13px] text-muted-foreground'>기술</dt>
-                <dd className='mt-1'>{techStack.join(' · ')}</dd>
-              </div>
-            ) : null}
-            {relatedInsights.length > 0 ? (
-              <div>
-                <dt className='text-[13px] text-muted-foreground'>관련 인사이트</dt>
-                {relatedInsights.map(({ slug, title }) => (
-                  <dd key={slug} className='mt-1'>
-                    <Link
-                      href={`/insights/${slug}`}
-                      className='inline-block text-link underline underline-offset-3 hover:text-link-hover'
-                    >
-                      {title}
-                    </Link>
-                  </dd>
-                ))}
-              </div>
-            ) : null}
-          </dl>
-        ) : null}
+        <DetailList
+          items={[
+            { term: '기술', content: techStack.join(' · ') },
+            {
+              term: '관련 인사이트',
+              content: relatedInsights.map(({ slug, title }) => (
+                <TextLink key={slug} href={`/insights/${slug}`}>
+                  {title}
+                </TextLink>
+              ))
+            }
+          ]}
+        />
       </article>
-    </div>
+    </ReadingLayout>
   );
 }

@@ -9,13 +9,16 @@ import { cn } from '@/lib/utils';
 
 import { ThemeToggle } from './ThemeToggle';
 
-/** `compact`는 좁은 화면의 머리말에도 남는 메뉴다. 나머지는 메뉴 버튼 안으로 들어간다. */
+/**
+ * `compact`는 좁은 화면의 머리말에도 남는 메뉴다. 나머지는 메뉴 버튼 안으로 들어간다.
+ * `homeHash`가 있으면 메인에서는 다른 페이지 대신 메인의 그 영역으로 간다.
+ */
 const NAV_ITEMS = [
-  { label: '작업물', path: '/projects', compact: true },
-  { label: '인사이트', path: '/insights', compact: true },
-  { label: '공부', path: '/study', compact: false },
-  { label: '소개', path: '/about', compact: false },
-  { label: '문의', path: '/contact', compact: true }
+  { label: '작업물', path: '/projects', homeHash: '#works', compact: true },
+  { label: '인사이트', path: '/insights', homeHash: '#insights', compact: true },
+  { label: '공부', path: '/study', homeHash: null, compact: false },
+  { label: '소개', path: '/about', homeHash: null, compact: false },
+  { label: '문의', path: '/contact', homeHash: '#contact', compact: true }
 ] as const;
 
 const PANEL_ID = 'site-menu-panel';
@@ -68,10 +71,10 @@ export function SiteHeader() {
           aria-label='주요 메뉴'
           className='flex items-center gap-2.5 text-sm text-muted-foreground min-[360px]:gap-4 tablet:gap-7'
         >
-          {NAV_ITEMS.map(({ label, path, compact }) => (
+          {NAV_ITEMS.map(({ label, path, homeHash, compact }) => (
             <Link
               key={path}
-              href={path}
+              href={pathname === '/' && homeHash ? homeHash : path}
               onClick={close}
               aria-current={getCurrent(pathname, path)}
               className={cn('hover:text-foreground aria-[current]:text-foreground', !compact && 'hidden tablet:inline')}

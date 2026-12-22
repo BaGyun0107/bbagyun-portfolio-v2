@@ -18,7 +18,6 @@ import {
   getFeatureRetrospectives,
   type FeatureDto
 } from '@/data/portfolio';
-import { getProjectStatusReason } from '@/data/portfolio/features';
 import { createPageMetadata } from '@/lib/site';
 
 interface FeatureDetailPageProps {
@@ -62,11 +61,7 @@ export default async function FeatureDetailPage({ params }: FeatureDetailPagePro
         />
       ) : null}
 
-      <ProjectHero
-        feature={feature}
-        highlights={detail?.highlights ?? []}
-        statusReason={getProjectStatusReason(feature.slug)}
-      />
+      <ProjectHero feature={feature} highlights={detail?.highlights ?? []} />
 
       {detail ? (
         <ProjectDetailContent

@@ -16,7 +16,6 @@ import { HEADER_HEIGHT, calculateSwimlaneLayout, getNodeGeometry } from './proje
 import { ProjectDemoLink } from './ProjectDemoLink';
 import { ProjectDetailContent } from './ProjectDetailContent';
 import { ProjectEvidenceTable } from './ProjectEvidenceTable';
-import { ProjectStatusBadge } from './ProjectStatusBadge';
 import { ProjectSwimlane, SwimlaneDialogTranscript, SwimlaneVisual, getMainFlowSteps } from './ProjectSwimlane';
 import { ProjectSwimlaneDiagram } from './ProjectSwimlaneDiagram';
 
@@ -217,7 +216,7 @@ describe('작업물 상세 렌더링', () => {
     );
     if (!swimlane) throw new Error('법문검색 적재 흐름을 찾을 수 없습니다.');
 
-    expect(getMainFlowSteps(swimlane).map(({ id }) => id)).toEqual([
+    expect(getMainFlowSteps(swimlane).flatMap((group) => group.map(({ id }) => id))).toEqual([
       'upload',
       'convert',
       'match',
@@ -847,10 +846,12 @@ describe('시에나 골프 예약 구조화 상세 렌더링', () => {
     expect(flow?.id).toBe(swimlaneId);
     expect(flow?.summary).toMatch(/예약.*PMS|PMS.*예약/);
     if (!flow) throw new Error('골프 예약 흐름을 찾을 수 없습니다.');
-    getMainFlowSteps(flow).forEach(({ label, description }) => {
-      expect(html).toContain(label);
-      expect(html).toContain(description);
-    });
+    getMainFlowSteps(flow)
+      .flat()
+      .forEach(({ label, description }) => {
+        expect(html).toContain(label);
+        expect(html).toContain(description);
+      });
     flow.exceptions.forEach(({ trigger, response }) => {
       expect(html).toContain(trigger);
       expect(html).toContain(response);
@@ -921,32 +922,19 @@ describe('행사 호텔 예약·결제 통합 플랫폼 상세 렌더링 RED 계
     ]);
   });
 
-  it('실제 /projects/[slug] server page가 On Hold badge와 보류 사유를 상단 메타에 연결한다', async () => {
-    const page = await FeatureDetailPage({ params: Promise.resolve({ slug: 'integrated-reservation-platform' }) });
-    const html = renderToStaticMarkup(page);
-
-    expect(html).toContain('On Hold');
-    expect(html).toContain('고객사 측 사업 여건으로 개발 보류');
-    expect(html).toContain('data-project-status="on-hold"');
-  });
-
-  it('공통 status badge는 On Hold에서 프로젝트 고유 보류 사유를 추론하지 않는다', () => {
-    const html = renderToStaticMarkup(<ProjectStatusBadge status='On Hold' />);
-
-    expect(html).toContain('On Hold');
-    expect(html).toContain('data-project-status="on-hold"');
-    expect(html).not.toContain('고객사 측 사업 여건으로 개발 보류');
-  });
-
   it.each([
-    ['the-siena-golf-reservation', 'Production', 'production'],
-    ['hipass-b2b-platform', 'Archived', 'archived']
-  ] as const)('기존 %s page는 %s status 표현을 회귀 없이 렌더링한다', async (slug, status, statusSlug) => {
+    ['integrated-reservation-platform', '정식 운영 전 보류'],
+    ['the-siena-golf-reservation', '운영 중'],
+    ['hipass-b2b-platform', '신규 거래 운영 종료']
+  ])('%s의 첫 화면은 기간·팀·상태를 한 줄로 보인다', async (slug, status) => {
     const page = await FeatureDetailPage({ params: Promise.resolve({ slug }) });
-    const html = renderToStaticMarkup(page);
+    const facts = renderToStaticMarkup(page).match(/<p data-project-facts[^>]*>([^<]*)<\/p>/)?.[1] ?? '';
 
-    expect(html).toContain(status);
-    expect(html).toContain(`data-project-status="${statusSlug}"`);
-    expect(html).not.toContain('고객사 측 사업 여건으로 개발 보류');
+    expect(facts.endsWith(` · ${status}`)).toBe(true);
+    expect(facts).toContain('년');
+  });
+
+  it('보류 사유는 결과와 근거의 공개 상태에서 읽을 수 있다', () => {
+    expect(renderIntegratedReservationDetail().html).toContain('고객사 측 사업 여건으로 개발 보류');
   });
 });

@@ -1,5 +1,6 @@
 'use client';
 
+import { FlowSteps } from '@/components/reading/FlowSteps';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -14,9 +15,9 @@ import {
   type FeatureSwimlane,
   type FeatureSwimlaneStep
 } from '@/data/portfolio';
+import { groupFlowBranches } from '@/lib/flow-groups';
 
 import { ArchifySwimlaneEmbed } from './ArchifySwimlaneEmbed';
-import { FlowSteps } from './FlowSteps';
 import { ResponsiveSwimlaneDiagram } from './ResponsiveSwimlaneDiagram';
 
 interface ProjectSwimlaneProps {
@@ -29,10 +30,13 @@ interface SwimlaneVisualProps {
 }
 
 /**
- * 시작 단계에서 정상 진행 선만 따라 닿는 단계를 행 순서로 돌려준다.
+ * 시작 단계에서 정상 진행 선만 따라 닿는 단계를 행 순서로 돌려준다. 한 단계에서 갈라진 것은 한 묶음이다.
  * 중단·복구 단계를 순서에 섞으면 늘 거치는 단계처럼 읽히므로 예외 설명과 전체 그림에만 남긴다.
  */
-export const getMainFlowSteps = ({ steps, edges }: Pick<FeatureSwimlane, 'steps' | 'edges'>): FeatureSwimlaneStep[] => {
+export const getMainFlowSteps = ({
+  steps,
+  edges
+}: Pick<FeatureSwimlane, 'steps' | 'edges'>): FeatureSwimlaneStep[][] => {
   const reached = new Set(steps.filter(({ shape }) => shape === 'start').map(({ id }) => id));
   const normalEdges = edges.filter(({ kind }) => kind === 'normal');
 
@@ -41,7 +45,9 @@ export const getMainFlowSteps = ({ steps, edges }: Pick<FeatureSwimlane, 'steps'
     for (const { from, to } of normalEdges) if (from === id) reached.add(to);
   }
 
-  return steps.filter(({ id }) => reached.has(id)).sort((a, b) => a.row - b.row);
+  const mainSteps = steps.filter(({ id }) => reached.has(id)).sort((a, b) => a.row - b.row);
+
+  return groupFlowBranches(mainSteps, normalEdges);
 };
 
 function ArchifySwimlaneLegend({ title }: { title: string }) {

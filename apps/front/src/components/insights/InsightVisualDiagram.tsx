@@ -14,14 +14,14 @@ import type {
 
 const outcomeStyle: Record<InsightDataFlowEdgeOutcome, string> = {
   normal: 'border-border bg-muted/40 text-foreground',
-  success: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-800 dark:text-emerald-200',
+  success: 'border-link/50 bg-link/5 text-foreground',
   failure: 'border-destructive/40 bg-destructive/10 text-destructive',
-  retry: 'border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-200'
+  retry: 'border-link/50 border-dashed bg-background text-foreground'
 };
 
 const nodeStyle = {
-  state: 'border-sky-500/40 bg-sky-500/10',
-  data: 'border-violet-500/40 bg-violet-500/10',
+  state: 'border-link/50 bg-link/5',
+  data: 'border-border bg-muted/40',
   action: 'border-primary/40 bg-primary/5',
   terminal: 'border-border bg-background'
 } as const;
@@ -133,10 +133,7 @@ function ArchitecturePanel({
       className='min-w-0 rounded-xl border bg-background p-4'
     >
       <div className='mb-4 min-w-0'>
-        <p className='text-xs font-semibold uppercase tracking-wide text-primary'>
-          {panel.id === 'before' ? 'Before' : 'After'}
-        </p>
-        <h4 id={titleId} className='mt-1 break-words text-base font-semibold'>
+        <h4 id={titleId} className='break-words text-base font-semibold'>
           {panel.title}
         </h4>
         <p className='mt-1 break-words text-sm leading-6 text-muted-foreground'>{panel.summary}</p>
