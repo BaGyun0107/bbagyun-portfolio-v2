@@ -5,7 +5,7 @@ const BLACKSTONE_PATH = '/projects/blackstone-belleforet-resort';
 const BLACKSTONE_INSIGHT_PATH = '/insights/spa-api-key-exposure-and-bff-architecture';
 const HARNESS_SWIMLANES = [
   {
-    title: '설계·개발·검증',
+    title: '설계, 개발, 검증',
     url: '/diagrams/codi-harness-dx-platform/design-development-verification.html',
     normalEdges: 6,
     exceptionEdges: 3,
@@ -13,7 +13,7 @@ const HARNESS_SWIMLANES = [
     labels: ['승인', '통과', '요구 보강', '미승인', '실패']
   },
   {
-    title: 'CI/CD·시크릿·배포',
+    title: 'CI/CD, 시크릿, 배포',
     url: '/diagrams/codi-harness-dx-platform/cicd-secrets-deployment.html',
     normalEdges: 5,
     exceptionEdges: 3,
@@ -89,10 +89,10 @@ test.describe('Codi Harness 작업물 상세', () => {
     const hero = page.locator('[data-project-hero]');
     const table = page.getByRole('table', { name: '지표와 근거' });
 
-    for (const value of ['11개', '약 15분 → 약 3분'])
+    for (const value of ['11개', '약 15분에서 약 3분으로'])
       await expect(hero.getByText(value, { exact: true })).toBeVisible();
     await expect(table.locator('tbody tr')).toHaveCount(6);
-    for (const value of ['11개', '8개', '3명', '$151.84/월', '약 15분 → 약 3분']) {
+    for (const value of ['11개', '8개', '3명', '$151.84/월', '약 15분에서 약 3분으로']) {
       await expect(table.getByText(value, { exact: true })).toBeVisible();
     }
   });
@@ -174,8 +174,8 @@ test.describe('Codi Harness 작업물 상세', () => {
       await expect(page.getByRole('heading', { level: 3 }).nth(index)).toBeVisible();
       previousIndex = index;
     }
-    await expect(page.getByText('GSD → Spec Kit', { exact: false })).toBeVisible();
-    await expect(page.getByText('GStack → Playwright MCP', { exact: false })).toBeVisible();
+    await expect(page.getByText('GSD에서 Spec Kit으로', { exact: false })).toBeVisible();
+    await expect(page.getByText('GStack에서 Playwright MCP로', { exact: false })).toBeVisible();
     await expect(page.getByText('문서 양식 통제와 사용자 의견 반영', { exact: false })).toBeVisible();
     await expect(page.getByText('browse 외 활용이 크지 않아', { exact: false })).toBeVisible();
   });
@@ -304,7 +304,7 @@ test.describe('블랙스톤 벨포레 리조트 구조화 상세', () => {
     await expect(page.getByText('약 1시간', { exact: true })).toHaveCount(0);
     await expect(table.locator('[data-metric-kind="reported"]')).toHaveCount(2);
     await expect(table.locator('[data-metric-kind="measured"]')).toHaveCount(0);
-    await expect(page.getByText('실제 불일치 건수의 하한', { exact: false })).toBeVisible();
+    await expect(page.getByText('전체를 조사한 값이 아니라서', { exact: false })).toBeVisible();
     await expect(page.getByRole('link', { name: /데모|시뮬레이터|준비 중/ })).toHaveCount(0);
     await expect(page.locator(`a[href="${BLACKSTONE_INSIGHT_PATH}"]`)).toHaveCount(2);
   });
@@ -314,11 +314,11 @@ test.describe('블랙스톤 벨포레 리조트 구조화 상세', () => {
     await expect(page.getByText('예외 상황과 대응', { exact: true })).toBeVisible();
     await expect(page.getByText(/fallback|resvId|tid/)).toHaveCount(0);
 
-    const { content } = await openDiagram(page, '결제·보상취소 흐름', BLACKSTONE_SWIMLANE_URL);
+    const { content } = await openDiagram(page, '결제와 보상취소 흐름', BLACKSTONE_SWIMLANE_URL);
     await expect(content.locator('path.a-default[data-edge-id]')).toHaveCount(5);
     await expect(content.locator('path.a-security[data-edge-id]')).toHaveCount(3);
     await expect(content.locator('[data-node-id]')).toHaveCount(9);
-    for (const label of ['응답 미도달·생성 실패·PHP 예외', '외부 PMS 장애', '12초 timeout 조기 실패 오판']) {
+    for (const label of ['응답 미도달, 생성 실패, PHP 예외', '외부 PMS 장애', '12초 timeout 조기 실패 오판']) {
       await expect(content.locator(`[data-edge-label="${label}"]`).first()).toBeVisible();
     }
     await expect(content.locator('path.a-default[data-edge-id]').first()).toHaveCSS('stroke-dasharray', 'none');
@@ -330,7 +330,7 @@ test.describe('블랙스톤 벨포레 리조트 구조화 상세', () => {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(BLACKSTONE_PATH);
 
-      const flow = page.getByRole('article', { name: '결제·보상취소 흐름' });
+      const flow = page.getByRole('article', { name: '결제와 보상취소 흐름' });
       await expect(flow.locator('[data-flow-steps]')).toBeVisible();
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth

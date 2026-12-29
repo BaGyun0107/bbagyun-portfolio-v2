@@ -23,7 +23,7 @@
     },
     {
       "id": "database",
-      "label": "HiPass DB·캐시"
+      "label": "HiPass DB와 캐시"
     }
   ],
   "nodes": [

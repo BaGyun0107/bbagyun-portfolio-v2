@@ -2,7 +2,7 @@
   "schema_version": 2,
   "diagram_type": "workflow",
   "meta": {
-    "title": "플랫폼 변경·검증·배포 흐름",
+    "title": "플랫폼 변경, 검증, 배포 흐름",
     "quality_profile": "showcase",
     "legend": {
       "mode": "hidden"
@@ -11,7 +11,7 @@
   "lanes": [
     { "id": "requirement", "label": "요구사항" },
     { "id": "code-boundary", "label": "코드 경계" },
-    { "id": "delivery", "label": "검증·배포" }
+    { "id": "delivery", "label": "검증과 배포" }
   ],
   "nodes": [
     {
@@ -55,7 +55,7 @@
       "col": 1,
       "type": "frontend",
       "width": 188,
-      "label": "platform에 화면·로직 배치",
+      "label": "platform에 화면과 로직 배치",
       "sublabel": "플랫폼 고유 화면 또는 로직"
     },
     {
@@ -73,8 +73,8 @@
       "col": 4,
       "type": "frontend",
       "width": 144,
-      "label": "계약·동작 검증",
-      "sublabel": "alias·경로 계약과 주요 흐름 확인"
+      "label": "계약과 동작 검증",
+      "sublabel": "alias와 경로 계약, 주요 흐름 확인"
     },
     {
       "id": "deploy-platforms",
@@ -100,7 +100,7 @@
       "col": 5,
       "type": "frontend",
       "width": 174,
-      "label": "core·platform 수동 이식",
+      "label": "core와 platform 수동 이식",
       "sublabel": "누락 변경을 맞는 경계로 이식"
     }
   ],
@@ -124,7 +124,7 @@
       "id": "classify-platform",
       "from": "classify-difference",
       "to": "delegate-platform",
-      "label": "화면·로직 차이",
+      "label": "화면과 로직 차이",
       "role": "branch"
     },
     { "id": "core-build", "from": "place-core", "to": "build-platforms" },

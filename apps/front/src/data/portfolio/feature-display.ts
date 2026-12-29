@@ -36,7 +36,7 @@ const FEATURE_DISPLAYS: Readonly<Record<string, FeatureDisplay>> = {
   },
   pickeat: {
     label: 'pickEat',
-    shortTitle: 'pickEat 장보기 서비스 v1·v2',
+    shortTitle: 'pickEat 장보기 서비스 v1과 v2',
     shortTeam: '2인 팀',
     statusLabel: '보관됨',
     blueprintCaption: 'v1의 가격 비교에서 v2의 시장 지도와 상품 탐색으로 방향을 전환',
@@ -47,7 +47,7 @@ const FEATURE_DISPLAYS: Readonly<Record<string, FeatureDisplay>> = {
     shortTitle: '사내 DX 하네스 v2 구축',
     shortTeam: 'DX/DevOps 단독',
     statusLabel: '운영 중',
-    blueprintCaption: '공통 정책·CLI·검증 게이트를 포함한 하네스 구조',
+    blueprintCaption: '공통 정책, CLI, 검증 게이트를 포함한 하네스 구조',
     heroMetrics: [{ id: 'adopted-projects' }, { id: 'hotel-deployment-time' }]
   },
   'hotel-reservation-platform': {
@@ -55,15 +55,15 @@ const FEATURE_DISPLAYS: Readonly<Record<string, FeatureDisplay>> = {
     shortTitle: '호텔 예약 시스템 플랫폼화',
     shortTeam: 'FE 2명, BE 1명',
     statusLabel: '운영 중',
-    blueprintCaption: '공통 동작은 core, 값 차이는 rsConfig, 화면·로직 차이는 platform',
+    blueprintCaption: '공통 동작은 core, 값 차이는 rsConfig, 화면과 로직 차이는 platform',
     heroMetrics: [{ id: 'production-platforms' }, { id: 'canonical-source' }]
   },
   'integrated-reservation-platform': {
     label: '행사 호텔',
-    shortTitle: '행사 호텔 예약·결제 통합 플랫폼',
-    shortTeam: 'BE 단독, PM·PL',
+    shortTitle: '행사 호텔 예약과 결제 통합 플랫폼',
+    shortTeam: 'BE 단독, PM과 PL',
     statusLabel: '정식 운영 전 보류',
-    blueprintCaption: '공통 상품 부모와 객실·관광 세부 모델, 주문·재고·결제 흐름',
+    blueprintCaption: '공통 상품 부모, 객실과 관광 세부 모델, 주문, 재고, 결제 흐름',
     heroMetrics: [{ id: 'customer-uat' }, { id: 'payment-scope' }]
   },
   'hipass-b2b-platform': {
@@ -71,12 +71,12 @@ const FEATURE_DISPLAYS: Readonly<Record<string, FeatureDisplay>> = {
     shortTitle: '화훼 도소매 B2B 주문 플랫폼',
     shortTeam: 'BE 단독',
     statusLabel: '신규 거래 운영 종료',
-    blueprintCaption: '온라인 주문·승인·배송·결제·정산 흐름',
+    blueprintCaption: '온라인 주문, 승인, 배송, 결제, 정산 흐름',
     heroMetrics: [{ id: 'monthly-orders' }, { id: 'monthly-payment-volume' }]
   },
   'integrated-sso-server': {
     label: '인증 서버',
-    shortTitle: '중앙 회원 관리·인증 서버',
+    shortTitle: '중앙 회원 관리와 인증 서버',
     shortTeam: 'BE 단독',
     statusLabel: '운영 중',
     blueprintCaption: '중앙 회원 인증과 서비스 로컬 검증',
@@ -84,10 +84,10 @@ const FEATURE_DISPLAYS: Readonly<Record<string, FeatureDisplay>> = {
   },
   'blackstone-belleforet-resort': {
     label: '리조트',
-    shortTitle: '리조트 웹사이트 리뉴얼·예약',
+    shortTitle: '리조트 웹사이트 리뉴얼과 예약',
     shortTeam: 'BE 단독',
     statusLabel: '운영 중',
-    blueprintCaption: '결제·예약 보상 흐름',
+    blueprintCaption: '결제와 예약 보상 흐름',
     heroMetrics: [{ id: 'reported-complaint-mismatches' }, { id: 'operating-observation-period' }]
   },
   'the-siena-golf-reservation': {
@@ -95,7 +95,7 @@ const FEATURE_DISPLAYS: Readonly<Record<string, FeatureDisplay>> = {
     shortTitle: '골프 예약 시스템 구축',
     shortTeam: 'FE/BE 단독',
     statusLabel: '운영 중',
-    blueprintCaption: '예약 요청·중복 방어·외부 장애 안내 흐름',
+    blueprintCaption: '예약 요청, 중복 방어, 외부 장애 안내 흐름',
     heroMetrics: [{ id: 'incident-log-scale' }, { id: 'initial-build-period' }]
   },
   'hanmaum-science-institute': {

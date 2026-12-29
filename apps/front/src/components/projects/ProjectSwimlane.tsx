@@ -76,11 +76,11 @@ function ArchifySwimlaneLegend({ title }: { title: string }) {
       <ul className='flex flex-wrap gap-x-5 gap-y-2 text-xs leading-5 text-muted-foreground'>
         <li data-swimlane-line-legend-item='normal' className='flex items-center gap-2'>
           <span aria-hidden='true' className='w-8 shrink-0 border-t-2 border-foreground' />
-          <span>일반 진행·검증 통과</span>
+          <span>일반 진행과 검증 통과</span>
         </li>
         <li data-swimlane-line-legend-item='exception' className='flex items-center gap-2'>
           <span aria-hidden='true' className='w-8 shrink-0 border-t-2 border-dashed border-destructive' />
-          <span>예외 발견·복구 및 재검증</span>
+          <span>예외 발견, 복구 및 재검증</span>
         </li>
       </ul>
     </aside>
@@ -160,7 +160,7 @@ export function SwimlaneDialogTranscript({ swimlane }: ProjectSwimlaneProps) {
               <p className='mt-1 flex flex-wrap items-center gap-2'>
                 {edge.kind === 'exception' ? (
                   <span className='rounded-full border border-destructive/40 px-2 py-0.5 text-xs font-medium text-destructive'>
-                    {edge.outcome === 'recover' ? '예외·복구 흐름' : '예외·중단 흐름'}
+                    {edge.outcome === 'recover' ? '예외와 복구 흐름' : '예외와 중단 흐름'}
                   </span>
                 ) : null}
                 <span className={edge.kind === 'exception' ? 'text-destructive' : 'text-muted-foreground'}>

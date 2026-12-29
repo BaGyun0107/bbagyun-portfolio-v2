@@ -23,7 +23,7 @@ const dataFlow: InsightDataFlowVisual = {
   nodes: [
     { id: 'state', label: 'DB PROCESSING', detail: '지급 판단 기준', role: 'state' },
     { id: 'payout', label: '지급 호출', detail: 'JSON 입력 사용', role: 'action' },
-    { id: 'success', label: '성공 완료', detail: 'DB 완료·JSON 제거', role: 'terminal' },
+    { id: 'success', label: '성공 완료', detail: 'DB 완료와 JSON 제거', role: 'terminal' },
     { id: 'failure', label: '실패 보존', detail: 'JSON 유지', role: 'terminal' }
   ],
   edges: [
@@ -115,13 +115,13 @@ describe('호텔 예약 플랫폼 코드 경계 visual', () => {
     expect(visual?.variant).toBe('data-flow');
     if (visual?.variant !== 'data-flow') return;
 
-    expect(visual.question).toBe('공통 동작, 값 차이, 화면·로직 차이는 각각 어디에 배치할 것인가?');
+    expect(visual.question).toBe('공통 동작, 값 차이, 화면과 로직 차이는 각각 어디에 배치할 것인가?');
     expect(visual.nodes.map(({ label }) => label)).toEqual(
       expect.arrayContaining(['변경 요구', '차이 분류', 'core', 'rsConfig', 'platform'])
     );
     expect(visual.edges.every(({ outcome }) => outcome === 'normal')).toBe(true);
     expect(visual.textAlternative).toMatch(
-      /공통 동작[^.]*core[^.]*값 차이[^.]*rsConfig[^.]*화면·로직 차이[^.]*platform/i
+      /공통 동작[^.]*core[^.]*값 차이[^.]*rsConfig[^.]*화면과 로직 차이[^.]*platform/i
     );
   });
 });
@@ -152,7 +152,7 @@ describe('행사 호텔 예약·결제 인사이트 visual 확대 RED 계약', (
     expect(visual?.variant).toBe('before-after');
     if (visual?.variant !== 'before-after') return;
 
-    expect(visual.question).toBe('당시 인증·권한 책임과 현재의 개선 판단은 요청 생명주기에서 어떻게 다른가?');
+    expect(visual.question).toBe('당시의 인증과 권한 책임은 현재의 개선 판단과 요청 생명주기에서 어떻게 다른가?');
     expect(visual.textAlternative).toMatch(/AdminAuthMiddleware[^.]*req\.user[^.]*AdminLevelGuard/);
     expect(visual.textAlternative).toMatch(/공개 경로[^.]*Global Auth Guard[^.]*Permission Guard/);
     expect(visual.panels[0].actors.map(({ label }) => label)).toEqual([
@@ -186,13 +186,13 @@ describe('행사 호텔 예약·결제 인사이트 visual 확대 RED 계약', (
       /A-domain\.com[^.]*\/bff[^.]*Next\.js reverse proxy[^.]*Cloudflare[^.]*NestJS API/
     );
     expect(visual.panels[0].actors.map(({ label }) => label)).toEqual([
-      'Browser · A-domain.com',
+      'Browser(A-domain.com)',
       'api.A-domain.com',
       'NestJS API'
     ]);
     expect(visual.panels[1].actors.map(({ label }) => label)).toEqual([
       'Browser',
-      'A-domain.com · /bff',
+      'A-domain.com의 /bff',
       'Cloudflare',
       'NestJS API'
     ]);

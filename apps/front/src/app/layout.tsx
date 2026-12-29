@@ -25,7 +25,7 @@ const SITE_DESCRIPTION = '구조를 설계하고 흐름을 만드는 개발자 �
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: SITE_TITLE, template: '%s — 박윤신' },
+  title: { default: SITE_TITLE, template: '%s | 박윤신' },
   description: SITE_DESCRIPTION,
   icons: {
     icon: '/BbaGyun_white_logo.png',

@@ -5,13 +5,13 @@ const ROUTES = [
     path: '/projects/hotel-reservation-platform',
     heading: '호텔 예약 시스템 플랫폼화 및 구조 고도화',
     visualSelector: '[data-swimlane-card]',
-    question: '모든 플랫폼의 공통 동작은 core, 값 차이는 rsConfig, 화면·로직 차이는 platform에 둡니다.'
+    question: '모든 플랫폼의 공통 동작은 core, 값 차이는 rsConfig, 화면과 로직 차이는 platform에 둡니다.'
   },
   {
     path: '/insights/config-driven-architecture-react',
-    heading: 'Config 이후의 경계: 멀티플랫폼 React를 core·rsConfig·platform으로 나눈 이유',
+    heading: 'Config 이후의 경계: 멀티플랫폼 React를 core, rsConfig, platform으로 나눈 이유',
     visualSelector: '[data-insight-visual-summary="data-flow"]',
-    question: '공통 동작, 값 차이, 화면·로직 차이는 각각 어디에 배치할 것인가?'
+    question: '공통 동작, 값 차이, 화면과 로직 차이는 각각 어디에 배치할 것인가?'
   },
   {
     path: '/insights/context-api-encapsulation-and-router-level-isolation',

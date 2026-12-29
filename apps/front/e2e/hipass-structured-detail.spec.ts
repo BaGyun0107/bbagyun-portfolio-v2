@@ -31,13 +31,13 @@ test.describe('하이패스 구조화 상세와 인사이트 시각 자료', () 
   test('세 route는 서로 다른 질문을 답하는 시각 자료를 하나씩 제공한다', async ({ page }) => {
     await page.goto(PROJECT_PATH);
     await expect(page.locator('[data-swimlane-card]')).toHaveCount(1);
-    await expect(page.getByRole('heading', { name: '주문·결제·보상 취소 흐름', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: '주문, 결제, 보상 취소 흐름', exact: true })).toBeVisible();
 
     await page.goto(SETTLEMENT_PATH);
     await expect(page.getByRole('heading', { name: SETTLEMENT_TITLE, exact: true })).toBeVisible();
     await expect(page.locator('[data-insight-visual-summary="data-flow"]')).toHaveCount(1);
     await expect(
-      page.getByText('지급 판단 상태와 재처리 입력은 어디에 있고 성공·실패 뒤 어떻게 바뀌는가?', {
+      page.getByText('지급 판단 상태와 재처리 입력은 어디에 있고 성공과 실패 뒤 어떻게 바뀌는가?', {
         exact: true
       })
     ).toBeVisible();

@@ -50,7 +50,7 @@ const TARGET_INSIGHTS = [
   },
   {
     slug: 'optimizing-770k-text-search-in-rdbms',
-    title: 'LIKE에서 FULLTEXT·토큰 검증까지: RDBMS 검색을 단계적으로 개선한 과정',
+    title: 'LIKE에서 FULLTEXT와 토큰 검증까지: RDBMS 검색을 단계적으로 개선한 과정',
     label: '프로젝트 사례형'
   },
   {
@@ -75,7 +75,7 @@ const TARGET_INSIGHTS = [
   },
   {
     slug: 'config-driven-architecture-react',
-    title: 'Config 이후의 경계: 멀티플랫폼 React를 core·rsConfig·platform으로 나눈 이유',
+    title: 'Config 이후의 경계: 멀티플랫폼 React를 core, rsConfig, platform으로 나눈 이유',
     label: '프로젝트 사례형'
   },
   {
@@ -144,7 +144,7 @@ const ROUND_TRIPS = [
   {
     sourcePath: '/projects/hanmaum-science-institute',
     insightPath: '/insights/optimizing-770k-text-search-in-rdbms',
-    insightTitle: 'LIKE에서 FULLTEXT·토큰 검증까지: RDBMS 검색을 단계적으로 개선한 과정',
+    insightTitle: 'LIKE에서 FULLTEXT와 토큰 검증까지: RDBMS 검색을 단계적으로 개선한 과정',
     sourceTitle: '법문검색 엔진 구축',
     label: '프로젝트 사례형'
   },
@@ -159,7 +159,7 @@ const ROUND_TRIPS = [
     sourcePath: '/projects/integrated-sso-server',
     insightPath: '/insights/sso-authentication-and-soft-fk',
     insightTitle: 'UUID Soft FK만으로는 부족했다: 분리된 회원 데이터의 조회 경계',
-    sourceTitle: '중앙 회원 관리·인증 서버 설계 및 구축',
+    sourceTitle: '중앙 회원 관리와 인증 서버 설계 및 구축',
     label: '프로젝트 사례형'
   },
   {
@@ -173,27 +173,27 @@ const ROUND_TRIPS = [
     sourcePath: '/projects/integrated-reservation-platform',
     insightPath: '/insights/nestjs-middleware-vs-guard-tradeoff',
     insightTitle: 'NestJS 인증은 Middleware와 Guard 중 하나를 고르는 문제가 아니었다',
-    sourceTitle: '행사 호텔 예약·결제 통합 플랫폼',
+    sourceTitle: '행사 호텔 예약과 결제 통합 플랫폼',
     label: '프로젝트 사례형'
   },
   {
     sourcePath: '/projects/integrated-reservation-platform',
     insightPath: '/insights/nextjs-nestjs-domain-separation-and-bff',
     insightTitle: '[Next.js x NestJS] 프론트엔드와 백엔드의 도메인 분리와 BFF 설계',
-    sourceTitle: '행사 호텔 예약·결제 통합 플랫폼',
+    sourceTitle: '행사 호텔 예약과 결제 통합 플랫폼',
     label: '프로젝트 사례형'
   },
   {
     sourcePath: '/projects/integrated-reservation-platform',
     insightPath: '/insights/https-and-plaintext-password-transmission',
     insightTitle: '구글과 네이버는 왜 비밀번호를 평문으로 보낼까? (개발자 도구의 착시와 HTTPS의 진실)',
-    sourceTitle: '행사 호텔 예약·결제 통합 플랫폼',
+    sourceTitle: '행사 호텔 예약과 결제 통합 플랫폼',
     label: '프로젝트 사례형'
   },
   {
     sourcePath: '/projects/hotel-reservation-platform',
     insightPath: '/insights/config-driven-architecture-react',
-    insightTitle: 'Config 이후의 경계: 멀티플랫폼 React를 core·rsConfig·platform으로 나눈 이유',
+    insightTitle: 'Config 이후의 경계: 멀티플랫폼 React를 core, rsConfig, platform으로 나눈 이유',
     sourceTitle: '호텔 예약 시스템 플랫폼화 및 구조 고도화',
     label: '프로젝트 사례형'
   },
@@ -215,7 +215,7 @@ const ROUND_TRIPS = [
     sourcePath: '/study/ai-dx-harness-starter-kit',
     insightPath: '/insights/vercel-team-plan-bypass-and-serverless-cost-analysis',
     insightTitle: 'Vercel Developer Seat 비용 조건과 Custom CI 배포 검증',
-    sourceTitle: 'DX 하네스 v1 PoC와 CI/CD·시크릿 인프라 검증',
+    sourceTitle: 'DX 하네스 v1 PoC와 CI/CD, 시크릿 인프라 검증',
     label: '기술 탐구형'
   }
 ] as const;
@@ -276,7 +276,7 @@ test.describe('포트폴리오 인사이트 편집 계약', () => {
     await expect(architecture).toBeVisible();
     await expect(architecture).toContainText('업무 DB 통신 로그');
     await expect(architecture).toContainText('변경 후');
-    await expect(architecture).toContainText('서버 시스템 로그에서 요청·응답 추적');
+    await expect(architecture).toContainText('서버 시스템 로그에서 요청과 응답 추적');
     await expect(article.getByText(/인증값과 개인정보를 마스킹/)).toBeVisible();
     await expect(article.getByText(/20건|파일 I\/O 약 95%|인메모리 버퍼링|비정상 대량 요청/)).toHaveCount(0);
 

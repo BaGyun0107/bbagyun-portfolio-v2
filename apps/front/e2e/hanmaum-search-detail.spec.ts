@@ -31,7 +31,7 @@ test.describe('한마음 법문검색 구조화 상세', () => {
 
     await expect(
       page.getByRole('heading', {
-        name: 'LIKE에서 FULLTEXT·토큰 검증까지: RDBMS 검색을 단계적으로 개선한 과정',
+        name: 'LIKE에서 FULLTEXT와 토큰 검증까지: RDBMS 검색을 단계적으로 개선한 과정',
         exact: true
       })
     ).toBeVisible();
@@ -52,12 +52,12 @@ test.describe('한마음 법문검색 구조화 상세', () => {
 
     await expect(hero.getByRole('heading', { level: 1, name: '법문검색 엔진 구축' })).toBeVisible();
     await expect(hero.locator('figure svg')).toBeVisible();
-    await expect(hero.getByText('약 1500ms → 약 400ms', { exact: true })).toBeVisible();
+    await expect(hero.getByText('약 1500ms에서 약 400ms로', { exact: true })).toBeVisible();
     await expect(hero.getByText('2023년 10월', { exact: true })).toBeVisible();
     await expect(hero.getByText('2023년 10월 · 최대 454페이지', { exact: true })).toBeVisible();
     await expect(hero.locator('figcaption')).toHaveText('후보군을 먼저 좁히고 좁힌 범위만 정밀 검증하는 2단계 검색');
     await expect(hero.locator('[data-project-facts]')).toContainText('운영 중');
-    await expect(hero.getByText('2023년 6월 – 10월', { exact: false })).toBeVisible();
+    await expect(hero.getByText('2023년 6월 ~ 10월', { exact: false })).toBeVisible();
   });
 
   test('공통 절을 정해진 순서로 보이고 목차로 이동하면 지금 읽는 절을 표시한다', async ({ page }) => {
@@ -76,8 +76,8 @@ test.describe('한마음 법문검색 구조화 상세', () => {
     const table = page.getByRole('table', { name: '지표와 근거' });
 
     await expect(table.locator('tbody tr')).toHaveCount(3);
-    await expect(table).toContainText('브라우저 네트워크 탭에 기록된 응답 시간 기준');
-    await expect(table).toContainText('데이터베이스 쿼리 실행 시간이 아니라');
+    await expect(table).toContainText('브라우저 네트워크 탭의 응답 시간입니다');
+    await expect(table).toContainText('DB 쿼리만 잰 시간이 아니라');
     await expect(table).toContainText('5분 이내');
   });
 
@@ -134,7 +134,7 @@ test.describe('한마음 법문검색 구조화 상세', () => {
   test('페이지가 자기 제목과 주소를 메타 정보에 넣는다', async ({ page }) => {
     await page.goto(HANMAUM_PATH);
 
-    await expect(page).toHaveTitle('법문검색 엔진 구축 — 박윤신');
+    await expect(page).toHaveTitle('법문검색 엔진 구축 | 박윤신');
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://bbagyun.com${HANMAUM_PATH}`);
   });
 

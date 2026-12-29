@@ -2,7 +2,7 @@
   "schema_version": 2,
   "diagram_type": "workflow",
   "meta": {
-    "title": "설계·개발·검증",
+    "title": "설계, 개발, 검증",
     "quality_profile": "showcase",
     "legend": {
       "mode": "hidden"
@@ -15,11 +15,11 @@
     },
     {
       "id": "agent",
-      "label": "AI 에이전트·계획·구현"
+      "label": "AI 에이전트, 계획, 구현"
     },
     {
       "id": "verification",
-      "label": "리뷰·검증"
+      "label": "리뷰와 검증"
     }
   ],
   "nodes": [
@@ -28,7 +28,7 @@
       "lane": "user",
       "col": 0,
       "type": "frontend",
-      "label": "요청·맥락 전달",
+      "label": "요청과 맥락 전달",
       "width": 140
     },
     {
@@ -44,7 +44,7 @@
       "lane": "agent",
       "col": 1,
       "type": "backend",
-      "label": "명세·계획",
+      "label": "명세와 계획",
       "width": 110
     },
     {
@@ -60,7 +60,7 @@
       "lane": "agent",
       "col": 3,
       "type": "backend",
-      "label": "테스트·구현",
+      "label": "테스트와 구현",
       "width": 120
     },
     {
@@ -68,7 +68,7 @@
       "lane": "verification",
       "col": 4,
       "type": "security",
-      "label": "리뷰·검증",
+      "label": "리뷰와 검증",
       "width": 120
     },
     {

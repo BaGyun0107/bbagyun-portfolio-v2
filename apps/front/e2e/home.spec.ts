@@ -37,7 +37,7 @@ test.describe('메인의 내용', () => {
     await expect(main.locator('[data-works-grid] > li')).toHaveCount(10);
     await expect(main.locator('.stage > li')).toHaveCount(8);
     await expect(main.locator('#insights h3')).toHaveText([
-      'Config 이후의 경계: 멀티플랫폼 React를 core·rsConfig·platform으로 나눈 이유',
+      'Config 이후의 경계: 멀티플랫폼 React를 core, rsConfig, platform으로 나눈 이유',
       'Props Drilling을 줄이기 위해 예약 Context의 생명주기를 라우터에 둔 이유',
       '정산 상태는 DB에, 재처리 입력은 JSON에 둔 이유',
       '공용 Room에서 화원별 User Room으로: 전달 범위와 전달 보장은 다르다',

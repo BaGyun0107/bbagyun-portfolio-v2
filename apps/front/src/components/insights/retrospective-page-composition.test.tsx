@@ -219,7 +219,7 @@ describe('회고 상세 페이지 조합', () => {
 
     expect(text).toContain('회고 연재 3 / 5');
     expect(text).toContain('합성 연재 도전기 3편');
-    expect(text).toContain('회고 대상 시기 2031년 4월 – 5월');
+    expect(text).toContain('회고 대상 시기 2031년 4월 ~ 5월');
     expect(text).toContain('쓴 날 2031년 6월 20일');
     expect(text).toContain('3분');
     expect(html).toMatch(/<a[^>]*aria-label="작업물: 합성 작업물 가"[^>]*href="\/projects\/fixture-project-a"/);

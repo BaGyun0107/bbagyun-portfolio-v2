@@ -122,7 +122,7 @@ export function ProjectDetailContent({
         <ProjectRetrospectives groups={retrospectives} />
         <DetailList
           items={[
-            { term: '기술', content: techStack.join(' · ') },
+            { term: '기술', content: techStack.join(', ') },
             {
               term: '관련 인사이트',
               content: relatedInsights.map(({ slug, title }) => (

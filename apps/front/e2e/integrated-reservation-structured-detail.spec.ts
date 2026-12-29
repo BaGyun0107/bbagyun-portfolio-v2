@@ -1,9 +1,9 @@
 import { expect, test, type FrameLocator, type Locator, type Page } from '@playwright/test';
 
 const PROJECT_PATH = '/projects/integrated-reservation-platform';
-const PROJECT_TITLE = '행사 호텔 예약·결제 통합 플랫폼';
+const PROJECT_TITLE = '행사 호텔 예약과 결제 통합 플랫폼';
 const PROJECT_STATUS = '정식 운영 전 보류';
-const WORKFLOW_TITLE = '고객사 UAT 예약·결제 흐름';
+const WORKFLOW_TITLE = '고객사 UAT 예약과 결제 흐름';
 const RELATIONSHIP_TITLE = 'Core Product 관계도';
 const WORKFLOW_ARTIFACT = '/diagrams/integrated-reservation-platform/uat-booking-payment-flow.html';
 const RELATIONSHIP_ARTIFACT = '/diagrams/integrated-reservation-platform/core-product-relationships.html';
@@ -13,7 +13,7 @@ const INSIGHTS = [
   {
     path: '/insights/nestjs-middleware-vs-guard-tradeoff',
     title: 'NestJS 인증은 Middleware와 Guard 중 하나를 고르는 문제가 아니었다',
-    visualTitle: '관리자 요청의 인증·권한 책임 비교'
+    visualTitle: '관리자 요청의 인증과 권한 책임 비교'
   },
   {
     path: '/insights/nextjs-nestjs-domain-separation-and-bff',
