@@ -85,21 +85,11 @@ test.describe('하이패스 구조화 상세와 인사이트 시각 자료', () 
           await expect(page.locator('[data-flow-steps]')).toBeVisible();
           return;
         }
-        await page.getByRole('button', { name: /크게 보기$/ }).click();
-
-        const visual = page.locator(`[data-insight-visual="${target.type}"]`);
+        const visual = page.locator(`[data-insight-visual-summary="${target.type}"]`);
         await expect(visual).toBeVisible();
+        await expect(page.getByRole('button', { name: /크게 보기/ })).toHaveCount(0);
         expect(await visual.evaluate((element) => element.scrollWidth - element.clientWidth)).toBeLessThanOrEqual(1);
-
-        if (target.type === 'data-flow') {
-          await expectNoPairwiseOverlap(visual.locator('[data-insight-node]'), `${target.path}: nodes`);
-          await expectNoPairwiseOverlap(visual.locator('[data-insight-edge]'), `${target.path}: edges`);
-        } else {
-          for (const panel of await visual.locator('[data-insight-panel]').all()) {
-            await expectNoPairwiseOverlap(panel.locator('[data-insight-actor]'), `${target.path}: actors`);
-            await expectNoPairwiseOverlap(panel.locator('[data-insight-connection]'), `${target.path}: connections`);
-          }
-        }
+        await expectNoPairwiseOverlap(visual.locator('ol > li, dl > div'), target.path);
       });
     }
   }

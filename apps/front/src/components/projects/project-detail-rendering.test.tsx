@@ -187,13 +187,13 @@ describe('작업물 상세 렌더링', () => {
     expect(html).not.toContain('연결된 인사이트가 없습니다.');
   });
 
-  it('reported 지표를 사용자 보고값으로 표시한다', () => {
+  it('지표에는 기준 시점만 적고 내부 분류 이름을 드러내지 않는다', () => {
     const html = renderToStaticMarkup(
       <ProjectDetailContent overview='개요' detail={detailFixture} relatedInsights={[]} />
     );
 
-    expect(html).toContain('사용자 보고값');
-    expect(html).not.toContain('운영 확인값');
+    expect(html).toContain('2026년 8월 20일 · ');
+    expect(html).not.toMatch(/사용자 보고값|측정값|추정값/);
   });
 
   it('시스템 흐름을 번호 목록으로 보이고 그림은 크게 보기에만 둔다', () => {
@@ -740,10 +740,8 @@ describe('작업물 상세 렌더링', () => {
       />
     );
 
-    expect(html).toContain('산정 범위');
-    expect(html).toContain('측정 범위');
-    expect(html).toContain('관찰 범위');
-    expect(html.match(/(?:산정|측정|관찰) 범위/g)).toHaveLength(3);
+    expect(html).toContain('향후 발생 가능성이 0이라는 뜻은 아닙니다.');
+    expect(html).not.toMatch(/(?:산정|측정|관찰) 범위/);
     expect(html).toContain('$151.84/월');
     expect(html).toContain('약 3분');
     expect(html).toContain('11개');

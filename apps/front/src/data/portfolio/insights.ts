@@ -867,7 +867,6 @@ Context는 성능을 자동으로 보장하지도 않습니다. 값의 구성과
     visual: {
       id: 'nestjs-auth-boundary-before-after',
       variant: 'before-after',
-      showActorRoleLabels: false,
       title: '관리자 요청의 인증·권한 책임 비교',
       question: '당시 인증·권한 책임과 현재의 개선 판단은 요청 생명주기에서 어떻게 다른가?',
       textAlternative:
@@ -993,7 +992,6 @@ Global Auth Guard 구조는 이 프로젝트에서 다시 구현하거나 운영
     visual: {
       id: 'nextjs-nestjs-origin-boundary-before-after',
       variant: 'before-after',
-      showActorRoleLabels: false,
       title: '브라우저 직접 호출과 reverse proxy 경계 비교',
       question: '브라우저 직접 호출에서 reverse proxy 경계로 바뀌며 쿠키와 Cloudflare 문제는 어떻게 분리됐는가?',
       textAlternative:

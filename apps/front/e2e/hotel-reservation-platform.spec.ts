@@ -102,28 +102,10 @@ test.describe('호텔 예약 플랫폼 작업물과 인사이트 시각 계약',
         await expectNoDocumentOverflow(page, `${fixture.path} @ ${width}px`);
 
         if (fixture.path.startsWith('/insights/')) {
-          await page.getByRole('button', { name: /크게 보기$/ }).click();
-          const visual = page.locator('[data-insight-visual]');
-          await expectVisibleItemsFit(
-            visual.locator('[data-insight-node], [data-insight-edge], [data-insight-actor], [data-insight-connection]'),
-            `${fixture.path} @ ${width}px`
-          );
-
-          if (fixture.visualSelector.includes('data-flow')) {
-            await expectNoPairwiseOverlap(visual.locator('[data-insight-node]'), `${fixture.path}: nodes @ ${width}px`);
-            await expectNoPairwiseOverlap(visual.locator('[data-insight-edge]'), `${fixture.path}: edges @ ${width}px`);
-          } else {
-            for (const panel of await visual.locator('[data-insight-panel]').all()) {
-              await expectNoPairwiseOverlap(
-                panel.locator('[data-insight-actor]'),
-                `${fixture.path}: actors @ ${width}px`
-              );
-              await expectNoPairwiseOverlap(
-                panel.locator('[data-insight-connection]'),
-                `${fixture.path}: connections @ ${width}px`
-              );
-            }
-          }
+          const items = page.locator('[data-insight-visual-summary]').locator('ol > li, dl > div');
+          await expect(page.getByRole('button', { name: /크게 보기/ })).toHaveCount(0);
+          await expectVisibleItemsFit(items, `${fixture.path} @ ${width}px`);
+          await expectNoPairwiseOverlap(items, `${fixture.path} @ ${width}px`);
         }
       }
     });

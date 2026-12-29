@@ -126,25 +126,11 @@ const expectArchifyReady = async (
 };
 
 const expectInsightVisual = async (page: Page, title: string, width: number) => {
-  const trigger = page.getByRole('button', { name: `${title} 크게 보기`, exact: true });
-  await expect(page.locator('[data-insight-visual-summary="before-after"]')).toHaveCount(1);
-
-  await trigger.click();
-  const dialog = page.getByRole('dialog');
-  await expect(dialog).toBeVisible();
-  await expect(dialog.getByRole('heading', { name: title, exact: true })).toBeVisible();
-  const dialogVisual = dialog.locator('[data-insight-visual="before-after"]');
-  await expect(dialogVisual).toHaveCount(1);
-  await expectVisibleItemsFit(
-    dialogVisual.locator('[data-insight-actor], [data-insight-connection]'),
-    `${title} @ ${width}px dialog`
-  );
-  await expectDialogContained(page, dialog, `${title} @ ${width}px dialog`);
-  await expectNoDocumentOverflow(page, `${title} @ ${width}px dialog document`);
-
-  await page.keyboard.press('Escape');
-  await expect(dialog).toBeHidden();
-  await expect(trigger).toBeFocused();
+  const visual = page.locator('[data-insight-visual-summary="before-after"]');
+  await expect(visual).toHaveCount(1);
+  await expect(visual.getByRole('heading', { name: title, exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: /크게 보기/ })).toHaveCount(0);
+  await expectVisibleItemsFit(visual.locator('dl > div'), `${title} @ ${width}px`);
 };
 
 test.describe('행사 호텔 예약·결제 통합 플랫폼 구조화 상세', () => {
@@ -195,7 +181,7 @@ test.describe('행사 호텔 예약·결제 통합 플랫폼 구조화 상세', 
   });
 
   for (const width of [320, 768, 1024, 1440]) {
-    test(`${width}px에서 작업물 두 visual과 인사이트 두 visual의 크게 보기가 잘리지 않는다`, async ({ page }) => {
+    test(`${width}px에서 작업물 두 그림의 크게 보기와 인사이트 두 비교가 잘리지 않는다`, async ({ page }) => {
       test.setTimeout(90_000);
       await page.setViewportSize({ width, height: 900 });
       await page.goto(PROJECT_PATH);
