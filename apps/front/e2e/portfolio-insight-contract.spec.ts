@@ -306,7 +306,7 @@ test.describe('포트폴리오 인사이트 편집 계약', () => {
     await expect(article.getByText(/정확한 원인은 끝까지 규명하지 못/)).toBeVisible();
     await expect(article.getByText(/별도의 테스트 프로젝트와 서버/)).toBeVisible();
     await expect(article.getByText(/기존에 실행 중이던 테스트 서비스/)).toBeVisible();
-    await expect(article.getByText(/시스템 전수 집계나 장애율 통계/)).toBeVisible();
+    await expect(article.getByText(/전체를 조사한 통계가 아니라/)).toBeVisible();
     await expect(article.getByText(/데이터베이스와 백업 파일이 함께 삭제/)).toBeVisible();
 
     const architecture = article.locator('pre').filter({ hasText: '도입 전' });

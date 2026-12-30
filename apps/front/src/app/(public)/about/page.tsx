@@ -30,7 +30,7 @@ const CAREER_ITEMS: { text: string; link?: { href: string; label: string } }[] =
     text: 'NestJS 기반 SSO 통합 인증 서버 단독 설계와 구축, 초기 서비스 연동까지 적용',
     link: { href: '/projects/integrated-sso-server', label: '중앙 회원 관리와 인증 서버' }
   },
-  { text: 'PG 연동(토스, 나이스페이) 결제와 정산 시스템 설계, 운영 중 확인된 결제와 정산 데이터 불일치 0건' },
+  { text: 'PG 연동(토스, 나이스페이) 결제와 정산 시스템 설계' },
   {
     text: 'MySQL FULLTEXT 기반 검색 최적화로 응답 시간 1500ms에서 400ms로 개선, 외부 API 통신 로그를 업무 DB에서 시스템 로그로 분리',
     link: { href: '/projects/hanmaum-science-institute', label: '법문검색 엔진' }

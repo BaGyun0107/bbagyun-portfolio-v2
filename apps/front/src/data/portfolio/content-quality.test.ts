@@ -1386,7 +1386,7 @@ describe('feature 007 연결 콘텐츠 사실 계약 RED', () => {
     expect(text).toMatch(/GitHub Actions[^.\n]*시크릿 조회 단계[^.\n]*실패/);
     expect(text).toMatch(/기존에 실행 중이던 테스트 서비스[^.\n]*정상적으로 동작/);
     expect(text).toMatch(/2026년 8월 현재까지[^.\n]*동일 유형 문제[^.\n]*다시 발견하지 못/);
-    expect(text).toMatch(/시스템 전수 집계나 장애율 통계[^.\n]*아닙니다/);
+    expect(text).toMatch(/전체를 조사한 통계가 아니라/);
     expect(text).toMatch(/백업 파일[^.\n]*같은 인스턴스 서버/);
     expect(text).toMatch(/데이터베이스와 백업 파일[^.\n]*함께 삭제[^.\n]*복구할 방법[^.\n]*없/);
     expect(text).toMatch(/Self-Hosted 선택은 유지/);
@@ -1654,6 +1654,6 @@ describe('사람이 쓴 글로 읽히는 공개 문장', () => {
   });
 
   it.each(records)('$slug는 자료를 모을 때 쓰던 분류 이름을 드러내지 않는다', ({ text }) => {
-    expect(text.match(/.{0,20}(?:사용자 보고|보고값|인터뷰 확인|사용자 인터뷰).{0,20}/g) ?? []).toEqual([]);
+    expect(text.match(/.{0,20}(?:사용자 보고|보고값|인터뷰 확인|사용자 인터뷰|전수 집계).{0,20}/g) ?? []).toEqual([]);
   });
 });
