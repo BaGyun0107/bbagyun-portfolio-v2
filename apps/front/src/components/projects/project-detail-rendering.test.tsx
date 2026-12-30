@@ -192,7 +192,7 @@ describe('작업물 상세 렌더링', () => {
       <ProjectDetailContent overview='개요' detail={detailFixture} relatedInsights={[]} />
     );
 
-    expect(html).toContain('2026년 8월 20일 · ');
+    expect(html).toContain('(2026년 8월 20일)');
     expect(html).not.toMatch(/사용자 보고값|측정값|추정값/);
   });
 
@@ -928,7 +928,7 @@ describe('행사 호텔 예약·결제 통합 플랫폼 상세 렌더링 RED 계
     const page = await FeatureDetailPage({ params: Promise.resolve({ slug }) });
     const facts = renderToStaticMarkup(page).match(/<p data-project-facts[^>]*>([^<]*)<\/p>/)?.[1] ?? '';
 
-    expect(facts.endsWith(` · ${status}`)).toBe(true);
+    expect(facts.endsWith(` / ${status}`)).toBe(true);
     expect(facts).toContain('년');
   });
 

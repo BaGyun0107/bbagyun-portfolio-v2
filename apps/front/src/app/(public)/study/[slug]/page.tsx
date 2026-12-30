@@ -48,7 +48,7 @@ export default async function StudyDetailPage({ params }: StudyDetailPageProps) 
         <PageHeader
           title={study.title}
           lead={study.description}
-          meta={[study.period && formatKoreanPeriod(study.period), study.category].filter(Boolean).join(' · ')}
+          meta={[study.period && formatKoreanPeriod(study.period), study.category].filter(Boolean).join(' / ')}
           className='pb-0 tablet:pb-0'
         />
         <ReadingLayout

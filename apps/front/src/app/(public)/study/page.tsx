@@ -17,7 +17,8 @@ const toStudyRecord = ({ slug, title, description, techStack, period = '' }: Stu
     href: `/study/${slug}`,
     title,
     description,
-    details: [...techStack, ...(detail ? [detail] : [])],
+    tags: techStack,
+    details: detail ? [detail] : [],
     month: formatKoreanPeriod(month ?? '')
   };
 };

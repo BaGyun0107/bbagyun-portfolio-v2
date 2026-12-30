@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils';
 interface NextCardProps {
   /** section의 이름. 예: `다음 작업` */
   label: string;
-  /** 이름 옆에 붙는 위치나 시기 */
+  /** 이름 옆에 붙는 위치와 시기. 예: `(2/10)` */
   meta: string;
   href: string;
   title: string;
@@ -27,7 +27,7 @@ export function NextCard({ label, meta, href, title, description, art }: NextCar
       >
         <span className='grid max-w-[720px] gap-2.5'>
           <span className='text-[13px] leading-normal text-muted-foreground'>
-            {label} · {meta}
+            {label} {meta}
           </span>
           <span className='text-balance text-[clamp(1.5rem,2.4vw,2rem)] font-bold leading-[1.3] tracking-[-0.025em] group-hover:text-link'>
             {title}

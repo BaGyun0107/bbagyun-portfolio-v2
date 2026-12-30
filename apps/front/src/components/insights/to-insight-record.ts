@@ -21,7 +21,8 @@ export const toInsightRecord = (insight: InsightDto): MonthlyRecord => {
     href: `/insights/${insight.slug}`,
     title: insight.title,
     description: insight.excerpt,
-    details: [...insight.tags, formatReadTime(insight.readTime), ...(kindLabel ? [kindLabel] : [])],
+    tags: insight.tags,
+    details: [formatReadTime(insight.readTime), ...(kindLabel ? [kindLabel] : [])],
     month: formatKoreanMonth(date),
     day: { label: `${date.getUTCDate()}일`, dateTime: date.toISOString().slice(0, 10) }
   };

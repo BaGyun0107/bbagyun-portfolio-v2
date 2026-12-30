@@ -60,7 +60,7 @@ export function HomeWorks() {
                   </span>
                   <span className='text-xs leading-normal text-muted-foreground tablet:text-[13px]'>
                     {period ? <span className='max-tablet:block'>{formatKoreanPeriod(period)}</span> : null}
-                    <span className='max-tablet:hidden'> · </span>
+                    <span className='max-tablet:hidden'> / </span>
                     <span className='max-tablet:block'>{display?.shortTeam ?? team}</span>
                   </span>
                 </span>

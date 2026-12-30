@@ -54,7 +54,7 @@ test.describe('한마음 법문검색 구조화 상세', () => {
     await expect(hero.locator('figure svg')).toBeVisible();
     await expect(hero.getByText('약 1500ms에서 약 400ms로', { exact: true })).toBeVisible();
     await expect(hero.getByText('2023년 10월', { exact: true })).toBeVisible();
-    await expect(hero.getByText('2023년 10월 · 최대 454페이지', { exact: true })).toBeVisible();
+    await expect(hero.getByText('2023년 10월, 최대 454페이지', { exact: true })).toBeVisible();
     await expect(hero.locator('figcaption')).toHaveText('후보군을 먼저 좁히고 좁힌 범위만 정밀 검증하는 2단계 검색');
     await expect(hero.locator('[data-project-facts]')).toContainText('운영 중');
     await expect(hero.getByText('2023년 6월 ~ 10월', { exact: false })).toBeVisible();

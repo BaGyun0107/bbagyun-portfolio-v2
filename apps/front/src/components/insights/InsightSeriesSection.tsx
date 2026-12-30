@@ -14,7 +14,7 @@ interface FeatureRange {
   end: number;
 }
 
-/** 이어지는 편을 작업물별로 묶는다. 예: `pickEat 1~5편 · 다시장 6~11편` */
+/** 이어지는 편을 작업물별로 묶는다. 예: `pickEat 1~5편, 다시장 6~11편` */
 const getFeatureRanges = (episodes: RetrospectiveEpisodeSummary[]): FeatureRange[] =>
   episodes.reduce<FeatureRange[]>((ranges, { feature, episode }) => {
     const last = ranges.at(-1);
@@ -63,7 +63,7 @@ export function InsightSeriesSection({ series }: InsightSeriesSectionProps) {
                   </span>
                   <span className='text-[13px] text-muted-foreground'>
                     <span className='sr-only'>회고 대상 시기 </span>
-                    {[formatKoreanPeriod(periodLabel), getFeatureLabel(feature), readTimeLabel].join(' · ')}
+                    {[formatKoreanPeriod(periodLabel), getFeatureLabel(feature), readTimeLabel].join(' / ')}
                   </span>
                 </span>
               </Link>
@@ -73,7 +73,7 @@ export function InsightSeriesSection({ series }: InsightSeriesSectionProps) {
         <p className='mt-4 text-[13px] text-muted-foreground'>
           {getFeatureRanges(series.episodes).map(({ feature, start, end }, index) => (
             <span key={`${feature.slug}-${start}`}>
-              {index > 0 ? ' · ' : null}
+              {index > 0 ? ', ' : null}
               <Link
                 href={`/projects/${feature.slug}`}
                 className='text-foreground underline underline-offset-3 hover:text-link'

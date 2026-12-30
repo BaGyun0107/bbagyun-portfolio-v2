@@ -1527,7 +1527,7 @@ describe('Feature 015 Archify source·artifact·fallback 패리티', () => {
         'product-rooms',
         '1 → 0..1',
         '공통 상품이 객실 세부 모델을 선택적으로 가집니다.',
-        '1 → 0..1 · 객실 세부'
+        '1 → 0..1, 객실 세부'
       ],
       [
         'products-tours',
@@ -1535,7 +1535,7 @@ describe('Feature 015 Archify source·artifact·fallback 패리티', () => {
         'product-tours',
         '1 → 0..1',
         '공통 상품이 관광 세부 모델을 선택적으로 가집니다.',
-        '1 → 0..1 · 관광 세부'
+        '1 → 0..1, 관광 세부'
       ],
       [
         'products-orders',
@@ -1543,7 +1543,7 @@ describe('Feature 015 Archify source·artifact·fallback 패리티', () => {
         'purchase-order-items',
         '1 → N',
         '여러 주문 항목이 공통 productId로 상품을 참조합니다.',
-        '1 → N · productId 참조'
+        '1 → N, productId 참조'
       ],
       [
         'rooms-options',
@@ -1551,7 +1551,7 @@ describe('Feature 015 Archify source·artifact·fallback 패리티', () => {
         'product-room-options',
         '1 → N',
         '객실 상품이 여러 객실 옵션을 가집니다.',
-        '1 → N · 객실 옵션'
+        '1 → N, 객실 옵션'
       ],
       [
         'rooms-stocks',
@@ -1559,7 +1559,7 @@ describe('Feature 015 Archify source·artifact·fallback 패리티', () => {
         'product-room-stocks',
         '1 → N',
         '날짜별 객실 재고가 객실 상품을 직접 참조합니다.',
-        '1 → N · 객실 직접 참조'
+        '1 → N, 객실 직접 참조'
       ],
       [
         'options-stocks',
@@ -1567,7 +1567,7 @@ describe('Feature 015 Archify source·artifact·fallback 패리티', () => {
         'product-room-stocks',
         '1 → N',
         '날짜별 객실 재고가 객실 옵션을 직접 참조합니다.',
-        '1 → N · 옵션 직접 참조'
+        '1 → N, 옵션 직접 참조'
       ]
     ];
     const artifactEntities = [...artifactSvg.matchAll(/<g\b(?=[^>]*data-node-id=")[^>]*>/g)].map(([tag]) => [
@@ -3966,10 +3966,10 @@ describe('호텔 예약 플랫폼 구조화 상세 데이터', () => {
       '47fab6ef15585551bd12acca2586271a32d5b93326c54dbb1200d78bad34c173'
     );
     expect(createHash('sha256').update(artifactBuffer).digest('hex')).toBe(
-      'c76df1236ef12d5470d016763e390ea4a7d8a75446243141da034785fdb4e71a'
+      'ee2f686a980d3eb47f1e321844de9195b85f8a24645797d8619b74b24d7ac232'
     );
     expect(statSync(sourcePath).size).toBe(4_365);
-    expect(statSync(artifactPath).size).toBe(714_581);
+    expect(statSync(artifactPath).size).toBe(714_541);
     expect(source.nodes).toHaveLength(10);
     expect(source.edges).toHaveLength(12);
     expect(source.edges).toContainEqual(

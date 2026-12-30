@@ -46,7 +46,8 @@ export function ProjectEvidenceTable({ highlights }: ProjectEvidenceTableProps) 
               {formatKoreanPeriod(metric.value)}
             </td>
             <td role='cell' className='block py-0.5 text-muted-foreground tablet:table-cell tablet:py-3.5'>
-              {formatKoreanPeriod(metric.asOf)} · {formatKoreanPeriod(metric.evidence)}
+              {formatKoreanPeriod(metric.evidence)}{' '}
+              <span className='whitespace-nowrap'>({formatKoreanPeriod(metric.asOf)})</span>
               {metric.caveat ? <span className='mt-1.5 block'>{formatKoreanPeriod(metric.caveat)}</span> : null}
             </td>
           </tr>

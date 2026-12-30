@@ -48,6 +48,8 @@ test('모든 공개 주소가 열리고 자기 제목과 설명을 가진다', a
     expect(html.match(/<h1/g), path).toHaveLength(1);
     // 본문이 뒤늦게 채워지는 조각으로 오면 스크립트가 돌기 전에는 보이지 않는다. 요청할 때 만드는 태그만 예외다.
     if (!path.startsWith('/insights/tags')) expect(html, path).not.toMatch(/hidden="" id="S:/);
+    // 직접 치기 어려운 가운뎃점은 본문, 정보 줄, 읽어 주는 이름 어디에도 쓰지 않는다.
+    expect(html.replace(/<script[\s\S]*?<\/script>/g, '').match(/.{0,30}·.{0,30}/g) ?? [], path).toEqual([]);
     if (path.includes('?')) continue;
 
     const title = html.match(/<title>([^<]+)<\/title>/)?.[1] ?? '';
@@ -173,6 +175,15 @@ test('본문과 목록 끝의 글 링크가 링크 색이나 밑줄로 구분된
     });
     expect(plain, path).toEqual([]);
   }
+});
+
+test('인사이트 목록의 태그는 쉼표로 잇고 읽는 시간 앞에서 빗금으로 나눈다', async ({ page }) => {
+  await page.goto('/insights');
+  await expect(
+    page.getByRole('listitem').filter({ hasText: 'Bastion 구조로 발전시킨 기록입니다' }).first()
+  ).toContainText(
+    'DevOps, Security, Cloudflare Tunnel, Zero Trust, GitHub Actions, Troubleshooting / 10분, 프로젝트 사례형'
+  );
 });
 
 test('소개와 인사이트의 프로필 사진이 실제로 그려진다', async ({ page }) => {

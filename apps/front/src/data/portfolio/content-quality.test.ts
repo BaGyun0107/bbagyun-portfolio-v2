@@ -302,7 +302,7 @@ describe('행사 호텔 예약·결제 통합 플랫폼 공개 콘텐츠 RED 계
     expect(target, '승인된 카드 메타와 legacy 본문 제거 계약이 필요합니다.').toMatchObject({
       title: '행사 호텔 예약과 결제 통합 플랫폼',
       period: '2025.12 ~ 2026.03',
-      team: 'FE 3명 / BE 1명 (본인) / PM과 PL 겸임',
+      team: 'FE 3명, BE 1명 (본인), PM과 PL 겸임',
       status: 'On Hold',
       content: undefined
     });
@@ -697,7 +697,7 @@ describe('호텔 예약 플랫폼 구조화 콘텐츠 계약', () => {
 
     expect(target?.content).toBeUndefined();
     expect(target?.status).toBe('Production');
-    expect(target?.team).toBe('FE 2명 (본인 포함) / BE 1명');
+    expect(target?.team).toBe('FE 2명 (본인 포함), BE 1명');
     expect(meta).toMatch(/2024\.11[^\n]*2025\.10/);
     expect(meta).toMatch(/2026\.06[^\n]*2026\.08/);
     expect(meta).toMatch(/5개[^.\n]*운영|운영[^.\n]*5개/);
