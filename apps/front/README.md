@@ -40,16 +40,24 @@ src/
 ├── data/
 │   └── portfolio/          # 콘텐츠 데이터 소스 (DB 대체)
 │       ├── features.ts     # 작업물(프로젝트) 데이터
-│       ├── insights.ts     # 인사이트 글 데이터
+│       ├── feature-details/  # 작업물 상세 본문
+│       ├── insights.ts     # 기술 글 데이터
+│       ├── retrospectives.ts  # 회고 연재 데이터
 │       ├── studies.ts      # 학습 기록 데이터
 │       ├── index.ts        # 조회 함수(getAllFeatures, getInsightBySlug 등)
 │       └── types/          # DTO 타입 (feature/insight/study)
 │
 ├── components/
-│   ├── layout/             # 레이아웃
-│   ├── common/             # 공통 컴포넌트
+│   ├── home/               # 메인의 장면과 구역
+│   ├── projects/           # 작업물 상세
+│   ├── insights/           # 기술 글과 회고
+│   ├── reading/            # 목차와 본문 틀
+│   ├── illustrations/      # 설계도와 사물 그림
+│   ├── layout/             # 머리말, 꼬리말, 공통 틀
 │   └── ui/                 # shadcn/ui 기반 원자 컴포넌트
 │
+├── assets/                 # 그림 원본(SVG)
+├── styles/                 # 색과 서체 토큰, 본문, 메인 스타일
 └── lib/                    # 공유 유틸리티
 ```
 
@@ -84,6 +92,7 @@ pnpm dev
 | `pnpm build` | 프로덕션 빌드              |
 | `pnpm start` | 빌드 결과 실행             |
 | `pnpm lint`  | ESLint 검사                |
+| `pnpm test`  | 단위 테스트 (Vitest)       |
 
 ---
 
