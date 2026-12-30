@@ -54,9 +54,9 @@ const eslintConfig = [
   },
 
   // 4. 원본 크기를 알 수 없거나 onError 폴백이 필요해 next/image를 쓸 수 없는 지점.
-  // alt는 두 파일 모두 실제로 전달하지만, spread 너머는 규칙이 추적하지 못한다.
+  // alt는 실제로 전달하지만, spread 너머는 규칙이 추적하지 못한다.
   {
-    files: ['src/components/ui/MarkdownViewer.tsx', 'src/components/figma/ImageWithFallback.tsx'],
+    files: ['src/components/ui/MarkdownViewer.tsx'],
     rules: {
       '@next/next/no-img-element': 'off',
       'jsx-a11y/alt-text': 'off'
