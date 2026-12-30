@@ -7,7 +7,9 @@ export interface MonthlyRecord {
   href: string;
   title: string;
   description: string;
-  /** 제목 아래 한 줄. 태그, 읽는 시간, 유형처럼 짧은 정보 */
+  /** 제목 아래 한 줄에서 쉼표로 잇는 태그나 기술 이름 */
+  tags: string[];
+  /** 태그 뒤에 이어 붙이는 읽는 시간, 유형 같은 짧은 정보 */
   details: string[];
   /** 묶음 제목. 예: `2026년 9월` */
   month: string;
@@ -37,7 +39,7 @@ export function MonthlyRecordList({ records }: MonthlyRecordListProps) {
         <div key={month} className='grid gap-5 border-t pt-7 tablet:grid-cols-[120px_minmax(0,1fr)] tablet:gap-8'>
           <h2 className='text-[15px] font-semibold leading-normal'>{month}</h2>
           <ol className='grid gap-9'>
-            {items.map(({ href, title, description, details, day }) => (
+            {items.map(({ href, title, description, tags, details, day }) => (
               <li key={href} className='min-w-0'>
                 <Link
                   href={href}
@@ -61,12 +63,18 @@ export function MonthlyRecordList({ records }: MonthlyRecordListProps) {
                       className='text-[15px] leading-[1.75] text-muted-foreground'
                     />
                     <span className='text-xs leading-[1.7] text-muted-foreground'>
+                      {tags.map((tag, index) => (
+                        <span key={tag}>
+                          <span className={cn('whitespace-nowrap', !HANGUL_PATTERN.test(tag) && 'font-mono')}>
+                            {tag}
+                            {index < tags.length - 1 ? ',' : null}
+                          </span>{' '}
+                        </span>
+                      ))}
                       {details.map((detail, index) => (
                         <span key={detail}>
-                          {index > 0 ? ' · ' : null}
-                          <span className={cn('whitespace-nowrap', !HANGUL_PATTERN.test(detail) && 'font-mono')}>
-                            {detail}
-                          </span>
+                          {tags.length + index > 0 ? '· ' : null}
+                          <span className='whitespace-nowrap'>{detail}</span>{' '}
                         </span>
                       ))}
                     </span>
