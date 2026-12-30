@@ -5,7 +5,6 @@ import './globals.css';
 import { ThemeProvider } from 'next-themes';
 
 import { ThemeColorSync } from '@/components/layout/ThemeColorSync';
-import { Toaster } from '@/components/ui/sonner';
 import { SITE_URL } from '@/lib/site';
 
 const plexSansKr = IBM_Plex_Sans_KR({
@@ -64,7 +63,6 @@ export default function RootLayout({
         <ThemeProvider attribute={['class', 'data-theme']} defaultTheme='system' enableSystem disableTransitionOnChange>
           <ThemeColorSync />
           {children}
-          <Toaster position='bottom-right' richColors />
         </ThemeProvider>
       </body>
     </html>
