@@ -82,7 +82,7 @@ export default async function FeatureDetailPage({ params }: FeatureDetailPagePro
       {navigation ? (
         <NextCard
           label='다음 작업'
-          meta={`${(navigation.position % navigation.total) + 1} / ${navigation.total}`}
+          meta={`(${(navigation.position % navigation.total) + 1}/${navigation.total})`}
           href={`/projects/${navigation.next.slug}`}
           title={navigation.next.title}
           description={navigation.next.description}

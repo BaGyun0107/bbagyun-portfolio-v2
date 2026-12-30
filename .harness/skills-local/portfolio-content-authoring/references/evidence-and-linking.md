@@ -78,11 +78,15 @@ and the evidence matrix, and never print its name in public copy.
   record how the agent verified something.
 - Use punctuation people type: join two words with "와/과", three or more with
   commas, write periods with "~", and avoid `·`, `—`, and `→` inside sentences,
-  titles, and labels. Text diagrams in code blocks may keep arrows, and the UI
-  may keep a spaced `·` between metadata such as a date and a reading time.
+  titles, and labels. Text diagrams in code blocks may keep arrows.
+- Never use `·` anywhere on a public page, including UI metadata, accessible
+  names, and diagram images. Separate groups of metadata with a spaced slash
+  (`2026년 9월 9일 / 6분`) and items inside one group with commas, so do not put
+  a spaced slash inside a data value such as a team or period.
 
-Owner decision, 2026-12-29. `content-quality.test.ts` enforces the punctuation
-and class-name rules.
+Owner decisions, 2026-12-29 and 2026-12-30. `content-quality.test.ts` enforces
+the punctuation and class-name rules in data, and `public-pages.spec.ts` rejects
+`·` on every rendered page.
 
 ## Unsupported-claim boundary
 

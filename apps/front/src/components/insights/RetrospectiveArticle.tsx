@@ -50,9 +50,9 @@ export function RetrospectiveArticle({ insight, context, episodes, prev, next }:
               <span className='inline-block'>
                 {series.title} {episode}편
               </span>{' '}
-              · <span className='inline-block'>회고 대상 시기 {formatKoreanPeriod(periodLabel)}</span> ·{' '}
-              <span className='inline-block'>쓴 날 {formatKoreanDate(insight.date)}</span> ·{' '}
-              <span className='inline-block'>{formatReadTime(insight.readTime)}</span> ·{' '}
+              / <span className='inline-block'>회고 대상 시기 {formatKoreanPeriod(periodLabel)}</span> /{' '}
+              <span className='inline-block'>쓴 날 {formatKoreanDate(insight.date)}</span> /{' '}
+              <span className='inline-block'>{formatReadTime(insight.readTime)}</span> /{' '}
               <span className='inline-block'>
                 작업물{' '}
                 <Link
@@ -74,7 +74,7 @@ export function RetrospectiveArticle({ insight, context, episodes, prev, next }:
       {next && nextEpisode ? (
         <NextCard
           label='다음 편'
-          meta={`${nextEpisode.episode} / ${episodeCount} · ${formatKoreanPeriod(nextEpisode.periodLabel)}`}
+          meta={`(${nextEpisode.episode}/${episodeCount}) / ${formatKoreanPeriod(nextEpisode.periodLabel)}`}
           href={`/insights/${next.slug}`}
           title={next.title}
           description={next.excerpt}

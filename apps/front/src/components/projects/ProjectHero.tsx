@@ -20,7 +20,7 @@ export function ProjectHero({ feature, highlights }: ProjectHeroProps) {
         id,
         label: metric.label,
         value: formatKoreanPeriod(value ?? metric.value),
-        note: [formatKoreanPeriod(metric.asOf), note].filter(Boolean).join(' · ')
+        note: [formatKoreanPeriod(metric.asOf), note].filter(Boolean).join(', ')
       }
     ];
   });
@@ -63,7 +63,7 @@ export function ProjectHero({ feature, highlights }: ProjectHeroProps) {
           </dl>
         ) : null}
         <p data-project-facts className='mt-7 text-[13px] leading-normal text-muted-foreground'>
-          {facts.join(' · ')}
+          {facts.join(' / ')}
         </p>
       </div>
 

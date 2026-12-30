@@ -62,8 +62,8 @@ describe('회고 연재 목록', () => {
     expect(items.map((item) => item.match(/href="([^"]+)"/)?.[1])).toEqual(
       [1, 2, 3, 4, 5].map((episode) => `/insights/fixture-retro-${episode}`)
     );
-    expect(textOf(items[0])).toBe('1편 합성 1편: 시작한 달 회고 대상 시기 2031년 1월 ~ 2월 · 합성 작업물 가 · 4분');
-    expect(textOf(items[3])).toContain('회고 대상 시기 2031년 6월 · 합성 작업물 나 · 6분');
+    expect(textOf(items[0])).toBe('1편 합성 1편: 시작한 달 회고 대상 시기 2031년 1월 ~ 2월 / 합성 작업물 가 / 4분');
+    expect(textOf(items[3])).toContain('회고 대상 시기 2031년 6월 / 합성 작업물 나 / 6분');
   });
 
   it('기간을 글자로만 보이고 그래프를 그리지 않는다', () => {
@@ -73,7 +73,7 @@ describe('회고 연재 목록', () => {
   it('작업물마다 이어지는 편의 범위와 링크를 보인다', () => {
     const legend = html.slice(html.lastIndexOf('</ol>'));
 
-    expect(textOf(legend)).toBe('합성 작업물 가 1~3편 · 합성 작업물 나 4~5편');
+    expect(textOf(legend)).toBe('합성 작업물 가 1~3편 , 합성 작업물 나 4~5편');
     expect(legend).toContain('href="/projects/fixture-project-a"');
     expect(legend).toContain('href="/projects/fixture-project-b"');
   });

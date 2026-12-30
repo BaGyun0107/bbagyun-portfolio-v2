@@ -89,7 +89,7 @@ export const REAL_FEATURES: SeedFeature[] = [
     overview:
       '모든 설계를 혼자 맡은 1인 백엔드 겸 프론트엔드 개발자로서 PHP와 React 공존 구조, 인증, 결제와 예약 보상 흐름, API Key 서버 프록시를 설계하고 구현하며 프로젝트 전반을 주도했습니다.',
     period: '2023.12 ~ 2024.10',
-    team: 'FE 3명 (본인 포함) / BE 1명 (본인)'
+    team: 'FE 3명 (본인 포함), BE 1명 (본인)'
   },
   {
     slug: 'integrated-sso-server',
@@ -119,7 +119,7 @@ export const REAL_FEATURES: SeedFeature[] = [
     overview:
       '백엔드 전반을 혼자 담당하고 프론트엔드 2인 개발에 참여해 거래 흐름과 기능 단위 구조를 구축했습니다. 신규 거래 운영은 2026년 6월 종료됐으며 현재는 관리자 조회와 기존 데이터 보존 상태를 유지합니다.',
     period: '2024.08 ~ 2025.08',
-    team: 'FE 2명 (본인 포함) / BE 1명 (본인)'
+    team: 'FE 2명 (본인 포함), BE 1명 (본인)'
   },
   {
     slug: 'hotel-reservation-platform',
@@ -133,8 +133,8 @@ export const REAL_FEATURES: SeedFeature[] = [
     status: 'Production',
     overview:
       'Config 중심의 1차 플랫폼 구조를 설계하고 주요 부분을 구현한 뒤, 호텔별 운영 브랜치의 편차를 줄이기 위해 core와 platform 경계를 다시 설계하고 주요 마이그레이션을 수행했습니다. 2026년 8월 기준 새 구조로 전환한 5개 플랫폼이 운영됐습니다.',
-    period: '2024.11 ~ 2025.10 / 2026.06 ~ 2026.08',
-    team: 'FE 2명 (본인 포함) / BE 1명'
+    period: '2024.11 ~ 2025.10, 2026.06 ~ 2026.08',
+    team: 'FE 2명 (본인 포함), BE 1명'
   },
   {
     slug: 'integrated-reservation-platform',
@@ -148,6 +148,6 @@ export const REAL_FEATURES: SeedFeature[] = [
     overview:
       '행사별 호텔 예약과 결제 운영을 위해 신규 구축한 시스템입니다. 고객사는 스테이징에서 핵심 객실 예약 흐름과 PG 테스트 결제를 UAT로 확인했으며, 정식 운영 전 고객사 측 사업 여건으로 개발이 보류됐습니다.',
     period: '2025.12 ~ 2026.03',
-    team: 'FE 3명 / BE 1명 (본인) / PM과 PL 겸임'
+    team: 'FE 3명, BE 1명 (본인), PM과 PL 겸임'
   }
 ];

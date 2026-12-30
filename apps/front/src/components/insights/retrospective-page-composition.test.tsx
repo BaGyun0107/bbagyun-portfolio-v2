@@ -233,7 +233,7 @@ describe('회고 상세 페이지 조합', () => {
     expect(navigation).toMatch(/aria-label="이전 편: 2편 [^"]+"[^>]*href="\/insights\/fixture-retro-2"/);
     expect(navigation).toMatch(/aria-label="다음 편: 4편 [^"]+"[^>]*href="\/insights\/fixture-retro-4"/);
     expect(count(navigation, 'aria-current="page"')).toBe(1);
-    expect(textOf(html)).toContain('다음 편 · 4 / 5 · 2031년 6월');
+    expect(textOf(html)).toContain('다음 편 (4/5) / 2031년 6월');
     expect(html).not.toMatch(/이전글|다음글/);
   });
 

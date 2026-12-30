@@ -38,7 +38,7 @@ export default function ProjectsPage() {
                   {title}
                 </span>
                 <span className='text-[13px] leading-normal text-muted-foreground'>
-                  {[period && formatKoreanPeriod(period), team].filter(Boolean).join(' · ')}
+                  {[period && formatKoreanPeriod(period), team].filter(Boolean).join(' / ')}
                 </span>
                 <InlineMarkdown
                   content={description}

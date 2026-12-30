@@ -59,7 +59,7 @@ export function HomeHero() {
           </HashLink>
         </div>
         <p className='mt-[18px] text-[13px] leading-normal text-muted-foreground'>
-          서울 · 코디웍스 2023년 4월부터 · 새로운 기회 탐색 중
+          서울 / 코디웍스 2023년 4월부터 / 새로운 기회 탐색 중
         </p>
       </div>
 

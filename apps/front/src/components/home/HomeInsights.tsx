@@ -15,7 +15,7 @@ const getInsightMeta = ({ date, readTime, featureSlug }: InsightDto): string => 
 
   return [formatKoreanDate(date), formatReadTime(readTime), feature && getFeatureLabel(feature)]
     .filter(Boolean)
-    .join(' · ');
+    .join(' / ');
 };
 
 export function HomeInsights() {

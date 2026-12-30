@@ -27,7 +27,7 @@ export function ProjectRetrospectives({ groups }: ProjectRetrospectivesProps) {
             {episodes.map(({ slug, title, episode, periodLabel }) => (
               <li key={slug} className='min-w-0'>
                 <Link href={`/insights/${slug}`} className={`${LINK_CLASS} [overflow-wrap:anywhere]`}>
-                  {episode}편 · {title}
+                  {episode}편: {title}
                 </Link>
                 <p className='text-[13px] text-muted-foreground'>회고 대상 시기 {formatKoreanPeriod(periodLabel)}</p>
               </li>

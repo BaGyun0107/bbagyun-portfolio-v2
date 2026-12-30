@@ -5033,16 +5033,16 @@
 
 
         <!-- Connection paths (before components for correct z-order) -->
-        <path data-edge-from="products" data-edge-to="product-rooms" data-edge-label="1 → 0..1 · 객실 세부" data-edge-key="0" data-edge-id="products-rooms" data-composition-points="425,110;352.5,110;352.5,286;280,286" d="M 425 110 L 360.5 110 Q 352.5 110 352.5 118 L 352.5 278 Q 352.5 286 344.5 286 L 280 286" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="products" data-edge-to="product-tours" data-edge-label="1 → 0..1 · 관광 세부" data-edge-key="1" data-edge-id="products-tours" data-composition-points="520,148;520,255" d="M 520 148 L 520 255" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="products" data-edge-to="purchase-order-items" data-edge-label="1 → N · productId 참조" data-edge-key="2" data-edge-id="products-orders" data-composition-points="615,110;687.5,110;687.5,293;760,293" d="M 615 110 L 679.5 110 Q 687.5 110 687.5 118 L 687.5 285 Q 687.5 293 695.5 293 L 760 293" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="product-rooms" data-edge-to="product-room-options" data-edge-label="1 → N · 객실 옵션" data-edge-key="3" data-edge-id="rooms-options" data-composition-points="185,331;185,355;206,355;206,444;190,444;190,468" d="M 185 331 L 185 347 Q 185 355 193 355 L 198 355 Q 206 355 206 363 L 206 436 Q 206 444 198 444 L 198 444 Q 190 444 190 452 L 190 468" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="product-rooms" data-edge-to="product-room-stocks" data-edge-label="1 → N · 객실 직접 참조" data-edge-key="4" data-edge-id="rooms-stocks" data-composition-points="280,300;390,300;390,506;500,506" d="M 280 300 L 382 300 Q 390 300 390 308 L 390 498 Q 390 506 398 506 L 500 506" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="product-room-options" data-edge-to="product-room-stocks" data-edge-label="1 → N · 옵션 직접 참조" data-edge-key="5" data-edge-id="options-stocks" data-composition-points="290,506;500,506" d="M 290 506 L 500 506" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="products" data-edge-to="product-rooms" data-edge-label="1 → 0..1, 객실 세부" data-edge-key="0" data-edge-id="products-rooms" data-composition-points="425,110;352.5,110;352.5,286;280,286" d="M 425 110 L 360.5 110 Q 352.5 110 352.5 118 L 352.5 278 Q 352.5 286 344.5 286 L 280 286" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="products" data-edge-to="product-tours" data-edge-label="1 → 0..1, 관광 세부" data-edge-key="1" data-edge-id="products-tours" data-composition-points="520,148;520,255" d="M 520 148 L 520 255" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="products" data-edge-to="purchase-order-items" data-edge-label="1 → N, productId 참조" data-edge-key="2" data-edge-id="products-orders" data-composition-points="615,110;687.5,110;687.5,293;760,293" d="M 615 110 L 679.5 110 Q 687.5 110 687.5 118 L 687.5 285 Q 687.5 293 695.5 293 L 760 293" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="product-rooms" data-edge-to="product-room-options" data-edge-label="1 → N, 객실 옵션" data-edge-key="3" data-edge-id="rooms-options" data-composition-points="185,331;185,355;206,355;206,444;190,444;190,468" d="M 185 331 L 185 347 Q 185 355 193 355 L 198 355 Q 206 355 206 363 L 206 436 Q 206 444 198 444 L 198 444 Q 190 444 190 452 L 190 468" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="product-rooms" data-edge-to="product-room-stocks" data-edge-label="1 → N, 객실 직접 참조" data-edge-key="4" data-edge-id="rooms-stocks" data-composition-points="280,300;390,300;390,506;500,506" d="M 280 300 L 382 300 Q 390 300 390 308 L 390 498 Q 390 506 398 506 L 500 506" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="product-room-options" data-edge-to="product-room-stocks" data-edge-label="1 → N, 옵션 직접 참조" data-edge-key="5" data-edge-id="options-stocks" data-composition-points="290,506;500,506" d="M 290 506 L 500 506" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
 
         <!-- Components -->
         <g id="node-products" data-node-id="products" data-node-label="Products" tabindex="0" role="button" aria-label="Focus Products, 객실과 관광 공통 상품 부모, Architecture component" aria-pressed="false" data-node-kind="database" data-node-sublabel="객실과 관광 공통 상품 부모" data-node-tag="parent" data-node-context="Architecture component">
-          <title>Products · 객실과 관광 공통 상품 부모 · Architecture component · parent</title>
+          <title>Products, 객실과 관광 공통 상품 부모, Architecture component, parent</title>
           <rect x="425" y="72" width="190" height="76" rx="6" class="c-mask"/>
           <rect x="425" y="72" width="190" height="76" rx="6" class="c-database" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(431 78) scale(0.6875)">
@@ -5055,7 +5055,7 @@
         </g>
 
         <g id="node-product-rooms" data-node-id="product-rooms" data-node-label="ProductRooms" tabindex="0" role="button" aria-label="Focus ProductRooms, 객실 상품 세부 모델, Architecture component" aria-pressed="false" data-node-kind="database" data-node-sublabel="객실 상품 세부 모델" data-node-tag="subtype" data-node-context="Architecture component">
-          <title>ProductRooms · 객실 상품 세부 모델 · Architecture component · subtype</title>
+          <title>ProductRooms, 객실 상품 세부 모델, Architecture component, subtype</title>
           <rect x="90" y="255" width="190" height="76" rx="6" class="c-mask"/>
           <rect x="90" y="255" width="190" height="76" rx="6" class="c-database" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(96 261) scale(0.6875)">
@@ -5068,7 +5068,7 @@
         </g>
 
         <g id="node-product-tours" data-node-id="product-tours" data-node-label="ProductTours" tabindex="0" role="button" aria-label="Focus ProductTours, 관광 상품 세부 모델, Architecture component" aria-pressed="false" data-node-kind="database" data-node-sublabel="관광 상품 세부 모델" data-node-tag="subtype" data-node-context="Architecture component">
-          <title>ProductTours · 관광 상품 세부 모델 · Architecture component · subtype</title>
+          <title>ProductTours, 관광 상품 세부 모델, Architecture component, subtype</title>
           <rect x="425" y="255" width="190" height="76" rx="6" class="c-mask"/>
           <rect x="425" y="255" width="190" height="76" rx="6" class="c-database" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(431 261) scale(0.6875)">
@@ -5081,7 +5081,7 @@
         </g>
 
         <g id="node-purchase-order-items" data-node-id="purchase-order-items" data-node-label="PurchaseOrderItems" tabindex="0" role="button" aria-label="Focus PurchaseOrderItems, 공통 productId 참조, Architecture component" aria-pressed="false" data-node-kind="database" data-node-sublabel="공통 productId 참조" data-node-tag="transaction" data-node-context="Architecture component">
-          <title>PurchaseOrderItems · 공통 productId 참조 · Architecture component · transaction</title>
+          <title>PurchaseOrderItems, 공통 productId 참조, Architecture component, transaction</title>
           <rect x="760" y="255" width="200" height="76" rx="6" class="c-mask"/>
           <rect x="760" y="255" width="200" height="76" rx="6" class="c-database" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(766 261) scale(0.6875)">
@@ -5094,7 +5094,7 @@
         </g>
 
         <g id="node-product-room-options" data-node-id="product-room-options" data-node-label="ProductRoomOptions" tabindex="0" role="button" aria-label="Focus ProductRoomOptions, 객실 선택 옵션, Architecture component" aria-pressed="false" data-node-kind="database" data-node-sublabel="객실 선택 옵션" data-node-tag="option" data-node-context="Architecture component">
-          <title>ProductRoomOptions · 객실 선택 옵션 · Architecture component · option</title>
+          <title>ProductRoomOptions, 객실 선택 옵션, Architecture component, option</title>
           <rect x="90" y="468" width="200" height="76" rx="6" class="c-mask"/>
           <rect x="90" y="468" width="200" height="76" rx="6" class="c-database" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(96 474) scale(0.6875)">
@@ -5107,7 +5107,7 @@
         </g>
 
         <g id="node-product-room-stocks" data-node-id="product-room-stocks" data-node-label="ProductRoomStocks" tabindex="0" role="button" aria-label="Focus ProductRoomStocks, 날짜별 객실 재고, Architecture component" aria-pressed="false" data-node-kind="database" data-node-sublabel="날짜별 객실 재고" data-node-tag="inventory" data-node-context="Architecture component">
-          <title>ProductRoomStocks · 날짜별 객실 재고 · Architecture component · inventory</title>
+          <title>ProductRoomStocks, 날짜별 객실 재고, Architecture component, inventory</title>
           <rect x="500" y="468" width="200" height="76" rx="6" class="c-mask"/>
           <rect x="500" y="468" width="200" height="76" rx="6" class="c-database" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(506 474) scale(0.6875)">
@@ -5120,29 +5120,29 @@
         </g>
 
         <!-- Connection labels -->
-        <g data-detail="context" data-edge-from="products" data-edge-to="product-rooms" data-edge-label="1 → 0..1 · 객실 세부" data-edge-key="0" data-edge-id="products-rooms">
+        <g data-detail="context" data-edge-from="products" data-edge-to="product-rooms" data-edge-label="1 → 0..1, 객실 세부" data-edge-key="0" data-edge-id="products-rooms">
           <rect x="299.5" y="178" width="106" height="14" rx="3" class="c-mask"/>
-          <text x="352.5" y="188" class="t-muted" font-size="8" text-anchor="middle">1 → 0..1 · 객실 세부</text>
+          <text x="352.5" y="188" class="t-muted" font-size="8" text-anchor="middle">1 → 0..1, 객실 세부</text>
         </g>
-        <g data-detail="context" data-edge-from="products" data-edge-to="product-tours" data-edge-label="1 → 0..1 · 관광 세부" data-edge-key="1" data-edge-id="products-tours">
+        <g data-detail="context" data-edge-from="products" data-edge-to="product-tours" data-edge-label="1 → 0..1, 관광 세부" data-edge-key="1" data-edge-id="products-tours">
           <rect x="467" y="152" width="106" height="14" rx="3" class="c-mask"/>
-          <text x="520" y="162" class="t-muted" font-size="8" text-anchor="middle">1 → 0..1 · 관광 세부</text>
+          <text x="520" y="162" class="t-muted" font-size="8" text-anchor="middle">1 → 0..1, 관광 세부</text>
         </g>
-        <g data-detail="context" data-edge-from="products" data-edge-to="purchase-order-items" data-edge-label="1 → N · productId 참조" data-edge-key="2" data-edge-id="products-orders">
+        <g data-detail="context" data-edge-from="products" data-edge-to="purchase-order-items" data-edge-label="1 → N, productId 참조" data-edge-key="2" data-edge-id="products-orders">
           <rect x="629.7" y="181.5" width="115.6" height="14" rx="3" class="c-mask"/>
-          <text x="687.5" y="191.5" class="t-muted" font-size="8" text-anchor="middle">1 → N · productId 참조</text>
+          <text x="687.5" y="191.5" class="t-muted" font-size="8" text-anchor="middle">1 → N, productId 참조</text>
         </g>
-        <g data-detail="context" data-edge-from="product-rooms" data-edge-to="product-room-options" data-edge-label="1 → N · 객실 옵션" data-edge-key="3" data-edge-id="rooms-options">
+        <g data-detail="context" data-edge-from="product-rooms" data-edge-to="product-room-options" data-edge-label="1 → N, 객실 옵션" data-edge-key="3" data-edge-id="rooms-options">
           <rect x="149.7" y="335" width="91.6" height="14" rx="3" class="c-mask"/>
-          <text x="195.5" y="345" class="t-muted" font-size="8" text-anchor="middle">1 → N · 객실 옵션</text>
+          <text x="195.5" y="345" class="t-muted" font-size="8" text-anchor="middle">1 → N, 객실 옵션</text>
         </g>
-        <g data-detail="context" data-edge-from="product-rooms" data-edge-to="product-room-stocks" data-edge-label="1 → N · 객실 직접 참조" data-edge-key="4" data-edge-id="rooms-stocks">
+        <g data-detail="context" data-edge-from="product-rooms" data-edge-to="product-room-stocks" data-edge-label="1 → N, 객실 직접 참조" data-edge-key="4" data-edge-id="rooms-stocks">
           <rect x="332.2" y="383" width="115.6" height="14" rx="3" class="c-mask"/>
-          <text x="390" y="393" class="t-muted" font-size="8" text-anchor="middle">1 → N · 객실 직접 참조</text>
+          <text x="390" y="393" class="t-muted" font-size="8" text-anchor="middle">1 → N, 객실 직접 참조</text>
         </g>
-        <g data-detail="context" data-edge-from="product-room-options" data-edge-to="product-room-stocks" data-edge-label="1 → N · 옵션 직접 참조" data-edge-key="5" data-edge-id="options-stocks">
+        <g data-detail="context" data-edge-from="product-room-options" data-edge-to="product-room-stocks" data-edge-label="1 → N, 옵션 직접 참조" data-edge-key="5" data-edge-id="options-stocks">
           <rect x="337.2" y="560" width="115.6" height="14" rx="3" class="c-mask"/>
-          <text x="395" y="570" class="t-muted" font-size="8" text-anchor="middle">1 → N · 옵션 직접 참조</text>
+          <text x="395" y="570" class="t-muted" font-size="8" text-anchor="middle">1 → N, 옵션 직접 참조</text>
         </g>
 
         <!-- Boundary labels (foreground masks keep routes out of titles) -->
