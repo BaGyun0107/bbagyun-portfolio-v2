@@ -73,7 +73,7 @@ export function MonthlyRecordList({ records }: MonthlyRecordListProps) {
                       ))}
                       {details.map((detail, index) => (
                         <span key={detail}>
-                          {index === 0 && tags.length > 0 ? '· ' : null}
+                          {index === 0 && tags.length > 0 ? '/ ' : null}
                           <span className='whitespace-nowrap'>
                             {detail}
                             {index < details.length - 1 ? ',' : null}

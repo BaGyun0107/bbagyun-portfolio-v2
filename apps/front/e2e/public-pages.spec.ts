@@ -175,15 +175,15 @@ test('본문과 목록 끝의 글 링크가 링크 색이나 밑줄로 구분된
   }
 });
 
-test('목록의 태그는 쉼표로 잇고 읽는 시간 앞에만 가운뎃점을 쓴다', async ({ page }) => {
+test('목록의 태그는 쉼표로 잇고 읽는 시간 앞에서 빗금으로 나눈다', async ({ page }) => {
   await page.goto('/insights');
   await expect(
     page.getByRole('listitem').filter({ hasText: 'Bastion 구조로 발전시킨 기록입니다' }).first()
   ).toContainText(
-    'DevOps, Security, Cloudflare Tunnel, Zero Trust, GitHub Actions, Troubleshooting · 10분, 프로젝트 사례형'
+    'DevOps, Security, Cloudflare Tunnel, Zero Trust, GitHub Actions, Troubleshooting / 10분, 프로젝트 사례형'
   );
   await page.goto('/study');
-  await expect(page.getByRole('link', { name: /DX 하네스 v1 PoC/ })).not.toContainText(/[A-Za-z0-9] · [A-Za-z]/);
+  await expect(page.getByRole('link', { name: /DX 하네스 v1 PoC/ })).not.toContainText('·');
 });
 
 test('소개와 인사이트의 프로필 사진이 실제로 그려진다', async ({ page }) => {

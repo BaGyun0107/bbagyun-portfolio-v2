@@ -36,7 +36,7 @@ export function TechnicalArticle({ insight, feature, study, prev, next }: Techni
         lead={insight.excerpt}
         meta={
           <>
-            <time dateTime={new Date(insight.date).toISOString().slice(0, 10)}>{formatKoreanDate(insight.date)}</time> ·{' '}
+            <time dateTime={new Date(insight.date).toISOString().slice(0, 10)}>{formatKoreanDate(insight.date)}</time> /{' '}
             {formatReadTime(insight.readTime)}
             {kindLabel ? (
               <>
