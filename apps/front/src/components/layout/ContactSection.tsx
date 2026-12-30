@@ -7,20 +7,17 @@ interface ContactSectionProps {
   /** 문의 페이지에서는 이 문장이 페이지 제목이다 */
   headingLevel: 1 | 2;
   id?: string;
-  /** 메인에서 스크롤이 멈출 자리로 쓴다 */
-  snap?: boolean;
   className?: string;
   children?: ReactNode;
 }
 
 /** 메인의 문의 영역과 문의 페이지가 함께 쓴다. */
-export function ContactSection({ headingLevel, id, snap, className, children }: ContactSectionProps) {
+export function ContactSection({ headingLevel, id, className, children }: ContactSectionProps) {
   const Heading = headingLevel === 1 ? 'h1' : 'h2';
 
   return (
     <section
       id={id}
-      data-snap={snap ? '' : undefined}
       aria-labelledby='contact-title'
       className={cn('wrap flex flex-col justify-center py-20 tablet:py-32', className)}
     >

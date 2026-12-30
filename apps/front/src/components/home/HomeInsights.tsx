@@ -23,7 +23,7 @@ export function HomeInsights() {
   const episodeCount = getInsightSeriesOverviews().reduce((total, series) => total + series.episodeCount, 0);
 
   return (
-    <section id='insights' aria-labelledby='insights-title' data-snap className='bg-muted'>
+    <section id='insights' aria-labelledby='insights-title' className='bg-muted'>
       <div className='wrap grid items-start gap-10 py-20 tablet:py-[88px] desktop:min-h-svh desktop:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] desktop:content-center desktop:gap-16 desktop:py-28'>
         <div className='grid justify-items-start gap-[22px] desktop:sticky desktop:top-24'>
           <h2 id='insights-title' className='text-[clamp(2rem,4vw,3.5rem)] font-bold leading-[1.1] tracking-[-0.035em]'>

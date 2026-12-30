@@ -90,7 +90,6 @@ test.describe('핀 장면', () => {
     const blueprint = page.locator('[data-blueprint="hotel"]');
     await expect(blueprint).toHaveCSS('opacity', '0');
 
-    // 0.4~0.56은 스크롤 스냅이 당기므로 멈춰 있는 자리에서 잰다.
     await scrollScene(page, 0.6);
     const [art, target] = await Promise.all([
       page.locator('[data-object="hotel"] [data-object-art]').boundingBox(),
@@ -152,14 +151,32 @@ test.describe('핀 장면', () => {
     }
   });
 
+  test('마우스 휠을 한 칸씩 끊어 굴려도 제자리로 되돌아가지 않고 끝까지 내려간다', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    await expect(scene(page)).toHaveAttribute('data-pinned', '');
+    await page.mouse.move(180, 500);
+
+    for (const start of [500, 1349, 2249]) {
+      await page.evaluate((top) => window.scrollTo(0, top), start);
+      for (let count = 1; count <= 3; count += 1) {
+        await page.mouse.wheel(0, 100);
+        await page.waitForTimeout(500);
+        expect(await page.evaluate(() => Math.round(window.scrollY)), `${start}에서 ${count}칸`).toBe(
+          start + count * 100
+        );
+      }
+    }
+  });
+
   test('다른 페이지로 가면 흔적이 남지 않고, 돌아오면 다시 움직인다', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
-    await expect(page.locator('html')).toHaveClass(/home-snap/);
+    await expect(scene(page)).toHaveAttribute('data-pinned', '');
 
     await page.getByRole('navigation', { name: '주요 메뉴' }).getByRole('link', { name: '소개' }).click();
     await expect(page).toHaveURL('/about');
-    await expect(page.locator('html')).not.toHaveClass(/home-snap/);
+    await expect(scene(page)).toHaveCount(0);
 
     await page.getByRole('link', { name: 'BbaGyun', exact: true }).click();
     await expect(page).toHaveURL('/');

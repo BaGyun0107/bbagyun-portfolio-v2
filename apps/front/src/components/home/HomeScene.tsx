@@ -18,9 +18,31 @@ interface MovingObject {
 const WIDE_QUERY = '(min-width: 1101px)';
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 const WORKS_ID = 'works';
+const SCROLL_STORAGE_KEY = 'home-scroll';
 
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
 const easeOutCubic = (value: number) => 1 - (1 - value) ** 3;
+/** 저장소를 막아 둔 브라우저에서는 접근만 해도 오류가 난다. 위치를 잃는 것 말고는 문제가 없어 넘어간다. */
+const saveScroll = () => {
+  try {
+    window.sessionStorage.setItem(SCROLL_STORAGE_KEY, String(window.scrollY));
+  } catch {
+    /* 저장하지 못하면 브라우저가 되돌린 자리에 둔다. */
+  }
+};
+
+const takeSavedScroll = (): number | null => {
+  try {
+    const saved = window.sessionStorage.getItem(SCROLL_STORAGE_KEY);
+    window.sessionStorage.removeItem(SCROLL_STORAGE_KEY);
+    const [entry] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
+
+    return saved === null || entry?.type === 'navigate' ? null : Number(saved);
+  } catch {
+    return null;
+  }
+};
+
 /** 장면 진행도 가운데 `start`부터 `length`만큼의 구간을 0~1로 편다. */
 const getSegment = (progress: number, start: number, length: number) => clamp((progress - start) / length);
 
@@ -101,7 +123,6 @@ const createPinnedScene = (scene: HTMLElement): (() => void) => {
     scene.removeAttribute('data-pinned');
     scene.removeAttribute('data-moving');
     scene.removeAttribute('data-passive');
-    document.documentElement.classList.remove('home-snap');
     end.removeAttribute('id');
     works.id = WORKS_ID;
     works.style.pointerEvents = '';
@@ -121,7 +142,6 @@ const createPinnedScene = (scene: HTMLElement): (() => void) => {
       return;
     }
     scene.setAttribute('data-pinned', '');
-    document.documentElement.classList.add('home-snap');
     // '작업물 보기'가 장면의 처음이 아니라 격자가 다 보이는 끝에 멈추도록 주소를 옮긴다.
     works.removeAttribute('id');
     end.id = WORKS_ID;
@@ -150,6 +170,7 @@ const createPinnedScene = (scene: HTMLElement): (() => void) => {
 
   window.addEventListener('scroll', scheduleDraw, { passive: true, signal });
   window.addEventListener('resize', update, { signal });
+  window.addEventListener('pagehide', () => isPinned() && saveScroll(), { signal });
   wide.addEventListener('change', update, { signal });
   reducedMotion.addEventListener('change', update, { signal });
   // 아직 보이지 않는 카드나 이미 사라진 히어로에 초점이 가면 그것이 보이는 끝으로 옮긴다.
@@ -168,8 +189,14 @@ const createPinnedScene = (scene: HTMLElement): (() => void) => {
   // 장면 끝은 작업물 뒤에 있어, 여기서 Tab을 이으면 카드를 모두 지나친다.
   end.addEventListener('focus', () => works.focus({ preventScroll: true }), { signal });
 
+  // 핀을 걸면 높이가 달라져 브라우저가 되돌린 위치도 밀린다. 새로고침이면 떠날 때의 위치로 맞추고,
+  // #works로 막 도착했으면 격자가 다 보이는 장면 끝으로 옮긴다.
+  const savedScroll = takeSavedScroll();
+  const hasArrivedAtWorks =
+    window.location.hash === `#${WORKS_ID}` && Math.abs(works.getBoundingClientRect().top - getHeaderHeight()) < 2;
   update();
-  if (isPinned() && window.location.hash === `#${WORKS_ID}`) scrollToProgress(1);
+  if (isPinned() && savedScroll !== null) window.scrollTo({ top: savedScroll });
+  else if (isPinned() && hasArrivedAtWorks) scrollToProgress(1);
 
   // 사물이 떠오르는 중이거나 서체가 바뀌기 전에 잰 자리는 어긋나므로 끝난 뒤 다시 잰다.
   void Promise.allSettled(scene.getAnimations({ subtree: true }).map(({ finished }) => finished)).then(remeasure);
@@ -190,12 +217,12 @@ export function HomeScene({ hero, works }: HomeSceneProps) {
   useEffect(() => (sceneRef.current ? createPinnedScene(sceneRef.current) : undefined), []);
 
   return (
-    <div ref={sceneRef} className='scene' data-snap>
+    <div ref={sceneRef} className='scene'>
       <div className='scene-frame'>
         {hero}
         {works}
       </div>
-      <span className='scene-end' aria-hidden='true' data-snap />
+      <span className='scene-end' aria-hidden='true' />
     </div>
   );
 }

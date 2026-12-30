@@ -10,7 +10,7 @@ export default function HomePage() {
     <>
       <HomeScene hero={<HomeHero />} works={<HomeWorks />} />
       <HomeInsights />
-      <ContactSection id='contact' headingLevel={2} snap />
+      <ContactSection id='contact' headingLevel={2} />
       <RevealOnScroll />
     </>
   );
