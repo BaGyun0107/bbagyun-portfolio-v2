@@ -1,5 +1,6 @@
 import { HashLink } from '@/components/reading/HashLink';
 
+import { HashScrollRestoration } from './HashScrollRestoration';
 import { HydrationSafeSlot } from './HydrationSafeSlot';
 import { SiteFooter } from './SiteFooter';
 import { SiteHeader } from './SiteHeader';
@@ -18,6 +19,8 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
         <HydrationSafeSlot>{children}</HydrationSafeSlot>
       </main>
       <SiteFooter />
+      {/* 메인의 장면이 자리를 잡은 뒤에 되돌려야 하므로 본문보다 뒤에 둔다. */}
+      <HashScrollRestoration />
     </div>
   );
 }

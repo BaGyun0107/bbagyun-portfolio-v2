@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
 test.beforeEach(({ page }) => page.setViewportSize({ width: 1440, height: 900 }));
 
@@ -51,6 +51,104 @@ test.describe('페이지 안의 링크를 거친 뒤로 가기', () => {
 
     await page.goBack();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('작업물 10건');
+  });
+});
+
+const getScrollY = (page: Page) => page.evaluate(() => Math.round(window.scrollY));
+
+/** 브라우저는 사람이 옮긴 스크롤과 코드가 옮긴 스크롤을 다르게 다루므로 휠로 내린다. */
+const readFurther = async (page: Page) => {
+  const start = await getScrollY(page);
+  await page.mouse.move(180, 500);
+  for (let count = 0; count < 12; count += 1) {
+    await page.mouse.wheel(0, 100);
+    await page.waitForTimeout(50);
+  }
+  await page.waitForTimeout(400);
+  const end = await getScrollY(page);
+  expect(end).toBeGreaterThan(start + 300);
+
+  return end;
+};
+
+test.describe('돌아왔을 때의 스크롤 위치', () => {
+  for (const [label, hash] of [
+    ['문의하기', '#contact'],
+    ['작업물 보기', '#works']
+  ] as const) {
+    test(`${label}와 처음 사이를 뒤로·앞으로 되풀이해도 매번 옮겨 간다`, async ({ page }) => {
+      await page.goto('/');
+      await expect(page.locator('.scene')).toHaveAttribute('data-pinned', '');
+      await page.getByRole('main').getByRole('link', { name: label }).click();
+      await expect(page).toHaveURL(`/${hash}`);
+      const target = await getScrollY(page);
+      expect(target).toBeGreaterThan(1000);
+
+      for (let round = 0; round < 3; round += 1) {
+        // 옮겨 간 직후에 되돌아오는 일이 있으므로 자리를 잡을 때까지 기다렸다가 본다.
+        await page.goBack();
+        await page.waitForTimeout(400);
+        expect(await getScrollY(page), `${round + 1}번째 뒤로`).toBe(0);
+        await page.goForward();
+        await page.waitForTimeout(400);
+        expect(await getScrollY(page), `${round + 1}번째 앞으로`).toBe(target);
+      }
+    });
+  }
+
+  for (const width of [390, 1440]) {
+    test(`${width}px에서 작업물 보기로 내려가 더 읽다가 다른 화면에 다녀와도 읽던 곳이다`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto('/');
+      await page.getByRole('link', { name: '작업물 보기' }).click();
+      const position = await readFurther(page);
+      await page
+        .locator('footer a[href="/about"], header a[href="/about"]')
+        .first()
+        .evaluate((link: HTMLElement) => link.click());
+      await expect(page).toHaveURL('/about');
+
+      await page.goBack();
+      await expect(page.locator('.scene')).toBeVisible();
+      await expect.poll(async () => Math.abs((await getScrollY(page)) - position)).toBeLessThanOrEqual(2);
+    });
+  }
+
+  test('목차로 옮겨 가 더 읽다가 다른 화면에 다녀와도 읽던 곳이다', async ({ page }) => {
+    await page.goto('/projects/integrated-sso-server');
+    await page.getByRole('navigation', { name: '이 작업의 목차' }).getByRole('link', { name: '핵심 설계' }).click();
+    const position = await readFurther(page);
+    await page.getByRole('navigation', { name: '주요 메뉴' }).getByRole('link', { name: '소개' }).click();
+    await expect(page).toHaveURL('/about');
+
+    await page.goBack();
+    await expect(page.locator('[data-project-hero]')).toBeAttached();
+    await expect.poll(async () => Math.abs((await getScrollY(page)) - position)).toBeLessThanOrEqual(2);
+  });
+
+  for (const [path, position] of [
+    ['/', 700],
+    ['/', 2149],
+    ['/#works', 1700],
+    ['/#works', 2549]
+  ] as const) {
+    test(`${path}의 ${position}px에서 새로고침해도 읽던 곳이다`, async ({ page }) => {
+      await page.goto(path);
+      await expect(page.locator('.scene')).toHaveAttribute('data-pinned', '');
+      await page.evaluate((top) => window.scrollTo(0, top), position);
+      await page.waitForTimeout(300);
+
+      await page.reload();
+      await expect(page.locator('.scene')).toHaveAttribute('data-pinned', '');
+      await page.waitForTimeout(500);
+      expect(Math.abs((await getScrollY(page)) - position)).toBeLessThanOrEqual(2);
+    });
+  }
+
+  test('작업물 주소로 바로 들어오면 격자가 다 보이는 곳에서 시작한다', async ({ page }) => {
+    await page.goto('/#works');
+    await expect(page.locator('.scene')).toHaveAttribute('data-pinned', '');
+    await expect(page.locator('[data-works-grid] a').last()).toBeInViewport({ ratio: 1 });
   });
 });
 

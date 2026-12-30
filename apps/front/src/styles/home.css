@@ -107,6 +107,7 @@
 
   .scene-end {
     position: absolute;
+    scroll-margin-top: var(--header-height);
     bottom: calc(100svh - var(--header-height));
     left: 0;
     width: 1px;
@@ -159,15 +160,6 @@
   .scene[data-passive] .scene-hero,
   .scene[data-moving] .stage-object-link {
     pointer-events: none;
-  }
-
-  html.home-snap {
-    scroll-padding-top: var(--header-height);
-    scroll-snap-type: y proximity;
-  }
-
-  html.home-snap [data-snap] {
-    scroll-snap-align: start;
   }
 
   @media (prefers-reduced-motion: no-preference) {
