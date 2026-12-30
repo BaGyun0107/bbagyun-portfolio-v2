@@ -242,7 +242,7 @@ describe('ArchifySwimlaneEmbed', () => {
       <ArchifySwimlaneEmbed
         url={url}
         mode='preview'
-        title='예약 요청·중복 방어·외부 장애 안내 흐름'
+        title='예약 요청, 중복 방어, 외부 장애 안내 흐름'
         describedBy='siena-flow-summary'
         fallback={<div data-siena-fallback>예약 흐름</div>}
       />
@@ -390,7 +390,7 @@ describe('ArchifySwimlaneEmbed', () => {
       <ArchifySwimlaneEmbed
         url='/diagrams/hotel-reservation-platform/platform-change-verification-deployment.html'
         mode='preview'
-        title='플랫폼 변경·검증·배포 흐름'
+        title='플랫폼 변경, 검증, 배포 흐름'
         describedBy='flow-summary'
         fallback={<div data-existing-swimlane>기존 흐름</div>}
       />
@@ -425,7 +425,7 @@ describe('ArchifySwimlaneEmbed', () => {
       <ArchifySwimlaneEmbed
         url='/diagrams/hotel-reservation-platform/platform-change-verification-deployment.html'
         mode='dialog'
-        title='플랫폼 변경·검증·배포 흐름'
+        title='플랫폼 변경, 검증, 배포 흐름'
         describedBy='dialog-summary'
         fallback={<div data-existing-dialog-swimlane>기존 상세 흐름</div>}
       />
@@ -567,8 +567,8 @@ describe('행사 호텔 예약·결제 Archify embed RED 계약', () => {
   const relationshipFixture = {
     id: 'core-product-relationships',
     title: 'Core Product 관계도',
-    purpose: '공통 Product와 객실·관광·주문·재고 관계를 설명합니다.',
-    summary: 'Products를 중심으로 객실·관광·주문 항목과 객실 옵션·재고가 연결됩니다.',
+    purpose: '공통 Product와 객실, 관광, 주문, 재고 관계를 설명합니다.',
+    summary: 'Products를 중심으로 객실, 관광, 주문 항목과 객실 옵션과 재고가 연결됩니다.',
     textAlternative:
       'Products는 ProductRooms와 ProductTours의 부모이며 주문 항목과 객실 재고 관계를 텍스트로 제공합니다.',
     entities: [

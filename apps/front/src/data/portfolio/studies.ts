@@ -18,7 +18,7 @@ export type SeedStudy = {
 export const REAL_STUDIES: SeedStudy[] = [
   {
     slug: 'ai-dx-harness-starter-kit',
-    title: 'DX 하네스 v1 PoC와 CI/CD·시크릿 인프라 검증',
+    title: 'DX 하네스 v1 PoC와 CI/CD, 시크릿 인프라 검증',
     description:
       '사내 적용 전 혼자 v1 하네스를 실험하며 GitHub Actions, Vercel, Cloudflare Tunnel, Infisical, AI 에이전트 컨텍스트 관리 방식을 검증한 학습 기록입니다.',
     iconName: 'Rocket',
@@ -63,9 +63,9 @@ AI 에이전트 기반 개발을 사내에 안착시키기 전에, 작업자마�
 
 #### 문제 상황
 
-사내 Jenkins 서버 2대는 여러 프로젝트가 묶여 있어 동시에 업데이트하면 순차 배포 병목이 생길 수 있었습니다. 비용 비교는 과거 청구액을 복원한 값이 아니라 2026-08-20 AWS 서울 리전 t3.large 2대의 공개 가격으로 계산한 월 $151.84 컴퓨팅 추정치입니다. 스토리지·네트워크·세금은 제외했으며 실제 청구 비용이 아닙니다. v1에서는 GitHub Actions와 Vercel CLI 기반 배포로 이 구조를 대체할 수 있는지 검증했습니다.
+사내 Jenkins 서버 2대는 여러 프로젝트가 묶여 있어 동시에 업데이트하면 순차 배포 병목이 생길 수 있었습니다. 비용 비교는 과거 청구액을 복원한 값이 아니라 2026-08-20 AWS 서울 리전 t3.large 2대의 공개 가격으로 계산한 월 $151.84 컴퓨팅 추정치입니다. 스토리지, 네트워크, 세금은 제외했으며 실제 청구 비용이 아닙니다. v1에서는 GitHub Actions와 Vercel CLI 기반 배포로 이 구조를 대체할 수 있는지 검증했습니다.
 
-2026-08 기준 Vercel 공개 가격에서 Pro는 월 $20이고 개발자 seat 1개와 월 $20 usage credit이 포함됩니다. 추가 개발자 seat는 월 $20이며 viewer는 무료입니다. 이 기준은 [Vercel Pro plan](https://vercel.com/docs/plans/pro-plan)과 [pricing documentation](https://vercel.com/docs/pricing)에서 확인했습니다. 공개 가격은 플랜 비교 근거일 뿐 실제 청구 비용이 아닙니다. workload 비용 계산에는 요청·전송·컴퓨트 입력과 별도 산식이 필요하며, 이 PoC 기록에서는 해당 입력과 네트워크 전송·세금·환율을 계산에서 제외했습니다.
+2026-08 기준 Vercel 공개 가격에서 Pro는 월 $20이고 개발자 seat 1개와 월 $20 usage credit이 포함됩니다. 추가 개발자 seat는 월 $20이며 viewer는 무료입니다. 이 기준은 [Vercel Pro plan](https://vercel.com/docs/plans/pro-plan)과 [pricing documentation](https://vercel.com/docs/pricing)에서 확인했습니다. 공개 가격은 플랜 비교 근거일 뿐 실제 청구 비용이 아닙니다. workload 비용 계산에는 요청, 전송, 컴퓨트 입력과 별도 산식이 필요하며, 이 PoC 기록에서는 해당 입력과 네트워크 전송, 세금, 환율을 계산에서 제외했습니다.
 
 #### 고려한 대안과 판단
 
@@ -118,7 +118,7 @@ GitHub Actions 러너에서 직접 SSH로 사내 인스턴스에 배포하는 �
 - 인바운드 22번 포트를 열지 않는 CI/CD 배포망 구성 가능성 확인
 - 슬랙 기반 \`.env\` 공유를 Infisical 중심 관리로 대체할 수 있는 구조 검증
 
-> 이벤트 로그에서 확인한 WAF 정책 차단과 배포 호스트명·터널·서버의 대상 매핑에 대해서는 인사이트 **[Cloudflare Tunnel만으로는 배포 경계가 완성되지 않는다](/insights/cloudflare-tunnel-zero-trust-cicd-and-troubleshooting)**에서 다루고 있습니다.
+> 이벤트 로그에서 확인한 WAF 정책 차단과 배포 호스트명, 터널, 서버의 대상 매핑에 대해서는 인사이트 **[Cloudflare Tunnel만으로는 배포 경계가 완성되지 않는다](/insights/cloudflare-tunnel-zero-trust-cicd-and-troubleshooting)**에서 다루고 있습니다.
 
 > Infisical Self-Hosted 도입과 단일 장애점(SPoF)의 영향을 분리한 배포 시점 조회 전략에 대해서는 인사이트 **[환경변수 중앙화는 저장보다 경계 설계다: Infisical Self-Hosted 도입기](/insights/infisical-centralized-secrets-and-spof-defense)**에서 다루고 있습니다.
 
@@ -132,8 +132,8 @@ GitHub Actions 러너에서 직접 SSH로 사내 인스턴스에 배포하는 �
 이번 학습에서 바로 정답을 얻은 것은 아니었습니다. 대신 다음 프로젝트에서 어떤 기준으로 기술을 선택할지 명확해졌습니다.
 
 - **먼저 운영 조건을 정의한다:** 팀 규모, 유지 비용, 배포 빈도, 장애 대응 인력을 확인한 뒤 기술을 선택합니다. 유명한 도구를 먼저 도입하고 운영 조건을 맞추는 방식은 피합니다.
-- **검증 단계와 운영 단계를 분리한다:** v1처럼 혼자 가능성을 확인하는 PoC와 팀이 계속 사용하는 v2 운영 도구는 안정성·문서화·업데이트 정책의 기준이 달라야 합니다.
+- **검증 단계와 운영 단계를 분리한다:** v1처럼 혼자 가능성을 확인하는 PoC와 팀이 계속 사용하는 v2 운영 도구는 안정성, 문서화, 업데이트 정책의 기준이 달라야 합니다.
 - **보안 경계를 빌드 흐름에 포함한다:** 시크릿을 한곳에 모으는 것만으로 끝내지 않고, 누가 어떤 시점에 어떤 값에 접근하는지와 장애 시 대체 경로까지 함께 설계합니다.
-- **도구보다 반복 가능한 기준을 남긴다:** CI/CD, 환경변수, AI 에이전트 설정은 사람이 기억하는 체크리스트가 아니라 초기화·검증 가능한 규칙으로 남겨야 합니다.`
+- **도구보다 반복 가능한 기준을 남긴다:** CI/CD, 환경변수, AI 에이전트 설정은 사람이 기억하는 체크리스트가 아니라 초기화하고 검증할 수 있는 규칙으로 남겨야 합니다.`
   }
 ];

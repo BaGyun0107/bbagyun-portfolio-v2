@@ -43,7 +43,7 @@ export const FIXTURE_FEATURES: FeatureDto[] = [
     description: '회고 1~3편이 연결된 합성 작업물입니다.',
     status: 'Archived',
     overview: '합성 작업물 가의 개요입니다.',
-    period: '2031.01 – 2031.05'
+    period: '2031.01 ~ 2031.05'
   },
   {
     ...featureBase,
@@ -54,7 +54,7 @@ export const FIXTURE_FEATURES: FeatureDto[] = [
     description: '회고 4~5편이 연결된 합성 작업물입니다.',
     status: 'In Progress',
     overview: '합성 작업물 나의 개요입니다.',
-    period: '2031.06 – 현재',
+    period: '2031.06 ~ 현재',
     content: '## 합성 본문\n\n예전 Markdown 상세로 그리는 합성 작업물입니다.'
   },
   {

@@ -2,7 +2,7 @@
   "schema_version": 2,
   "diagram_type": "workflow",
   "meta": {
-    "title": "예약 요청·중복 방어·외부 장애 안내 흐름",
+    "title": "예약 요청, 중복 방어, 외부 장애 안내 흐름",
     "quality_profile": "showcase"
   },
   "lanes": [
@@ -25,7 +25,7 @@
       "lane": "react",
       "col": 1,
       "type": "frontend",
-      "label": "버튼 비활성화·스피너 표시",
+      "label": "버튼 비활성화와 스피너 표시",
       "width": 220
     },
     {
@@ -57,7 +57,7 @@
       "lane": "external-pms",
       "col": 4,
       "type": "external",
-      "label": "PMS 예약 처리·결과 반환",
+      "label": "PMS 예약 처리와 결과 반환",
       "width": 230
     },
     {
@@ -81,7 +81,7 @@
       "lane": "user",
       "col": 5,
       "type": "frontend",
-      "label": "사용자 결과·안내 완료",
+      "label": "사용자 결과와 안내 완료",
       "width": 360
     }
   ],
@@ -109,7 +109,7 @@
       "id": "check-duplicate-stop",
       "from": "check-duplicate",
       "to": "stop-duplicate",
-      "label": "같은 세션·같은 요청 2초 이내: PMS 호출 전 차단",
+      "label": "같은 세션, 같은 요청 2초 이내: PMS 호출 전 차단",
       "variant": "security",
       "role": "error"
     },

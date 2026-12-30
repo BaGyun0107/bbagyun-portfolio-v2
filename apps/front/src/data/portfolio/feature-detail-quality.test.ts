@@ -128,15 +128,15 @@ const STRUCTURED_SWIMLANE_CONTENT_FIXTURES = {
   'codi-harness-dx-platform': [
     {
       id: 'design-development-verification',
-      title: '설계·개발·검증',
+      title: '설계, 개발, 검증',
       purpose: '사용자 의견이 승인된 계획과 테스트 우선 구현을 거쳐 검증 가능한 결과가 되는 흐름을 보여줍니다.',
       summary:
-        '요청·맥락 전달에서 시작해 문제 정의, 명세·계획, 승인, 테스트·구현, 리뷰·검증 순서로 진행하며 검증을 통과하면 완료합니다.',
+        '요청과 맥락 전달에서 시작해 문제 정의, 명세와 계획, 승인, 테스트와 구현, 리뷰와 검증 순서로 진행하며 검증을 통과하면 완료합니다.',
       lanes: [
         { id: 'user', label: '사용자' },
         { id: 'agent', label: 'AI 에이전트' },
-        { id: 'delivery', label: '계획·구현' },
-        { id: 'verification', label: '리뷰·검증' }
+        { id: 'delivery', label: '계획과 구현' },
+        { id: 'verification', label: '리뷰와 검증' }
       ],
       steps: [
         {
@@ -144,7 +144,7 @@ const STRUCTURED_SWIMLANE_CONTENT_FIXTURES = {
           laneId: 'user',
           row: 0,
           shape: 'start',
-          label: '요청·맥락 전달',
+          label: '요청과 맥락 전달',
           description: '문제, 공개 범위와 기대 결과를 전달합니다.'
         },
         {
@@ -160,7 +160,7 @@ const STRUCTURED_SWIMLANE_CONTENT_FIXTURES = {
           laneId: 'delivery',
           row: 2,
           shape: 'process',
-          label: '명세·계획',
+          label: '명세와 계획',
           description: '정의한 문제의 결정, 계약, 테스트와 작업 순서를 명세와 계획에 기록합니다.'
         },
         {
@@ -176,7 +176,7 @@ const STRUCTURED_SWIMLANE_CONTENT_FIXTURES = {
           laneId: 'delivery',
           row: 4,
           shape: 'process',
-          label: '테스트·구현',
+          label: '테스트와 구현',
           description: '행동 변경을 증명할 실패 테스트를 먼저 실행하고 승인된 범위를 구현합니다.'
         },
         {
@@ -184,7 +184,7 @@ const STRUCTURED_SWIMLANE_CONTENT_FIXTURES = {
           laneId: 'verification',
           row: 5,
           shape: 'decision',
-          label: '리뷰·검증',
+          label: '리뷰와 검증',
           description: '명세 일치, 회귀, 타입, 테스트, 빌드와 사용자 흐름 증거를 확인합니다.'
         },
         {
@@ -346,16 +346,16 @@ const STRUCTURED_SWIMLANE_CONTENT_FIXTURES = {
         {
           id: 'failed-verification',
           trigger: '검증 실패',
-          response: '테스트·구현 단계로 돌아가 수정한 뒤 다시 검증합니다.',
+          response: '테스트와 구현 단계로 돌아가 수정한 뒤 다시 검증합니다.',
           edgeIds: ['verification-return']
         }
       ]
     },
     {
       id: 'cicd-secrets-deployment',
-      title: 'CI/CD·시크릿·배포',
+      title: 'CI/CD, 시크릿, 배포',
       purpose: '코드 변경이 품질 게이트, 환경 선택, 시크릿 주입과 대상 계산을 거쳐 배포되는 책임 경계를 보여줍니다.',
-      summary: '변경 감지에서 시작해 품질 검사, 환경·대상 결정, 시크릿 조회, 병렬 배포, 결과 확인 순서로 진행합니다.',
+      summary: '변경 감지에서 시작해 품질 검사, 환경과 대상 결정, 시크릿 조회, 병렬 배포, 결과 확인 순서로 진행합니다.',
       lanes: [
         { id: 'repository', label: 'GitHub 저장소' },
         { id: 'actions', label: 'GitHub Actions' },
@@ -384,7 +384,7 @@ const STRUCTURED_SWIMLANE_CONTENT_FIXTURES = {
           laneId: 'actions',
           row: 2,
           shape: 'process',
-          label: '환경·대상 결정',
+          label: '환경과 대상 결정',
           description: '브랜치와 플랫폼 설정으로 환경과 배포 대상을 결정합니다.'
         },
         {
@@ -530,7 +530,7 @@ const STRUCTURED_SWIMLANE_CONTENT_FIXTURES = {
         },
         {
           id: 'environment-secret-mismatch',
-          trigger: '환경·시크릿 불일치',
+          trigger: '환경과 시크릿 불일치',
           response: '배포를 중단하고 설정을 수정한 뒤 workflow를 처음부터 다시 실행합니다.',
           edgeIds: ['secrets-stop', 'stopped-retry']
         }
@@ -817,15 +817,15 @@ const STRUCTURED_SWIMLANE_CONTENT_FIXTURES = {
   'blackstone-belleforet-resort': [
     {
       id: 'payment-and-compensation',
-      title: '결제·보상취소 흐름',
+      title: '결제와 보상취소 흐름',
       purpose: '같은 결제 후 예약 미생성 현상에서 서로 다른 세 원인과 대응이 어떻게 갈리는지 보여줍니다.',
       summary:
-        '결제 승인 뒤 예약·티켓 생성 결과를 확인해 성공 시 예약을 완료하고, 응답 미도달·외부 장애·timeout 오판 시 각각 자동 보상취소, 장애 구간 로그 확인, timeout 정책 보강으로 대응했습니다.',
+        '결제 승인 뒤 예약과 티켓 생성 결과를 확인해 성공 시 예약을 완료하고, 응답 미도달, 외부 장애, timeout 오판 시 각각 자동 보상취소, 장애 구간 로그 확인, timeout 정책 보강으로 대응했습니다.',
       lanes: [
         { id: 'guest', label: '이용자' },
         { id: 'php-service', label: 'PHP 서버' },
         { id: 'payment-provider', label: '결제사' },
-        { id: 'pms', label: 'PMS·티켓' }
+        { id: 'pms', label: 'PMS와 티켓' }
       ],
       steps: [
         {
@@ -834,7 +834,7 @@ const STRUCTURED_SWIMLANE_CONTENT_FIXTURES = {
           row: 0,
           shape: 'start',
           label: '결제 요청',
-          description: '이용자가 예약·티켓 결제를 요청합니다.'
+          description: '이용자가 예약과 티켓 결제를 요청합니다.'
         },
         {
           id: 'approve-payment',
@@ -857,7 +857,7 @@ const STRUCTURED_SWIMLANE_CONTENT_FIXTURES = {
           laneId: 'pms',
           row: 3,
           shape: 'process',
-          label: '예약·티켓 생성',
+          label: '예약과 티켓 생성',
           description: '외부 PMS가 예약과 티켓을 생성합니다.'
         },
         {
@@ -874,7 +874,7 @@ const STRUCTURED_SWIMLANE_CONTENT_FIXTURES = {
           row: 5,
           shape: 'end',
           label: '예약 완료',
-          description: '결제와 예약·티켓 생성이 모두 확인된 결과를 이용자에게 제공합니다.'
+          description: '결제, 예약, 티켓 생성이 모두 확인된 결과를 이용자에게 제공합니다.'
         },
         {
           id: 'auto-compensation',
@@ -959,7 +959,7 @@ const STRUCTURED_SWIMLANE_CONTENT_FIXTURES = {
           fromAnchor: 'bottom',
           toAnchor: 'top',
           waypoints: undefined,
-          label: '예약·티켓 생성 확인',
+          label: '예약과 티켓 생성 확인',
           labelAt: undefined
         },
         {
@@ -971,7 +971,7 @@ const STRUCTURED_SWIMLANE_CONTENT_FIXTURES = {
           fromAnchor: 'bottom',
           toAnchor: 'top',
           waypoints: undefined,
-          label: '응답 미도달·생성 실패·PHP 예외',
+          label: '응답 미도달, 생성 실패, PHP 예외',
           labelAt: undefined
         },
         {
@@ -1002,7 +1002,7 @@ const STRUCTURED_SWIMLANE_CONTENT_FIXTURES = {
       exceptions: [
         {
           id: 'response-or-generation-failure',
-          trigger: '결제 응답이 프론트에 도달하지 않거나 예약·티켓 생성 실패·무응답·PHP 예외가 발생했습니다.',
+          trigger: '결제 응답이 프론트에 도달하지 않거나 예약과 티켓 생성 실패, 무응답, PHP 예외가 발생했습니다.',
           response: '서버가 결제 보상취소를 수행하고 결과를 남깁니다.',
           edgeIds: ['evaluate-compensate']
         },
@@ -1033,7 +1033,7 @@ const STRUCTURED_SWIMLANE_CONTENT_FIXTURES = {
         { id: 'user', label: '사용자' },
         { id: 'service', label: 'HiPass 서버' },
         { id: 'account', label: '중앙 회원 서버' },
-        { id: 'database', label: 'HiPass DB·캐시' }
+        { id: 'database', label: 'HiPass DB와 캐시' }
       ],
       steps: [
         {
@@ -1058,7 +1058,7 @@ const STRUCTURED_SWIMLANE_CONTENT_FIXTURES = {
           row: 2,
           shape: 'process',
           label: '권한 확인과 키 반환',
-          description: 'Provider와 요청 권한, 허용 서버를 확인하고 토큰·비밀번호 처리 키를 반환합니다.'
+          description: 'Provider와 요청 권한, 허용 서버를 확인하고 토큰과 비밀번호 처리 키를 반환합니다.'
         },
         {
           id: 'cache-provider',
@@ -1090,7 +1090,7 @@ const STRUCTURED_SWIMLANE_CONTENT_FIXTURES = {
           row: 6,
           shape: 'process',
           label: '검증과 토큰 발급',
-          description: '중앙 회원 서버가 비밀번호를 검증하고 UUID와 Access·Refresh Token을 반환합니다.'
+          description: '중앙 회원 서버가 비밀번호를 검증하고 UUID, Access Token, Refresh Token을 반환합니다.'
         },
         {
           id: 'persist-session',
@@ -1098,7 +1098,7 @@ const STRUCTURED_SWIMLANE_CONTENT_FIXTURES = {
           row: 7,
           shape: 'process',
           label: '회원 연결과 토큰 저장',
-          description: 'UUID·로그인 ID·토큰을 user_tokens에 저장하고 UUID로 서비스 도메인 데이터를 연결합니다.'
+          description: 'UUID, 로그인 ID, 토큰을 user_tokens에 저장하고 UUID로 서비스 도메인 데이터를 연결합니다.'
         },
         {
           id: 'login-stop',
@@ -1400,19 +1400,19 @@ describe('Feature 015 Archify source·artifact·fallback 패리티', () => {
       { id: 'customer-operator', label: '고객사 운영자' },
       { id: 'user', label: '사용자' },
       { id: 'nextjs-bff', label: 'Next.js BFF' },
-      { id: 'nest-api-db', label: 'Nest API·DB' },
+      { id: 'nest-api-db', label: 'Nest API와 DB' },
       { id: 'pg-test', label: 'PG 테스트' }
     ];
     const expectedNodes = [
-      ['configure-inventory', 'customer-operator', '행사·호텔·객실·재고 등록'],
-      ['browse-and-reserve', 'user', '객실 조회·예약 요청'],
+      ['configure-inventory', 'customer-operator', '행사, 호텔, 객실, 재고 등록'],
+      ['browse-and-reserve', 'user', '객실 조회와 예약 요청'],
       ['bff-forward', 'nextjs-bff', 'Next.js BFF 전달'],
       ['record-pending-and-decrement', 'nest-api-db', 'PAYMENT_PENDING 기록'],
       ['inventory-conflict', 'nest-api-db', '재고 version 충돌'],
       ['pg-approve', 'pg-test', 'PG 테스트 승인'],
       ['pg-failed', 'nest-api-db', 'PG 승인 실패 기록'],
-      ['confirm-order-and-payment', 'nest-api-db', '주문·결제 확정'],
-      ['admin-confirm-or-cancel', 'customer-operator', '관리자 예약 확인·취소']
+      ['confirm-order-and-payment', 'nest-api-db', '주문과 결제 확정'],
+      ['admin-confirm-or-cancel', 'customer-operator', '관리자 예약 확인과 취소']
     ];
     const expectedEdges = [
       ['configure-inventory-browse-and-reserve', 'configure-inventory', 'browse-and-reserve', null, 'normal'],
@@ -1641,7 +1641,7 @@ describe('행사 호텔 예약·결제 통합 플랫폼 구조화 detail RED 계
   it('등록된 detail은 승인된 근거 카드 4개를 제공한다', () => {
     const detail = getFeatureDetailBySlug('integrated-reservation-platform');
 
-    expect(detail?.highlights, '역할·UAT·PG 테스트·보류 범위의 근거 카드 4개가 필요합니다.').toHaveLength(4);
+    expect(detail?.highlights, '역할, UAT, PG 테스트와 보류 범위의 근거 카드 4개가 필요합니다.').toHaveLength(4);
   });
 
   it('등록된 detail은 UAT 스윔레인 1개를 제공한다', () => {
@@ -1653,7 +1653,7 @@ describe('행사 호텔 예약·결제 통합 플랫폼 구조화 detail RED 계
       { id: 'customer-operator', label: '고객사 운영자' },
       { id: 'user', label: '사용자' },
       { id: 'nextjs-bff', label: 'Next.js BFF' },
-      { id: 'nest-api-db', label: 'Nest API·DB' },
+      { id: 'nest-api-db', label: 'Nest API와 DB' },
       { id: 'pg-test', label: 'PG 테스트' }
     ]);
     expect(flow?.archify?.url).toBe('/diagrams/integrated-reservation-platform/uat-booking-payment-flow.html');
@@ -1664,14 +1664,14 @@ describe('행사 호텔 예약·결제 통합 플랫폼 구조화 detail RED 계
         id: 'configure-inventory',
         laneId: 'customer-operator',
         shape: 'start',
-        label: '행사·호텔·객실·재고 등록',
-        description: '고객사 운영자가 행사와 판매할 호텔·객실·날짜별 재고를 설정합니다.'
+        label: '행사, 호텔, 객실, 재고 등록',
+        description: '고객사 운영자가 행사와 판매할 호텔, 객실, 날짜별 재고를 설정합니다.'
       },
       {
         id: 'browse-and-reserve',
         laneId: 'user',
         shape: 'process',
-        label: '객실 조회·예약 요청',
+        label: '객실 조회와 예약 요청',
         description: '사용자가 행사 객실을 조회하고 예약과 PG 테스트 결제를 요청합니다.'
       },
       {
@@ -1685,7 +1685,7 @@ describe('행사 호텔 예약·결제 통합 플랫폼 구조화 detail RED 계
         id: 'record-pending-and-decrement',
         laneId: 'nest-api-db',
         shape: 'decision',
-        label: 'PAYMENT_PENDING 기록·version 조건 재고 차감',
+        label: 'PAYMENT_PENDING 기록과 version 조건 재고 차감',
         description:
           '주문을 PAYMENT_PENDING으로 기록하고 현재 version을 조건으로 재고를 차감하며, 갱신 건수가 0이면 충돌로 처리합니다.'
       },
@@ -1715,14 +1715,14 @@ describe('행사 호텔 예약·결제 통합 플랫폼 구조화 detail RED 계
         id: 'confirm-order-and-payment',
         laneId: 'nest-api-db',
         shape: 'process',
-        label: '주문·결제 확정',
+        label: '주문과 결제 확정',
         description: 'PG 테스트 승인 결과를 별도 내부 단계에서 주문과 결제 이력에 확정합니다.'
       },
       {
         id: 'admin-confirm-or-cancel',
         laneId: 'customer-operator',
         shape: 'end',
-        label: '관리자 예약 확인·취소',
+        label: '관리자 예약 확인과 취소',
         description: '고객사 운영자가 예약을 확인하고 PG 테스트 환경에서 취소 흐름을 검증합니다.'
       }
     ]);
@@ -1800,7 +1800,7 @@ describe('행사 호텔 예약·결제 통합 플랫폼 구조화 detail RED 계
         to: 'pg-failed',
         kind: 'exception',
         outcome: 'stop',
-        label: 'PG 승인 실패: CANCELLED·ABORTED 기록'
+        label: 'PG 승인 실패: CANCELLED와 ABORTED 기록'
       }
     ]);
     expect(flow?.exceptions).toEqual([
@@ -1832,7 +1832,7 @@ describe('행사 호텔 예약·결제 통합 플랫폼 구조화 detail RED 계
     expect(relationshipDetail()[0]).toMatchObject({
       id: 'core-product-relationships',
       title: 'Core Product 관계도',
-      purpose: '공통 Product와 객실·관광 세부 모델, 주문 항목, 객실 옵션·날짜별 재고의 참조 관계를 보여줍니다.',
+      purpose: '공통 Product, 객실과 관광 세부 모델, 주문 항목, 객실 옵션, 날짜별 재고의 참조 관계를 보여줍니다.',
       summary:
         'Products는 객실과 관광의 공통 상품 부모이며 PurchaseOrderItems가 공통 productId로 참조합니다. ProductRoomStocks는 조회 경로에 맞춰 객실과 객실 옵션을 직접 참조합니다.',
       textAlternative:
@@ -1848,7 +1848,7 @@ describe('행사 호텔 예약·결제 통합 플랫폼 구조화 detail RED 계
         id: 'products',
         label: 'Products',
         role: 'parent',
-        description: '객실·관광 세부 모델과 주문 항목이 공유하는 공통 상품 부모입니다.'
+        description: '객실, 관광 세부 모델과 주문 항목이 공유하는 공통 상품 부모입니다.'
       },
       {
         id: 'product-rooms',
@@ -1997,8 +1997,8 @@ describe('행사 호텔 예약·결제 통합 플랫폼 구조화 detail RED 계
 const createValidRelationshipDiagram = (): FeatureRelationshipDiagram => ({
   id: 'core-product-relationships',
   title: 'Core Product 관계도',
-  purpose: '공통 Product와 객실·관광·주문·재고 관계를 설명한다.',
-  summary: 'Products를 중심으로 세부 모델과 주문·재고가 연결된다.',
+  purpose: '공통 Product와 객실, 관광, 주문, 재고 관계를 설명한다.',
+  summary: 'Products를 중심으로 세부 모델과 주문과 재고가 연결된다.',
   textAlternative: '여섯 엔터티와 여섯 관계의 방향과 cardinality를 텍스트로 제공한다.',
   entities: [
     { id: 'products', label: 'Products', description: '공통 상품 부모다.', role: 'parent' },
@@ -2775,7 +2775,7 @@ describe('구조화 작업물 상세 계약', () => {
         value: '11개',
         kind: 'reported',
         asOf: '2026-08-20',
-        evidence: '하네스 적용 저장소 현황과 사용자 인터뷰에서 확인한 누적 범위'
+        evidence: '지금까지 하네스를 적용한 프로젝트 수입니다.'
       },
       {
         id: 'production-projects',
@@ -2783,7 +2783,7 @@ describe('구조화 작업물 상세 계약', () => {
         value: '8개',
         kind: 'reported',
         asOf: '2026-08-20',
-        evidence: '적용 프로젝트 중 운영 환경에서 사용 중인 프로젝트 현황'
+        evidence: '그중 실제 운영 환경에서 쓰고 있는 프로젝트입니다.'
       },
       {
         id: 'team-users',
@@ -2791,7 +2791,7 @@ describe('구조화 작업물 상세 계약', () => {
         value: '3명',
         kind: 'reported',
         asOf: '2026-08-20',
-        evidence: '실제 하네스를 사용하고 피드백을 제공한 팀원 수'
+        evidence: '하네스를 직접 쓰고 피드백을 준 팀원입니다.'
       },
       {
         id: 'jenkins-compute-estimate',
@@ -2799,17 +2799,16 @@ describe('구조화 작업물 상세 계약', () => {
         value: '$151.84/월',
         kind: 'estimated',
         asOf: '2026-08-20',
-        evidence: 'AWS 서울 리전 Linux On-Demand t3.large 2대 × 월 730시간 공개 가격 기준',
-        caveat:
-          '현재 공개 가격으로 다시 산정한 컴퓨팅 비용이며 과거 실제 청구액이 아닙니다. 스토리지, 네트워크, 세금 등 컴퓨팅 외 비용은 포함하지 않습니다.'
+        evidence: 'AWS 서울 리전 공개 가격 기준으로 t3.large(Linux) 2대를 월 730시간 켜 둔 비용을 계산했습니다.',
+        caveat: '당시 실제 청구액이 아니며, 스토리지, 네트워크, 세금 같은 다른 비용은 빠져 있습니다.'
       },
       {
         id: 'hotel-deployment-time',
         label: '5개 호텔 배포 시간',
-        value: '약 15분 → 약 3분',
+        value: '약 15분에서 약 3분으로',
         kind: 'measured',
         asOf: '2026-08-20',
-        evidence: '기존 순차 배포와 변경 범위 기반 병렬 matrix의 실행 화면 시간 비교'
+        evidence: '순차 배포와 변경 범위 기반 병렬 배포의 실행 화면 시간을 비교했습니다.'
       },
       {
         id: 'environment-mix-recurrence',
@@ -2817,8 +2816,8 @@ describe('구조화 작업물 상세 계약', () => {
         value: '전환 후 미발생',
         kind: 'reported',
         asOf: '2026-08-20',
-        evidence: 'Infisical 환경과 workflow 조회 경계를 분리한 뒤 운영 관찰 결과',
-        caveat: '원인 전체를 Jenkins로 단정하거나 향후 발생 가능성이 0이라고 주장하지 않습니다.'
+        evidence: 'Infisical 환경과 workflow의 조회 범위를 나눈 뒤로는 같은 문제를 보지 못했습니다.',
+        caveat: '원인을 끝까지 밝히지는 못했고, 앞으로 절대 생기지 않는다는 뜻도 아닙니다.'
       }
     ]);
     expect(detail?.demo).toBeUndefined();
@@ -2841,7 +2840,7 @@ describe('구조화 작업물 상세 계약', () => {
     const detail = getFeatureDetailBySlug('codi-harness-dx-platform');
     const swimlanes = detail?.swimlanes ?? [];
 
-    expect(swimlanes.map(({ title }) => title)).toEqual(['설계·개발·검증', 'CI/CD·시크릿·배포']);
+    expect(swimlanes.map(({ title }) => title)).toEqual(['설계, 개발, 검증', 'CI/CD, 시크릿, 배포']);
     expect(new Set(swimlanes.map(({ id }) => id)).size).toBe(2);
     expect(validateFeatureDetail(detail!)).toEqual([]);
     expect(new Set(swimlanes.flatMap(({ edges }) => edges.map(({ kind }) => kind)))).toEqual(
@@ -2863,21 +2862,21 @@ describe('구조화 작업물 상세 계약', () => {
     );
 
     expect(flow).toBeDefined();
-    expect(flow?.title).toBe('설계·개발·검증');
+    expect(flow?.title).toBe('설계, 개발, 검증');
     expect(flow?.lanes).toEqual([
       { id: 'user', label: '사용자' },
       { id: 'agent', label: 'AI 에이전트' },
-      { id: 'delivery', label: '계획·구현' },
-      { id: 'verification', label: '리뷰·검증' }
+      { id: 'delivery', label: '계획과 구현' },
+      { id: 'verification', label: '리뷰와 검증' }
     ]);
     expect(flow?.steps.slice(0, 6).map(({ id, laneId, row, shape, label }) => [id, laneId, row, shape, label])).toEqual(
       [
-        ['request', 'user', 0, 'start', '요청·맥락 전달'],
+        ['request', 'user', 0, 'start', '요청과 맥락 전달'],
         ['define', 'agent', 1, 'process', '문제 정의'],
-        ['plan', 'delivery', 2, 'process', '명세·계획'],
+        ['plan', 'delivery', 2, 'process', '명세와 계획'],
         ['approve', 'user', 3, 'decision', '승인'],
-        ['implement', 'delivery', 4, 'process', '테스트·구현'],
-        ['verify', 'verification', 5, 'decision', '리뷰·검증']
+        ['implement', 'delivery', 4, 'process', '테스트와 구현'],
+        ['verify', 'verification', 5, 'decision', '리뷰와 검증']
       ]
     );
     expect(flow?.steps.slice(6).map(({ id, laneId, row, shape, label }) => [id, laneId, row, shape, label])).toEqual([
@@ -3021,12 +3020,12 @@ describe('구조화 작업물 상세 계약', () => {
       {
         id: 'failed-verification',
         trigger: '검증 실패',
-        response: '테스트·구현 단계로 돌아가 수정한 뒤 다시 검증합니다.',
+        response: '테스트와 구현 단계로 돌아가 수정한 뒤 다시 검증합니다.',
         edgeIds: ['verification-return']
       }
     ]);
     expect(flow?.summary).toBe(
-      '요청·맥락 전달에서 시작해 문제 정의, 명세·계획, 승인, 테스트·구현, 리뷰·검증 순서로 진행하며 검증을 통과하면 완료합니다.'
+      '요청과 맥락 전달에서 시작해 문제 정의, 명세와 계획, 승인, 테스트와 구현, 리뷰와 검증 순서로 진행하며 검증을 통과하면 완료합니다.'
     );
   });
 
@@ -3036,7 +3035,7 @@ describe('구조화 작업물 상세 계약', () => {
     );
 
     expect(flow).toBeDefined();
-    expect(flow?.title).toBe('CI/CD·시크릿·배포');
+    expect(flow?.title).toBe('CI/CD, 시크릿, 배포');
     expect(flow?.lanes).toEqual([
       { id: 'repository', label: 'GitHub 저장소' },
       { id: 'actions', label: 'GitHub Actions' },
@@ -3050,7 +3049,7 @@ describe('구조화 작업물 상세 계약', () => {
     ).toEqual([
       ['detect', 'repository', 0, 'start', '변경 감지'],
       ['quality', 'actions', 1, 'decision', '품질 검사'],
-      ['target', 'actions', 2, 'process', '환경·대상 결정'],
+      ['target', 'actions', 2, 'process', '환경과 대상 결정'],
       ['secrets', 'infisical', 3, 'decision', '시크릿 조회'],
       ['deploy', 'deployment', 4, 'process', '병렬 배포'],
       ['confirm', 'deployment', 5, 'end', '결과 확인']
@@ -3154,13 +3153,13 @@ describe('구조화 작업물 상세 계약', () => {
       },
       {
         id: 'environment-secret-mismatch',
-        trigger: '환경·시크릿 불일치',
+        trigger: '환경과 시크릿 불일치',
         response: '배포를 중단하고 설정을 수정한 뒤 workflow를 처음부터 다시 실행합니다.',
         edgeIds: ['secrets-stop', 'stopped-retry']
       }
     ]);
     expect(flow?.summary).toBe(
-      '변경 감지에서 시작해 품질 검사, 환경·대상 결정, 시크릿 조회, 병렬 배포, 결과 확인 순서로 진행합니다.'
+      '변경 감지에서 시작해 품질 검사, 환경과 대상 결정, 시크릿 조회, 병렬 배포, 결과 확인 순서로 진행합니다.'
     );
   });
 
@@ -3302,7 +3301,7 @@ describe('구조화 작업물 상세 계약', () => {
 
     expect(feature?.content).toBeUndefined();
     expect(feature?.description).toBe(
-      '팀원과 AI 에이전트가 프로젝트마다 다르게 수행하던 설계·검증·배포 절차를 공통 정책, CLI와 CI/CD로 집행하는 사내 개발 운영 플랫폼입니다.'
+      '팀원과 AI 에이전트가 프로젝트마다 다르게 수행하던 설계, 검증, 배포 절차를 공통 정책, CLI와 CI/CD로 집행하는 사내 개발 운영 플랫폼입니다.'
     );
     expect(feature?.overview).toContain('Jenkins 비용과 운영 부담을 줄이는 것에서 시작했지만');
     expect(feature?.overview).toContain('프로젝트가 시작되고 계획되고 검증되고 배포되는 기준');
@@ -3314,9 +3313,9 @@ describe('구조화 작업물 상세 계약', () => {
     const detail = getFeatureDetailBySlug('codi-harness-dx-platform');
 
     expect(detail?.role).toContain('하네스 아키텍처와 파일 소유권 정책');
-    expect(detail?.role).toContain('프로젝트 초기화·진단과 AI 작업 규칙 자동화');
-    expect(detail?.role).toContain('CI/CD·시크릿 구조와 실제 프로젝트 적용·운영 검증');
-    expect(detail?.problem).toContain('저장소 구조, CI/CD workflow, 브랜치·환경 매핑과 시크릿 경로');
+    expect(detail?.role).toContain('프로젝트 초기화와 진단, AI 작업 규칙 자동화');
+    expect(detail?.role).toContain('CI/CD와 시크릿 구조, 실제 프로젝트 적용과 운영 검증');
+    expect(detail?.problem).toContain('저장소 구조, CI/CD workflow, 브랜치와 환경 매핑, 시크릿 경로');
     expect(detail?.problem).toContain('spec 문서화, TDD, 담당 코드 영역, 스킬 선택과 위험 명령 기준');
     expect(detail?.problem).toContain('다른 호텔의 환경변수가 섞이는 문제');
   });
@@ -3348,13 +3347,13 @@ describe('구조화 작업물 상세 계약', () => {
   it('대표 설계는 두 도구 전환 이유와 검증 근거 또는 trade-off를 연결한다', () => {
     const implementation = getFeatureDetailBySlug('codi-harness-dx-platform')?.implementation ?? '';
 
-    expect(implementation).toContain('GSD → Spec Kit');
+    expect(implementation).toContain('GSD에서 Spec Kit으로');
     expect(implementation).toContain('문서 양식 통제와 사용자 의견 반영');
-    expect(implementation).toContain('GStack → Playwright MCP');
+    expect(implementation).toContain('GStack에서 Playwright MCP로');
     expect(implementation).toContain('약 5주간 사용량');
     expect(implementation).toContain('browse 외 활용이 크지 않아');
     expect(implementation).toContain('업데이트 구현은 복잡해졌지만');
-    expect(implementation).toContain('향후 발생 가능성이 0이라는 주장이 아니라 현재 운영 관찰 범위');
+    expect(implementation).toContain('앞으로도 생기지 않는다고 장담할 수는 없습니다');
   });
 
   it('lock 대조를 파일 존재가 아니라 upstream 내용 비교로 설명한다', () => {
@@ -3453,8 +3452,8 @@ describe('구조화 작업물 상세 계약', () => {
     const detail = getFeatureDetailBySlug('codi-harness-dx-platform');
 
     expect(detail?.outcomes).toContain('변경 범위를 계산한 병렬 matrix');
-    expect(detail?.outcomes).toContain('Infisical의 환경·목적별 조회 경계');
-    expect(detail?.outcomes).toContain('CLI·doctor와 공통 정책');
+    expect(detail?.outcomes).toContain('Infisical의 환경과 목적별 조회 경계');
+    expect(detail?.outcomes).toContain('CLI와 doctor, 공통 정책');
     expect(detail?.outcomes).toContain('월 $151.84 컴퓨팅 추정치');
     // 회고는 본문 문장을 되풀이하지 않고, 본문이 다루지 않은 교훈과 한계를 남긴다.
     expect(detail?.retrospective).toContain('존재가 아니라 작동을');
@@ -3542,7 +3541,7 @@ describe('구조화 작업물 상세 계약', () => {
           'stop-duplicate',
           'exception',
           'stop',
-          '같은 세션·같은 요청 2초 이내: PMS 호출 전 차단'
+          '같은 세션, 같은 요청 2초 이내: PMS 호출 전 차단'
         ],
         ['call-pms-process-reservation', 'call-pms', 'process-pms-reservation', 'normal', 'continue', null],
         [
@@ -3604,7 +3603,7 @@ describe('구조화 작업물 상세 계약', () => {
       const feature = getFeatureBySlug(slug);
       const target = detail();
 
-      expect(feature?.period).toBe('2023.05 – 현재');
+      expect(feature?.period).toBe('2023.05 ~ 현재');
       expect(feature?.content).toBeUndefined();
       expect(target).not.toBeNull();
       expect(validateFeatureDetail(target as FeatureDetailDto, slug)).toEqual([]);
@@ -3621,14 +3620,14 @@ describe('구조화 작업물 상세 계약', () => {
         ...(flow?.exceptions ?? []).flatMap(({ trigger, response }) => [trigger, response])
       ].join('\n');
 
-      const initialBuildMetric = highlights.find(({ value }) => value === '2023.05 – 2023.06');
-      const observedOperationMetric = highlights.find(({ value }) => value === '2023년 오픈 – 현재');
+      const initialBuildMetric = highlights.find(({ value }) => value === '2023.05 ~ 2023.06');
+      const observedOperationMetric = highlights.find(({ value }) => value === '2023년 오픈 ~ 현재');
       const trafficMetric = highlights.find(({ value }) => value === '수백만 건');
 
       expect(highlights).toHaveLength(3);
       expect(initialBuildMetric).toMatchObject({ kind: 'reported', asOf: '2023.06' });
       expect(observedOperationMetric).toMatchObject({ kind: 'reported', asOf: '2026-09' });
-      expect(trafficMetric).toMatchObject({ kind: 'measured', asOf: '운영 유지보수 과정' });
+      expect(trafficMetric).toMatchObject({ kind: 'measured', asOf: '유지보수 중 확인' });
       for (const metric of highlights) {
         expect(metric.label.trim()).not.toBe('');
         expect(metric.value.trim()).not.toBe('');
@@ -3636,11 +3635,11 @@ describe('구조화 작업물 상세 계약', () => {
         expect(metric.asOf.trim()).not.toBe('');
         expect(metric.evidence.trim()).not.toBe('');
       }
-      expect(trafficMetric?.caveat).toMatch(/정확.*전수.*(?:복원|재구성).*(?:않|못)/);
+      expect(trafficMetric?.caveat).toMatch(/정확한 건수.*남아 있지 않/);
 
       expect(target?.swimlanes).toHaveLength(1);
       expect(flow?.id).toBe(swimlaneId);
-      expect(flow?.title).toBe('예약 요청·중복 방어·외부 장애 안내 흐름');
+      expect(flow?.title).toBe('예약 요청, 중복 방어, 외부 장애 안내 흐름');
       expect(flow?.archify).toEqual({ url: archifyUrl });
       expect(flow?.lanes).toEqual([
         { id: 'user', label: '예약 사용자' },
@@ -3766,8 +3765,8 @@ describe('중앙 회원 관리·인증 서버 구조화 상세 계약', () => {
     const target = feature();
     const text = `${target?.description ?? ''}\n${target?.overview ?? ''}\n${target?.period ?? ''}`;
 
-    expect(target?.title).toBe('중앙 회원 관리·인증 서버 설계 및 구축');
-    expect(target?.period).toBe('2024.07 – 2025.06');
+    expect(target?.title).toBe('중앙 회원 관리와 인증 서버 설계 및 구축');
+    expect(target?.period).toBe('2024.07 ~ 2025.06');
     expect(text).toContain('첫 운영 서비스');
     expect(text).not.toMatch(/다수의? (?:사내 )?서비스.*통합|SSO 서버/);
   });
@@ -3964,13 +3963,13 @@ describe('호텔 예약 플랫폼 구조화 상세 데이터', () => {
     };
 
     expect(createHash('sha256').update(sourceBuffer).digest('hex')).toBe(
-      'b5472af8952722b9b5fea87fc930f2c5880634ff8da5f17f16c6aaa4f819c419'
+      '47fab6ef15585551bd12acca2586271a32d5b93326c54dbb1200d78bad34c173'
     );
     expect(createHash('sha256').update(artifactBuffer).digest('hex')).toBe(
-      'a23ebd2219cda3bad5deccc3461e7d6522cfc90d5e34d6d4dffd5469817f49d3'
+      'c76df1236ef12d5470d016763e390ea4a7d8a75446243141da034785fdb4e71a'
     );
-    expect(statSync(sourcePath).size).toBe(4_355);
-    expect(statSync(artifactPath).size).toBe(714_531);
+    expect(statSync(sourcePath).size).toBe(4_365);
+    expect(statSync(artifactPath).size).toBe(714_581);
     expect(source.nodes).toHaveLength(10);
     expect(source.edges).toHaveLength(12);
     expect(source.edges).toContainEqual(
@@ -4137,7 +4136,7 @@ describe('호텔 예약 플랫폼 구조화 상세 데이터', () => {
       'place-rsconfig': '동작은 같고 값만 다름',
       'delegate-platform': '플랫폼 고유 화면 또는 로직',
       'build-platforms': 'build-time alias로 대상 선택',
-      'verify-platforms': 'alias·경로 계약과 주요 흐름 확인',
+      'verify-platforms': 'alias와 경로 계약, 주요 흐름 확인',
       'deploy-platforms': '검증된 플랫폼별 산출물 배포',
       'audit-operational-delta': '변경 의도와 범위 비교',
       'port-missing-delta': '누락 변경을 맞는 경계로 이식'
@@ -4148,7 +4147,7 @@ describe('호텔 예약 플랫폼 구조화 상세 데이터', () => {
     expect(source.lanes).toEqual([
       { id: 'requirement', label: '요구사항' },
       { id: 'code-boundary', label: '코드 경계' },
-      { id: 'delivery', label: '검증·배포' }
+      { id: 'delivery', label: '검증과 배포' }
     ]);
     expect(source.nodes).toHaveLength(flow.steps.length);
     expect(source.nodes.map(({ id, label }) => ({ id, label }))).toEqual(
@@ -4305,7 +4304,7 @@ describe('호텔 예약 플랫폼 구조화 상세 데이터', () => {
     expect(labels).toMatch(/rsConfig/);
     expect(labels).toMatch(/platform/);
     expect(labels).toMatch(/플랫폼별 빌드/);
-    expect(labels).toMatch(/계약·동작 검증/);
+    expect(labels).toMatch(/계약과 동작 검증/);
     expect(labels).toMatch(/호텔별 운영 폴더 배포/);
     expect(labels).toMatch(/운영 브랜치 감사/);
     expect(labels).toMatch(/수동 이식/);
@@ -4321,7 +4320,7 @@ describe('호텔 예약 플랫폼 구조화 상세 데이터', () => {
     const flow = detail()?.swimlanes?.[0];
     const visualText = JSON.stringify(flow);
 
-    expect(flow?.purpose).toMatch(/변경[^.]*배치[^.]*검증·배포[^.]*패리티/);
+    expect(flow?.purpose).toMatch(/변경[^.]*배치[^.]*검증하고 배포[^.]*패리티/);
     expect(visualText).not.toMatch(/NICEPAY|sessionStorage|결제 복귀/);
   });
 });

@@ -66,6 +66,24 @@ available:
   or generally useful practice. Label it as such; do not rewrite it as an
   alternative reviewed or implementation performed at the time.
 
+## Public wording
+
+The classes above are working notes. Keep the class in the metric `kind` field
+and the evidence matrix, and never print its name in public copy.
+
+- Write in the owner's first person. The owner is the author, not a "user" who
+  reported something: write "직접 확인했습니다", not "사용자 보고값입니다" or
+  "인터뷰 확인값입니다".
+- State a limit as a plain sentence a visitor can use. Drop notes that only
+  record how the agent verified something.
+- Use punctuation people type: join two words with "와/과", three or more with
+  commas, write periods with "~", and avoid `·`, `—`, and `→` inside sentences,
+  titles, and labels. Text diagrams in code blocks may keep arrows, and the UI
+  may keep a spaced `·` between metadata such as a date and a reading time.
+
+Owner decision, 2026-12-29. `content-quality.test.ts` enforces the punctuation
+and class-name rules.
+
 ## Unsupported-claim boundary
 
 Do not invent or strengthen:

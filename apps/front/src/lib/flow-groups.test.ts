@@ -36,7 +36,7 @@ describe('groupFlowBranches', () => {
     expect(groups[2].map(({ label }) => label)).toEqual([
       'core에 공통 동작 배치',
       'rsConfig에 값 배치',
-      'platform에 화면·로직 배치'
+      'platform에 화면과 로직 배치'
     ]);
   });
 

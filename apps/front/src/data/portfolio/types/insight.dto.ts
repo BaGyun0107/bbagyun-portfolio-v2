@@ -110,7 +110,6 @@ export interface InsightDataFlowVisual extends InsightVisualBase {
 
 export interface InsightBeforeAfterVisual extends InsightVisualBase {
   variant: 'before-after';
-  showActorRoleLabels?: boolean;
   panels: [InsightArchitecturePanel, InsightArchitecturePanel];
 }
 

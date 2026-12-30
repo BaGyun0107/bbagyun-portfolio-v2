@@ -1,8 +1,6 @@
 import type { FeatureMetric } from '@/data/portfolio';
 import { formatKoreanPeriod } from '@/lib/format-date';
 
-import { METRIC_SCOPE_LABEL, getMetricNote } from './metric-labels';
-
 interface ProjectEvidenceTableProps {
   highlights: FeatureMetric[];
 }
@@ -48,12 +46,8 @@ export function ProjectEvidenceTable({ highlights }: ProjectEvidenceTableProps) 
               {formatKoreanPeriod(metric.value)}
             </td>
             <td role='cell' className='block py-0.5 text-muted-foreground tablet:table-cell tablet:py-3.5'>
-              {getMetricNote(metric)} · {formatKoreanPeriod(metric.evidence)}
-              {metric.caveat ? (
-                <span className='mt-1.5 block'>
-                  {METRIC_SCOPE_LABEL[metric.kind]}: {formatKoreanPeriod(metric.caveat)}
-                </span>
-              ) : null}
+              {formatKoreanPeriod(metric.asOf)} · {formatKoreanPeriod(metric.evidence)}
+              {metric.caveat ? <span className='mt-1.5 block'>{formatKoreanPeriod(metric.caveat)}</span> : null}
             </td>
           </tr>
         ))}

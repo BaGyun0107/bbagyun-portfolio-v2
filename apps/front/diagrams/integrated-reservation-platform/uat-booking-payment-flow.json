@@ -2,7 +2,7 @@
   "schema_version": 2,
   "diagram_type": "workflow",
   "meta": {
-    "title": "고객사 UAT 예약·결제 흐름",
+    "title": "고객사 UAT 예약과 결제 흐름",
     "output": "public/diagrams/integrated-reservation-platform/uat-booking-payment-flow.html",
     "animation": "none",
     "quality_profile": "showcase"
@@ -11,7 +11,7 @@
     { "id": "customer-operator", "label": "고객사 운영자" },
     { "id": "user", "label": "사용자" },
     { "id": "nextjs-bff", "label": "Next.js BFF" },
-    { "id": "nest-api-db", "label": "Nest API·DB" },
+    { "id": "nest-api-db", "label": "Nest API와 DB" },
     { "id": "pg-test", "label": "PG 테스트" }
   ],
   "mainPath": [
@@ -39,7 +39,7 @@
       "col": 0,
       "width": 176,
       "type": "frontend",
-      "label": "행사·호텔·객실·재고 등록",
+      "label": "행사, 호텔, 객실, 재고 등록",
       "sublabel": "UAT 운영 설정"
     },
     {
@@ -48,7 +48,7 @@
       "col": 1,
       "width": 140,
       "type": "frontend",
-      "label": "객실 조회·예약 요청",
+      "label": "객실 조회와 예약 요청",
       "sublabel": "PG 테스트 결제 요청"
     },
     {
@@ -95,7 +95,7 @@
       "width": 124,
       "type": "security",
       "label": "PG 승인 실패 기록",
-      "sublabel": "CANCELLED · ABORTED",
+      "sublabel": "CANCELLED, ABORTED",
       "tag": "재고 자동 복구 미완성"
     },
     {
@@ -103,7 +103,7 @@
       "lane": "nest-api-db",
       "col": 5,
       "type": "database",
-      "label": "주문·결제 확정",
+      "label": "주문과 결제 확정",
       "sublabel": "승인 결과 내부 반영"
     },
     {
@@ -112,7 +112,7 @@
       "col": 5,
       "width": 152,
       "type": "frontend",
-      "label": "관리자 예약 확인·취소",
+      "label": "관리자 예약 확인과 취소",
       "sublabel": "고객사 UAT 완료"
     }
   ],

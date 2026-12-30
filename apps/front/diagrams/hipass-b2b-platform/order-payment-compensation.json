@@ -2,7 +2,7 @@
   "schema_version": 2,
   "diagram_type": "workflow",
   "meta": {
-    "title": "주문·결제·보상 취소 흐름",
+    "title": "주문, 결제, 보상 취소 흐름",
     "quality_profile": "showcase",
     "legend": {
       "mode": "hidden"
@@ -15,7 +15,7 @@
     },
     {
       "id": "order-server",
-      "label": "하이패스 서버·주문 DB"
+      "label": "하이패스 서버와 주문 DB"
     },
     {
       "id": "payment",
@@ -28,7 +28,7 @@
       "lane": "client",
       "col": 0,
       "type": "frontend",
-      "label": "주문·결제 요청",
+      "label": "주문과 결제 요청",
       "width": 136
     },
     {
@@ -76,7 +76,7 @@
       "lane": "order-server",
       "col": 3,
       "type": "backend",
-      "label": "rollback·결제 취소 요청",
+      "label": "rollback과 결제 취소 요청",
       "width": 190
     },
     {
@@ -84,7 +84,7 @@
       "lane": "payment",
       "col": 4,
       "type": "external",
-      "label": "결제 취소 성공·보상 종료",
+      "label": "결제 취소 성공, 보상 종료",
       "width": 190
     },
     {
@@ -92,7 +92,7 @@
       "lane": "payment",
       "col": 5,
       "type": "external",
-      "label": "취소 API 실패·복구 미구현",
+      "label": "취소 API 실패, 복구 미구현",
       "width": 220
     }
   ],

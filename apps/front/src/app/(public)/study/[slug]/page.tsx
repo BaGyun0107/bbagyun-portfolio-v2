@@ -59,7 +59,7 @@ export default async function StudyDetailPage({ params }: StudyDetailPageProps) 
           <MarkdownViewer content={content} />
           <DetailList
             items={[
-              { term: '기술 스택 및 키워드', content: <span>{study.techStack.join(' · ')}</span> },
+              { term: '기술 스택 및 키워드', content: <span>{study.techStack.join(', ')}</span> },
               {
                 term: '관련 인사이트',
                 content: relatedInsights.map(({ slug: insightSlug, title }) => (

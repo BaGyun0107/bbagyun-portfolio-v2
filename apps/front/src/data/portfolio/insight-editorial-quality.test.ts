@@ -277,7 +277,7 @@ const INSIGHT_INVENTORY: readonly InsightInventoryItem[] = [
   },
   {
     slug: 'optimizing-770k-text-search-in-rdbms',
-    title: 'LIKE에서 FULLTEXT·토큰 검증까지: RDBMS 검색을 단계적으로 개선한 과정',
+    title: 'LIKE에서 FULLTEXT와 토큰 검증까지: RDBMS 검색을 단계적으로 개선한 과정',
     route: '/insights/optimizing-770k-text-search-in-rdbms',
     sourceSlug: 'hanmaum-science-institute'
   },
@@ -301,7 +301,7 @@ const INSIGHT_INVENTORY: readonly InsightInventoryItem[] = [
   },
   {
     slug: 'config-driven-architecture-react',
-    title: 'Config 이후의 경계: 멀티플랫폼 React를 core·rsConfig·platform으로 나눈 이유',
+    title: 'Config 이후의 경계: 멀티플랫폼 React를 core, rsConfig, platform으로 나눈 이유',
     route: '/insights/config-driven-architecture-react',
     sourceSlug: 'hotel-reservation-platform'
   },
@@ -450,7 +450,7 @@ const PROJECT_CASE_MEANING_CONTRACTS: readonly MeaningContract[] = [
     meanings: {
       role: /모든 요청을 PHP Proxy로 보내도록 변경/,
       problem: /개발계 테스트[^#]*빌드[^#]*API Key/,
-      constraint: /API Key·Secret·인증 헤더[^#]*반드시 서버/,
+      constraint: /API Key, Secret, 인증 헤더[^#]*반드시 서버/,
       implementation: /JWT 쿠키 검증[^#]*PHP 미들웨어[^#]*외부 API[^#]*내부 API/,
       outcome: /API Key가 React 빌드 결과에 포함되는 경로를 서버 쪽으로 옮겼/,
       limitation: /제3자가 키를 악용한 일은 없|당시 구현을 BFF였다고 소급해 부르지는 않습니다/
@@ -470,7 +470,7 @@ const PROJECT_CASE_MEANING_CONTRACTS: readonly MeaningContract[] = [
   {
     slug: 'nextjs-nestjs-domain-separation-and-bff',
     meanings: {
-      role: /행사 호텔 예약·결제 플랫폼/,
+      role: /행사 호텔 예약과 결제 플랫폼/,
       problem: /A-domain\.com[^#]*api\.A-domain\.com[^#]*쿠키[^#]*(?:저장|전달)/,
       constraint: /정확한 실패 원인[^#]*단정하지 않/,
       implementation: /(?=[\s\S]*\/bff)(?=[\s\S]*Next\.js rewrite)(?=[\s\S]*Cloudflare)(?=[\s\S]*고정 IP)/,
@@ -556,18 +556,18 @@ describe('호텔 예약 플랫폼 코드 경계 인사이트 계약', () => {
     const target = insight();
     const publicText = `${target?.excerpt ?? ''}\n${target?.content ?? ''}`;
 
-    expect(target?.title).toBe('Config 이후의 경계: 멀티플랫폼 React를 core·rsConfig·platform으로 나눈 이유');
+    expect(target?.title).toBe('Config 이후의 경계: 멀티플랫폼 React를 core, rsConfig, platform으로 나눈 이유');
     expect(target?.featureSlug).toBe('hotel-reservation-platform');
     expect(target?.editorial).toMatchObject({
       type: 'project-case',
       visualAssessment: {
         decision: 'provided',
         kind: 'data-flow',
-        question: '공통 동작, 값 차이, 화면·로직 차이는 각각 어디에 배치할 것인가?',
+        question: '공통 동작, 값 차이, 화면과 로직 차이는 각각 어디에 배치할 것인가?',
         nonDuplicationReason: expect.stringMatching(/작업물[^.]*연혁|코드 배치 기준/)
       }
     });
-    expect(publicText).toMatch(/모든 플랫폼[^#]*core[^#]*값[^#]*rsConfig[^#]*화면·로직[^#]*platform/i);
+    expect(publicText).toMatch(/모든 플랫폼[^#]*core[^#]*값[^#]*rsConfig[^#]*화면과 로직[^#]*platform/i);
     expect(publicText).toMatch(/플랫폼별[^.\n]*(?:빌드|build)[^.\n]*(?:배포|deploy)/i);
     expect(publicText).toMatch(/runtime|런타임[^#]*(?:그대로 적용하지|적합하지)/i);
     expect(publicText).toMatch(/contract|계약[^#]*(?:행동|패리티)[^#]*(?:검증|비용)/i);
@@ -585,7 +585,7 @@ describe('호텔 예약 플랫폼 코드 경계 인사이트 계약', () => {
     );
     expect(visual.edges.every(({ outcome }) => outcome === 'normal')).toBe(true);
     expect(visual.edges.map(({ label }) => label)).toEqual(
-      expect.arrayContaining(['모든 플랫폼 공통', '값만 다름', '화면·로직 차이'])
+      expect.arrayContaining(['모든 플랫폼 공통', '값만 다름', '화면과 로직 차이'])
     );
   });
 });
@@ -616,7 +616,7 @@ describe('호텔 예약 플랫폼 route-scoped Context 인사이트 계약', () 
     expect(publicText).toMatch(/생명주기/);
     expect(publicText).toMatch(/접근 권한[^#]*(?:아니|보장하지)/);
     expect(publicText).toMatch(/성능[^#]*(?:자동|보장하지)/);
-    expect(publicText).not.toMatch(/Provider Hell|Zustand|React Query|NICEPAY|가격·재고|PG 승인/);
+    expect(publicText).not.toMatch(/Provider Hell|Zustand|React Query|NICEPAY|가격과 재고|PG 승인/);
     expect(publicText).not.toMatch(/순차성[^#]*(?:보장|강제)|리렌더링[^#]*(?:개선|제거|최적화)/);
   });
 
@@ -831,7 +831,7 @@ describe('시각 자료 판정 validator RED 계약', () => {
       const visualAssessment: VisualAssessment = {
         decision: 'provided',
         kind: 'data-flow',
-        rationale: '정상·예외 경로를 함께 보여 줍니다.',
+        rationale: '정상과 예외 경로를 함께 보여 줍니다.',
         question: '데이터는 어디에서 실패하고 복구되는가?',
         textAlternative: '정상 경로와 실패 후 복구 경로를 순서대로 설명합니다.',
         nonDuplicationReason: '작업물의 전체 흐름 대신 복구 분기만 확대합니다.',
@@ -866,7 +866,7 @@ describe('typed 인사이트 시각 자료 validator RED 계약', () => {
     nodes: [
       { id: 'state', label: 'DB PROCESSING', detail: '지급 판단 기준', role: 'state' },
       { id: 'payout', label: '지급 호출', detail: 'JSON 입력 사용', role: 'action' },
-      { id: 'success', label: '성공', detail: '완료·제거', role: 'terminal' },
+      { id: 'success', label: '성공', detail: '완료와 제거', role: 'terminal' },
       { id: 'failure', label: '실패', detail: '입력 보존', role: 'terminal' }
     ],
     edges: [
@@ -981,12 +981,12 @@ describe('typed 인사이트 시각 자료 validator RED 계약', () => {
         { id: 'change', label: '변경 요구', detail: '차이의 성격 확인', role: 'state' },
         { id: 'core', label: 'core', detail: '공통 동작', role: 'terminal' },
         { id: 'config', label: 'rsConfig', detail: '값 차이', role: 'terminal' },
-        { id: 'platform', label: 'platform', detail: '화면·로직 차이', role: 'terminal' }
+        { id: 'platform', label: 'platform', detail: '화면과 로직 차이', role: 'terminal' }
       ],
       edges: [
         { id: 'to-core', from: 'change', to: 'core', label: '모든 플랫폼 공통', outcome: 'normal' },
         { id: 'to-config', from: 'change', to: 'config', label: '값만 다름', outcome: 'normal' },
-        { id: 'to-platform', from: 'change', to: 'platform', label: '화면·로직 차이', outcome: 'normal' }
+        { id: 'to-platform', from: 'change', to: 'platform', label: '화면과 로직 차이', outcome: 'normal' }
       ]
     };
     const assessment: VisualAssessment = {
@@ -1490,15 +1490,15 @@ describe('행사 호텔 예약·결제 인사이트 4→3 editorial RED 계약',
         'Express에 익숙했던 당시에는 인증과 쿠키 갱신을 Middleware에, 관리자 등급 확인을 Guard에 나눴습니다. 구현 당시의 선택을 합리화하지 않고, 지금 다시 설계한다면 Global Auth Guard와 별도 권한 Guard로 책임을 나누겠다는 판단까지 정리했습니다.',
       readTime: '5 min',
       tags: ['Backend', 'NestJS', 'Authentication', 'Architecture', 'Retrospective'],
-      contentSha256: 'febd1f465775093b3a44d7ef2996fd304a14e06c9d20e2cc37db97da325346b8'
+      contentSha256: '6ed982e0b2aa700e1d081ef3908f8754e7641e1d20f9119214db1af27ecbf071'
     },
     {
       slug: 'nextjs-nestjs-domain-separation-and-bff',
       excerpt:
-        'A-domain.com의 브라우저가 api.A-domain.com을 직접 호출할 때 인증 쿠키의 저장·전달 실패를 확인했습니다. Next.js reverse proxy로 요청 Origin을 맞춘 뒤 새로 드러난 Cloudflare 서버 요청 경계까지, 실제 구현과 스테이징 검증 범위로 정리했습니다.',
+        'A-domain.com의 브라우저가 api.A-domain.com을 직접 호출할 때 인증 쿠키의 저장과 전달 실패를 확인했습니다. Next.js reverse proxy로 요청 Origin을 맞춘 뒤 새로 드러난 Cloudflare 서버 요청 경계까지, 실제 구현과 스테이징 검증 범위로 정리했습니다.',
       readTime: '6 min',
       tags: ['Architecture', 'Next.js', 'NestJS', 'Authentication', 'BFF'],
-      contentSha256: 'ae87751accbc245560e222755fae2b071b3dcc7e9523bfe015de8ef61a8b6f47'
+      contentSha256: 'cfed884504013da8fcdb8df317545c2a9fc1347b01b8b08288b249fed6ceb60e'
     },
     {
       slug: 'https-and-plaintext-password-transmission',
@@ -1506,9 +1506,9 @@ describe('행사 호텔 예약·결제 인사이트 4→3 editorial RED 계약',
         '개발자 도구의 Request Payload를 네트워크 평문으로 오해해 비밀번호 전송용 클라이언트 암호화를 구현했다가 제거했습니다. 애플리케이션 Payload, TLS 전송과 서버 bcrypt 저장의 서로 다른 경계를 실제 경험 범위로 정리했습니다.',
       readTime: '5 min',
       tags: ['Security', 'HTTPS', 'Authentication', 'Frontend', 'Backend'],
-      contentSha256: '0984a25e6f41e893f991011ab7856be3dc80690914aba9134aaaa0b42472d5cd'
+      contentSha256: '41b095d9232cf0a1d05dce1d081ed886da9f87e029779881d80f369fa9cfff6c'
     }
-  ])('$slug는 사용자가 승인한 excerpt·readTime·tags·본문 hash를 그대로 제공한다', (fixture) => {
+  ])('$slug는 사용자가 승인한 excerpt, readTime, tags, 본문 hash를 그대로 제공한다', (fixture) => {
     const insight = getAllInsights().find(({ slug }) => slug === fixture.slug);
 
     expect(insight?.excerpt).toBe(fixture.excerpt);

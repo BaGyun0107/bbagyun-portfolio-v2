@@ -2,7 +2,7 @@
   "schema_version": 2,
   "diagram_type": "workflow",
   "meta": {
-    "title": "결제·보상취소 흐름",
+    "title": "결제와 보상취소 흐름",
     "quality_profile": "showcase",
     "legend": {
       "mode": "hidden"
@@ -19,7 +19,7 @@
     },
     {
       "id": "external-services",
-      "label": "결제사·PMS·티켓"
+      "label": "결제사, PMS, 티켓"
     }
   ],
   "nodes": [
@@ -52,7 +52,7 @@
       "lane": "external-services",
       "col": 3,
       "type": "backend",
-      "label": "예약·티켓 생성",
+      "label": "예약과 티켓 생성",
       "width": 142
     },
     {
@@ -125,14 +125,14 @@
       "id": "evaluate-complete",
       "from": "evaluate-result",
       "to": "complete-service",
-      "label": "예약·티켓 생성 확인",
+      "label": "예약과 티켓 생성 확인",
       "role": "main"
     },
     {
       "id": "evaluate-compensate",
       "from": "evaluate-result",
       "to": "auto-compensation",
-      "label": "응답 미도달·생성 실패·PHP 예외",
+      "label": "응답 미도달, 생성 실패, PHP 예외",
       "variant": "security",
       "role": "error"
     },

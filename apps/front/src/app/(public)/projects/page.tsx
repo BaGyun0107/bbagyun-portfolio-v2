@@ -45,7 +45,7 @@ export default function ProjectsPage() {
                   className='mt-1 text-[15px] leading-[1.75] text-muted-foreground tablet:text-base'
                 />
                 <span className='mt-1 font-mono text-[12.5px] leading-[1.7] text-muted-foreground'>
-                  {techStack.join(' · ')}
+                  {techStack.join(', ')}
                 </span>
               </span>
             </Link>

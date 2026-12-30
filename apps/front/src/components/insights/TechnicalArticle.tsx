@@ -57,7 +57,7 @@ export function TechnicalArticle({ insight, feature, study, prev, next }: Techni
         <MarkdownViewer content={insight.content} />
         <DetailList
           items={[
-            { term: '태그', content: <span>{insight.tags.join(' · ')}</span> },
+            { term: '태그', content: <span>{insight.tags.join(', ')}</span> },
             {
               term: '관련 작업물',
               content: feature ? <TextLink href={`/projects/${feature.slug}`}>{feature.title}</TextLink> : null

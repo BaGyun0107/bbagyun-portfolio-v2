@@ -5,13 +5,13 @@ const ROUTES = [
     path: '/projects/hotel-reservation-platform',
     heading: '호텔 예약 시스템 플랫폼화 및 구조 고도화',
     visualSelector: '[data-swimlane-card]',
-    question: '모든 플랫폼의 공통 동작은 core, 값 차이는 rsConfig, 화면·로직 차이는 platform에 둡니다.'
+    question: '모든 플랫폼의 공통 동작은 core, 값 차이는 rsConfig, 화면과 로직 차이는 platform에 둡니다.'
   },
   {
     path: '/insights/config-driven-architecture-react',
-    heading: 'Config 이후의 경계: 멀티플랫폼 React를 core·rsConfig·platform으로 나눈 이유',
+    heading: 'Config 이후의 경계: 멀티플랫폼 React를 core, rsConfig, platform으로 나눈 이유',
     visualSelector: '[data-insight-visual-summary="data-flow"]',
-    question: '공통 동작, 값 차이, 화면·로직 차이는 각각 어디에 배치할 것인가?'
+    question: '공통 동작, 값 차이, 화면과 로직 차이는 각각 어디에 배치할 것인가?'
   },
   {
     path: '/insights/context-api-encapsulation-and-router-level-isolation',
@@ -102,28 +102,10 @@ test.describe('호텔 예약 플랫폼 작업물과 인사이트 시각 계약',
         await expectNoDocumentOverflow(page, `${fixture.path} @ ${width}px`);
 
         if (fixture.path.startsWith('/insights/')) {
-          await page.getByRole('button', { name: /크게 보기$/ }).click();
-          const visual = page.locator('[data-insight-visual]');
-          await expectVisibleItemsFit(
-            visual.locator('[data-insight-node], [data-insight-edge], [data-insight-actor], [data-insight-connection]'),
-            `${fixture.path} @ ${width}px`
-          );
-
-          if (fixture.visualSelector.includes('data-flow')) {
-            await expectNoPairwiseOverlap(visual.locator('[data-insight-node]'), `${fixture.path}: nodes @ ${width}px`);
-            await expectNoPairwiseOverlap(visual.locator('[data-insight-edge]'), `${fixture.path}: edges @ ${width}px`);
-          } else {
-            for (const panel of await visual.locator('[data-insight-panel]').all()) {
-              await expectNoPairwiseOverlap(
-                panel.locator('[data-insight-actor]'),
-                `${fixture.path}: actors @ ${width}px`
-              );
-              await expectNoPairwiseOverlap(
-                panel.locator('[data-insight-connection]'),
-                `${fixture.path}: connections @ ${width}px`
-              );
-            }
-          }
+          const items = page.locator('[data-insight-visual-summary]').locator('ol > li, dl > div');
+          await expect(page.getByRole('button', { name: /크게 보기/ })).toHaveCount(0);
+          await expectVisibleItemsFit(items, `${fixture.path} @ ${width}px`);
+          await expectNoPairwiseOverlap(items, `${fixture.path} @ ${width}px`);
         }
       }
     });

@@ -45,16 +45,16 @@ export const REAL_INSIGHTS: SeedInsight[] = [
           '하네스가 Jenkins 제거에서 복사형 v1, CLI와 패리티 검증, 계획 정본화, 패키징과 멀티 세션 실험으로 발전한 단계를 시간 순서로 제공합니다.',
         question: '하네스는 Jenkins 제거에서 검증 가능한 사내 개발 운영 플랫폼까지 어떻게 발전했는가?',
         textAlternative:
-          'Jenkins 제거에서 출발해 v1 복사, CLI와 doctor, Claude Code·Codex 패리티, Spec Kit 계획 정본화, harness.lock 패키징, 감사·릴리스 게이트, 멀티 세션 실행 격리 실험으로 발전했습니다.',
+          'Jenkins 제거에서 출발해 v1 복사, CLI와 doctor, Claude Code와 Codex 패리티, Spec Kit 계획 정본화, harness.lock 패키징, 감사와 릴리스 게이트, 멀티 세션 실행 격리 실험으로 발전했습니다.',
         nonDuplicationReason:
-          '작업물은 현재 설계·개발·검증과 CI/CD·시크릿·배포 스윔레인을 보여 주고, 인사이트는 하네스가 단계별로 발전한 시간 관계를 보여 줍니다.'
+          '작업물은 현재 설계, 개발, 검증 스윔레인과 CI/CD, 시크릿, 배포 스윔레인을 보여 주고, 인사이트는 하네스가 단계별로 발전한 시간 관계를 보여 줍니다.'
       }
     },
     content: `## 규칙 문서가 아니라 같은 행동을 만드는 하네스
 
-공통 정책과 소유권 경계, \`./harness\` CLI와 doctor, Claude Code·Codex의 규칙 집행 방식, 회귀 검증과 패키징 구조까지 직접 설계하고 구현했습니다.
+공통 정책과 소유권 경계, \`./harness\` CLI와 doctor, Claude Code와 Codex의 규칙 집행 방식, 회귀 검증과 패키징 구조까지 직접 설계하고 구현했습니다.
 
-Spec Kit·Superpowers·Playwright MCP는 제가 만든 도구가 아닙니다. 각 도구의 역할을 구분하고, 하나의 작업 흐름과 검증 기준 안에서 동작하도록 선택하고 통합했습니다.
+Spec Kit, Superpowers, Playwright MCP는 제가 만든 도구가 아닙니다. 각 도구의 역할을 구분하고, 하나의 작업 흐름과 검증 기준 안에서 동작하도록 선택하고 통합했습니다.
 
 하네스를 만들며 가장 중요하게 본 질문은 다음과 같았습니다.
 
@@ -66,7 +66,7 @@ Spec Kit·Superpowers·Playwright MCP는 제가 만든 도구가 아닙니다. �
 
 처음 목적은 Jenkins 서버와 플러그인을 직접 관리해야 하는 부담을 줄이는 것이었습니다. 여러 프로젝트가 같은 서버와 배포 대기열을 사용했고, 환경변수도 Jenkins UI에 모여 있어 어떤 프로젝트와 환경의 값이 실제 배포에 사용되는지 추적하기 어려웠습니다.
 
-GitHub Actions와 Infisical로 옮기면서 서버 운영과 시크릿 관리 문제는 줄일 수 있었습니다. 그러나 workflow와 설정 파일을 프로젝트마다 복사하고, 저장소 구조·브랜치·환경·시크릿 경로를 사람이 다시 판단한다면 Jenkins만 제거됐을 뿐 반복 작업은 그대로 남습니다.
+GitHub Actions와 Infisical로 옮기면서 서버 운영과 시크릿 관리 문제는 줄일 수 있었습니다. 그러나 workflow와 설정 파일을 프로젝트마다 복사하고, 저장소 구조, 브랜치, 환경, 시크릿 경로를 사람이 다시 판단한다면 Jenkins만 제거됐을 뿐 반복 작업은 그대로 남습니다.
 
 그래서 목표를 CI 도구 교체에서 확장했습니다. 프로젝트를 시작하고, 계획하고, 구현하고, 검증하고, 배포하는 과정을 같은 기준으로 반복할 수 있는 운영 구조를 만들기로 했습니다. Jenkins 전환과 Infisical의 상세 구성은 각각의 별도 심화 인사이트에서 다루고, 이 글은 그 이후 하네스 구조가 어떻게 발전했는지에 집중합니다.
 
@@ -74,16 +74,16 @@ GitHub Actions와 Infisical로 옮기면서 서버 운영과 시크릿 관리 �
 
 \`\`\`text
 Jenkins 제거와 배포 자동화
-  → v1 공통 파일 복사·동기화
+  → v1 공통 파일 복사와 동기화
   → ./harness CLI와 doctor
-  → Claude Code·Codex 규칙 집행과 패리티 검증
-  → Spec Kit·Feature Hub 기반 계획 정본화
-  → harness.lock·버전 캐시·소유권 경계
-  → 감사·회귀 테스트·릴리스 게이트
+  → Claude Code와 Codex 규칙 집행, 패리티 검증
+  → Spec Kit과 Feature Hub 기반 계획 정본화
+  → harness.lock, 버전 캐시, 소유권 경계
+  → 감사, 회귀 테스트, 릴리스 게이트
   → 멀티 세션 실행 격리 실험
 \`\`\`
 
-초기에는 배포 자동화에서 시작했지만, 실제 프로젝트에 반복 적용하면서 설치·업데이트·규칙 집행·계획 상태·검증·세션 운영까지 범위가 확장됐습니다. 마지막 멀티 세션 단계는 모든 프로젝트에 적용되는 핵심 기능이 아니라 제한된 프로젝트에서 검증한 운영 실험입니다.
+초기에는 배포 자동화에서 시작했지만, 실제 프로젝트에 반복 적용하면서 설치, 업데이트, 규칙 집행, 계획 상태, 검증, 세션 운영까지 범위가 확장됐습니다. 마지막 멀티 세션 단계는 모든 프로젝트에 적용되는 핵심 기능이 아니라 제한된 프로젝트에서 검증한 운영 실험입니다.
 
 ## v1: 파일을 복사하면 시작은 쉽지만 변경을 전파하기 어렵다
 
@@ -111,7 +111,7 @@ CLI가 원하는 상태를 만든다면 doctor는 실제 상태가 그 계약과
 
 Claude Code에서는 이 흐름대로 동작했지만 Codex가 사용자 확인 지점에서 멈추지 않고 다음 계획 단계까지 진행한 사례가 있었습니다.
 
-이를 특정 에이전트가 한 번 지시를 잘못 이해한 문제로만 보지 않았습니다. Claude Code와 Codex는 규칙 주입 시점과 command·skill 호출 방식이 다르기 때문에 같은 내용을 적어 두더라도 행동이 달라질 수 있다고 판단했습니다.
+이를 특정 에이전트가 한 번 지시를 잘못 이해한 문제로만 보지 않았습니다. Claude Code와 Codex는 규칙 주입 시점, command와 skill 호출 방식이 다르기 때문에 같은 내용을 적어 두더라도 행동이 달라질 수 있다고 판단했습니다.
 
 이후 다음 handoff를 양 런타임의 공통 계약으로 고정했습니다.
 
@@ -120,10 +120,10 @@ Claude Code에서는 이 흐름대로 동작했지만 Codex가 사용자 확인 
   → clarify 필요성 판단
   → 필요 여부와 생략 사유를 사용자에게 보고
   → 사용자의 명시적인 codi-auto-loop 요청 대기
-  → 승인 후 계획·작업 분해 진행
+  → 승인 후 계획과 작업 분해 진행
 \`\`\`
 
-공통 원칙은 \`.harness/policies\`에 두고, Claude Code에는 rules·settings·hook, Codex에는 AGENTS·rules·preflight·PreToolUse hook으로 각 런타임에 맞게 연결했습니다.
+공통 원칙은 \`.harness/policies\`에 두고, Claude Code는 rules, settings, hook으로, Codex는 AGENTS, rules, preflight, PreToolUse hook으로 각 런타임에 맞게 연결했습니다.
 
 여기서 끝내지 않고 같은 상황에서 양쪽이 동일한 handoff를 노출하는지 회귀 테스트로 검증했습니다. 위험 명령과 보호 브랜치 차단도 동일한 guardrail 구현과 실제 hook payload fixture를 통해 확인했습니다.
 
@@ -133,7 +133,7 @@ Claude Code에서는 이 흐름대로 동작했지만 Codex가 사용자 확인 
 
 여러 단계에 걸친 작업을 대화 기록에만 남기면 새로운 세션이나 다른 에이전트가 코드베이스 전체를 다시 살펴보고 이전 판단을 복원해야 합니다. 대화가 길어질수록 현재 결정과 과거에 폐기된 선택을 구분하기도 어려워집니다.
 
-그래서 중간 규모 이상의 작업은 \`spec.md\`, \`plan.md\`, \`tasks.md\`, \`verification.md\`에 목표·결정·작업 상태·검증 결과를 남기도록 했습니다. 작업 중인 기능은 미완료 task를 기준으로 이어서 진행하고, Feature Hub와 \`ROADMAP.md\`는 기능 간 상태를 보여 주는 진입점으로 사용했습니다.
+그래서 중간 규모 이상의 작업은 \`spec.md\`, \`plan.md\`, \`tasks.md\`, \`verification.md\`에 목표, 결정, 작업 상태, 검증 결과를 남기도록 했습니다. 작업 중인 기능은 미완료 task를 기준으로 이어서 진행하고, Feature Hub와 \`ROADMAP.md\`는 기능 간 상태를 보여 주는 진입점으로 사용했습니다.
 
 Spec Kit을 도입한 이유도 문서를 많이 만들기 위해서가 아닙니다. 설계 단계에서는 사용자와 질의응답을 통해 방향을 확정하고, 실행 단계에서는 승인된 문서와 미완료 작업을 기준으로 진행하기 위해서였습니다.
 
@@ -141,11 +141,11 @@ Spec Kit을 도입한 이유도 문서를 많이 만들기 위해서가 아닙�
 
 ## 운영에서 발견한 마찰을 다시 규칙과 검증으로 돌려보내다
 
-하네스의 규칙은 처음부터 완성된 것이 아닙니다. 실제 프로젝트와 대화 기록에서 반복되는 마찰을 확인하고, 재현 가능한 문제는 정책·hook·테스트·릴리스 게이트로 되돌려 보냈습니다.
+하네스의 규칙은 처음부터 완성된 것이 아닙니다. 실제 프로젝트와 대화 기록에서 반복되는 마찰을 확인하고, 재현 가능한 문제는 정책, hook, 테스트, 릴리스 게이트로 되돌려 보냈습니다.
 
 예를 들어 사용 중인 도구가 실제 작업 흐름에서 얼마나 호출되는지 대화 기록을 기준으로 측정했습니다. 약 5주간의 초기 감사와 후속 재측정을 거쳐 GStack을 유지할 필요성을 다시 판단했고, 브라우저 검증은 Claude Code와 Codex 양쪽에서 사용할 수 있는 Playwright MCP로 대체했습니다.
 
-코드 주석에 기능 번호나 문서 출처를 반복해서 적어 사람에게 필요한 설명보다 작업 이력이 더 많이 노출되는 문제도 있었습니다. 이를 계기로 주석은 사람에게 필요한 이유·제약·기술 부채를 설명하고, 작업 provenance는 spec과 Git 이력에 남기도록 규칙을 분리했습니다.
+코드 주석에 기능 번호나 문서 출처를 반복해서 적어 사람에게 필요한 설명보다 작업 이력이 더 많이 노출되는 문제도 있었습니다. 이를 계기로 주석은 사람에게 필요한 이유, 제약, 기술 부채를 설명하고, 작업 provenance는 spec과 Git 이력에 남기도록 규칙을 분리했습니다.
 
 다운스트림에 전달해야 하는 변경이 CHANGELOG에서 반복적으로 누락된 문제는 주의 문구를 하나 더 추가하는 것으로 끝내지 않았습니다. 다운스트림에 영향을 주는 변경은 CHANGELOG와 릴리스 검증을 함께 통과하도록 게이트를 보강했습니다.
 
@@ -169,7 +169,7 @@ Spec Kit을 도입한 이유도 문서를 많이 만들기 위해서가 아닙�
 
 이 테스트는 모든 하네스 프로젝트의 기본 기능이 아닙니다. PHP 그누보드 데이터베이스 마이그레이션 프로젝트에서 약 2주 동안 진행한 운영 확장 실험입니다.
 
-planner는 사용자와 설계·우선순위·승인 경계를 정하고, worker는 독립된 작업을 구현하고 검증하며, shipper는 작업 결과와 남은 위험을 모으는 구조를 사용했습니다.
+planner는 사용자와 설계, 우선순위, 승인 경계를 정하고, worker는 독립된 작업을 구현하고 검증하며, shipper는 작업 결과와 남은 위험을 모으는 구조를 사용했습니다.
 
 처음에는 worktree를 분리하면 충분할 것으로 봤지만 실제 실행에서는 브라우저 테스트 데이터, container, database schema와 port까지 격리해야 했습니다. 코드 경로가 다르더라도 실행 자원을 공유하면 한 worker의 상태가 다른 worker의 검증에 영향을 줄 수 있기 때문입니다.
 
@@ -181,9 +181,9 @@ planner는 사용자와 설계·우선순위·승인 경계를 정하고, worker
 
 ## 적용 범위와 비용
 
-2026-08-20 기준 하네스는 11개 프로젝트에 적용됐고, 그중 8개가 실제 운영 중이며 팀원 3명이 사용하고 있습니다. 하네스의 전체 구성과 설계·구현은 제가 혼자 담당했지만, 실제 사용 과정에서 팀원과 여러 프로젝트가 보여 준 편차를 다시 규칙과 검증에 반영했습니다.
+2026-08-20 기준 하네스는 11개 프로젝트에 적용됐고, 그중 8개가 실제 운영 중이며 팀원 3명이 사용하고 있습니다. 하네스의 전체 구성, 설계, 구현은 제가 혼자 담당했지만, 실제 사용 과정에서 팀원과 여러 프로젝트가 보여 준 편차를 다시 규칙과 검증에 반영했습니다.
 
-저는 여러 사람이 함께 작업하는 프로젝트라면 처음부터 규칙 검증 구조를 두는 편이 좋다고 생각합니다. 어떤 에이전트를 사용하더라도 코드와 문서, 아키텍처, 커밋·PR·주석 규칙이 같은 방향으로 유지돼야 하기 때문입니다.
+저는 여러 사람이 함께 작업하는 프로젝트라면 처음부터 규칙 검증 구조를 두는 편이 좋다고 생각합니다. 어떤 에이전트를 사용하더라도 코드와 문서, 아키텍처, 커밋, PR, 주석 규칙이 같은 방향으로 유지돼야 하기 때문입니다.
 
 과거 여러 사람의 손을 거쳐 규칙이 일정하지 않았던 프로젝트에 AI 에이전트를 처음 적용했을 때, 기존 코드마다 다른 기준이 오히려 에이전트의 판단을 혼란스럽게 만든 경험도 있었습니다.
 
@@ -230,7 +230,7 @@ Jenkins 제거는 시작점이었습니다. 하네스가 최종적으로 관리�
 
 ## 로그는 있었지만 확인할 수 없었다
 
-초기에는 예약·회원 데이터와 외부 API 통신 로그를 같은 업무 DB에 저장했습니다. 운영이 이어지면서 로그가 수백만 건까지 증가했고, 문제가 발생한 예약 건을 조사하기 위해 로그 테이블에 접근하자 DB GUI가 다운됐습니다.
+초기에는 예약과 회원 데이터, 외부 API 통신 로그를 같은 업무 DB에 저장했습니다. 운영이 이어지면서 로그가 수백만 건까지 증가했고, 문제가 발생한 예약 건을 조사하기 위해 로그 테이블에 접근하자 DB GUI가 다운됐습니다.
 
 예약 기능 자체에 미친 영향은 거의 없었습니다. 실제 문제는 당사에 로그가 존재하는데도 필요한 시점에 조회할 수 없었다는 점이었습니다. 결국 해당 예약 요청과 응답을 직접 확인하지 못해 PMS 업체에 확인을 요청해야 했습니다.
 
@@ -238,7 +238,7 @@ Jenkins 제거는 시작점이었습니다. 하네스가 최종적으로 관리�
 
 프로젝트 전체에서는 이미 정해진 구조 안에서 기능을 구현하는 역할이었지만, 이 운영 문제에 대해서는 로그 저장 경로를 분리하는 방향을 정하고 직접 구현했습니다.
 
-외부 API 통신 로그를 업무 DB에 적재하는 대신 PHP Proxy에서 \`syslog()\`로 전달하도록 변경했습니다. 요청 시각과 호출 대상, 응답 상태, 요청·응답 내용을 시스템 로그에서 확인할 수 있도록 구성해 업무 데이터와 통신 로그가 같은 저장소에 쌓이지 않도록 분리했습니다.
+외부 API 통신 로그를 업무 DB에 적재하는 대신 PHP Proxy에서 \`syslog()\`로 전달하도록 변경했습니다. 요청 시각과 호출 대상, 응답 상태, 요청과 응답 내용을 시스템 로그에서 확인할 수 있도록 구성해 업무 데이터와 통신 로그가 같은 저장소에 쌓이지 않도록 분리했습니다.
 
 이 변경의 목적은 예약 처리 속도를 높이거나 파일 쓰기 횟수를 줄이는 것이 아니었습니다. **업무 DB의 상태와 무관하게 외부 연동 기록을 확인할 수 있는 경로를 확보하는 것**이 핵심이었습니다.
 
@@ -254,7 +254,7 @@ React → PHP Proxy → PMS
 변경 후
 React → PHP Proxy → PMS
               └→ syslog
-                   └→ 서버 시스템 로그에서 요청·응답 추적
+                   └→ 서버 시스템 로그에서 요청과 응답 추적
 \`\`\`
 
 예약 요청이 React에서 PHP Proxy를 거쳐 PMS로 전달되는 흐름은 바꾸지 않았습니다. 통신 로그의 저장 위치만 업무 DB에서 시스템 로그로 옮겨, 업무 데이터와 장애 조사 기록의 경계를 분리했습니다.
@@ -276,7 +276,7 @@ React → PHP Proxy → PMS
 
   {
     slug: 'optimizing-770k-text-search-in-rdbms',
-    title: 'LIKE에서 FULLTEXT·토큰 검증까지: RDBMS 검색을 단계적으로 개선한 과정',
+    title: 'LIKE에서 FULLTEXT와 토큰 검증까지: RDBMS 검색을 단계적으로 개선한 과정',
     excerpt:
       '약 77만 자의 교재를 기존 MySQL 환경에서 검색해야 했습니다. 2023년 LIKE 기반 검색의 응답을 약 1500ms에서 약 400ms로 줄인 뒤, 유지보수 과정에서 FULLTEXT의 한국어 토큰화 한계를 확인하고 토큰별 LIKE 검증을 결합한 구조로 발전시킨 기록입니다.',
     date: new Date('2026-02-27'),
@@ -289,7 +289,7 @@ React → PHP Proxy → PMS
         decision: 'provided',
         kind: 'timeline',
         rationale:
-          '검색 구조가 2023년 LIKE, 2025년 FULLTEXT, 2026년 토큰별 FULLTEXT·LIKE 조합으로 발전한 시간 관계를 본문의 타임라인으로 제공합니다.',
+          '검색 구조가 2023년 LIKE, 2025년 FULLTEXT, 2026년 토큰별 FULLTEXT와 LIKE 조합으로 발전한 시간 관계를 본문의 타임라인으로 제공합니다.',
         question: '검색 구조는 2023년부터 2026년까지 어떻게 변했는가?',
         textAlternative:
           '2023년에 LIKE 기반 검색을 개선했고, 2025년에 FULLTEXT를 도입한 뒤, 2026년에 두 글자 이상 FULLTEXT와 모든 토큰의 LIKE 검증을 결합했습니다.',
@@ -330,30 +330,30 @@ React → PHP Proxy → PMS
 
 ## 관련도와 문서 순서를 함께 유지하다
 
-검색 결과는 단순히 FULLTEXT 점수만으로 정렬하지 않습니다. 정확히 일치하는 결과, 검색어로 시작하는 결과, 검색어를 포함하는 결과에 서로 다른 가중치를 주고 FULLTEXT 관련도 점수를 더합니다. 동시에 문서·부제목·제목의 기존 순서를 먼저 유지한 뒤 같은 그룹 안에서 관련도를 적용합니다.
+검색 결과는 단순히 FULLTEXT 점수만으로 정렬하지 않습니다. 정확히 일치하는 결과, 검색어로 시작하는 결과, 검색어를 포함하는 결과에 서로 다른 가중치를 주고 FULLTEXT 관련도 점수를 더합니다. 동시에 문서, 부제목, 제목의 기존 순서를 먼저 유지한 뒤 같은 그룹 안에서 관련도를 적용합니다.
 
 이렇게 한 이유는 검색 점수만 높다고 해서 교재의 읽기 순서를 깨뜨리는 것이 사용자에게 항상 좋은 결과는 아니기 때문입니다. 검색 정확도와 원문의 구조를 함께 보존하는 것이 이 서비스의 기준이었습니다.
 
 ## LIKE에서 하이브리드 검색까지의 발전
 
 \`\`\`text
-2023년 — LIKE 기반 검색 개선
-공백 처리, LIKE 조회와 조인·필터 구조 개선
-브라우저 네트워크 응답 약 1500ms → 약 400ms 관찰
+2023년: LIKE 기반 검색 개선
+공백 처리, LIKE 조회, 조인과 필터 구조 개선
+브라우저 네트워크 응답 약 1500ms에서 약 400ms로 단축 관찰
         │
         ▼
-2025년 — BOOLEAN MODE FULLTEXT 도입
+2025년: BOOLEAN MODE FULLTEXT 도입
 역인덱스와 관련도 기반 검색 적용
 최소 인덱싱 길이와 토큰화 방식의 차이 확인
         │
         ▼
-2026년 — FULLTEXT와 토큰별 LIKE 결합
+2026년: FULLTEXT와 토큰별 LIKE 결합
 두 글자 이상 토큰은 +token* FULLTEXT
 모든 토큰은 LIKE AND 검증
 한 글자 토큰만 있으면 LIKE-only
 \`\`\`
 
-텍스트로 풀면 2023년에는 LIKE 기반 검색과 조인·필터 구조를 개선해 브라우저 응답을 줄였습니다. 2025년에는 FULLTEXT를 도입해 역인덱스와 관련도를 활용했고, 2026년에는 두 글자 이상 토큰의 FULLTEXT 조건과 모든 토큰의 LIKE 검증을 결합해 한국어 토큰화의 빈틈을 보완했습니다.
+텍스트로 풀면 2023년에는 LIKE 기반 검색, 조인과 필터 구조를 개선해 브라우저 응답을 줄였습니다. 2025년에는 FULLTEXT를 도입해 역인덱스와 관련도를 활용했고, 2026년에는 두 글자 이상 토큰의 FULLTEXT 조건과 모든 토큰의 LIKE 검증을 결합해 한국어 토큰화의 빈틈을 보완했습니다.
 
 ## 현재의 적용 기준
 
@@ -387,7 +387,7 @@ Elasticsearch는 아직 직접 사용해 보지 않았습니다. 따라서 이 �
         decision: 'recommended',
         kind: 'architecture',
         rationale:
-          '브라우저, PHP 미들웨어·Proxy, 내부·외부 API 사이의 인증 정보와 책임 경계를 비교하려면 architecture가 유용합니다.'
+          '브라우저, PHP 미들웨어와 Proxy, 내부와 외부 API 사이의 인증 정보와 책임 경계를 비교하려면 architecture가 유용합니다.'
       }
     },
     content: `PHP와 React를 함께 사용하는 신규 리조트 서비스를 구축하면서 한 가지 경계를 잘못 이해했습니다. React 환경변수에 넣은 값은 브라우저에서 확인할 수 없다고 생각해 외부 API를 직접 호출했고, 개발계 테스트 중 빌드 산출물에 API Key가 포함될 수 있다는 사실을 발견했습니다.
@@ -412,10 +412,10 @@ Elasticsearch는 아직 직접 사용해 보지 않았습니다. 따라서 이 �
 
 이 경험 뒤에는 모든 외부 API 요청을 서버로 보내야 한다고 생각하기도 했습니다. 지금의 기준은 API가 외부에 있는지가 아니라 브라우저가 알아도 되는 정보와 서버가 책임져야 하는 처리가 있는지입니다.
 
-- 클라이언트 사이드 렌더링 기반의 React·Next.js에서 API Key·Secret·인증 헤더가 필요한 요청은 반드시 서버를 거칩니다.
+- 클라이언트 사이드 렌더링 기반의 React와 Next.js에서 API Key, Secret, 인증 헤더가 필요한 요청은 반드시 서버를 거칩니다.
 - 공개 정보이고 별도 인증 정보가 없다면 브라우저의 직접 호출도 허용할 수 있습니다.
-- 사용자 권한 통제, 응답 조합·가공, 여러 API 취합이 필요하면 단순 Proxy보다 BFF를 선택합니다.
-- 백엔드 API를 설계할 때는 브라우저가 직접 사용할 수 있는 public API와 인증·권한이 필요한 private API의 경계를 구분합니다.
+- 사용자 권한 통제, 응답 조합과 가공, 여러 API 취합이 필요하면 단순 Proxy보다 BFF를 선택합니다.
+- 백엔드 API를 설계할 때는 브라우저가 직접 사용할 수 있는 public API와, 인증과 권한이 필요한 private API의 경계를 구분합니다.
 
 외부 서버 URL을 보이지 않게 만드는 것만으로 보안이 생기지는 않습니다. 핵심은 자격 증명과 권한 검증을 서버에 두는 것입니다. 다만 브라우저가 알 필요 없는 외부 엔드포인트와 헤더 형식을 서버 구현 세부사항으로 감추면 클라이언트와 외부 API의 결합도 함께 낮출 수 있습니다.
 
@@ -424,9 +424,9 @@ Elasticsearch는 아직 직접 사용해 보지 않았습니다. 따라서 이 �
 블랙스톤에서는 JWT 쿠키 인증이 필요했고 모든 요청이 PHP Proxy를 통과했지만, 응답은 그대로 전달하고 React에서 가공했습니다. 지금 돌아보면 처음부터 BFF로 설계했다면 다음 책임을 한 경계에서 다룰 수 있었습니다.
 
 - PHP 미들웨어의 JWT 검증 결과에 따른 요청 권한 통제
-- 외부 API의 URL·인증 헤더와 화면에 불필요한 필드의 서버 측 격리
+- 외부 API의 URL과 인증 헤더, 화면에 불필요한 필드의 서버 측 격리
 - 화면이 필요한 형태로 응답을 조합하고 가공하는 계약
-- 여러 내부·외부 API 호출이 필요할 때의 취합과 오류 형식 통일
+- 여러 내부와 외부 API 호출이 필요할 때의 취합과 오류 형식 통일
 
 이 내용은 당시 구현한 기능 목록이 아니라 현재의 회고입니다. 당시에는 노출 경로를 즉시 닫는 것이 먼저였고, BFF를 대안으로 비교해 선택한 것은 아닙니다.
 
@@ -457,7 +457,7 @@ Elasticsearch는 아직 직접 사용해 보지 않았습니다. 따라서 이 �
         decision: 'provided',
         kind: 'data-flow',
         rationale:
-          'UUID만 저장한 초기 단계와 로그인 ID 읽기 모델·Batch API를 보완한 이후 단계의 데이터 관계가 핵심이므로 전·후 데이터 흐름을 제공합니다.',
+          'UUID만 저장한 초기 단계와 로그인 ID 읽기 모델과 Batch API를 보완한 이후 단계의 데이터 관계가 핵심이므로 변경 전후의 데이터 흐름을 제공합니다.',
         question: 'UUID 기반 Soft FK만으로 부족했던 운영 조회 경계를 어떻게 보완했는가?',
         textAlternative:
           '초기에는 중앙 회원 DB의 UUID만 서비스 데이터와 연결했지만, 이후 조회용 로그인 ID를 서비스에 저장하고 UUID Batch API를 추가해 원본과 운영 읽기 모델의 역할을 분리했습니다.',
@@ -471,7 +471,7 @@ Elasticsearch는 아직 직접 사용해 보지 않았습니다. 따라서 이 �
 
 ## UUID로 데이터 소유권을 분리했다
 
-ID·비밀번호·UUID의 원본은 중앙 회원 서버가 관리하고, 서비스는 주문이나 업무 정보처럼 자신의 도메인에 필요한 회원 데이터만 보유했습니다. 물리적으로 다른 데이터베이스 사이에 Foreign Key를 만들 수 없었기 때문에, 서비스는 중앙 회원의 UUID를 자신의 데이터에 저장해 Soft FK로 사용했습니다.
+ID, 비밀번호, UUID의 원본은 중앙 회원 서버가 관리하고, 서비스는 주문이나 업무 정보처럼 자신의 도메인에 필요한 회원 데이터만 보유했습니다. 물리적으로 다른 데이터베이스 사이에 Foreign Key를 만들 수 없었기 때문에, 서비스는 중앙 회원의 UUID를 자신의 데이터에 저장해 Soft FK로 사용했습니다.
 
 이 구조의 장점은 분명했습니다. 서비스가 중앙 회원 DB를 직접 공유하지 않아도 회원과 도메인 데이터를 연결할 수 있었고, 인증 원본과 서비스 데이터의 책임도 섞이지 않았습니다. 다만 시스템이 관계를 찾을 수 있다는 사실과 운영자가 그 관계를 이해할 수 있다는 사실은 같지 않았습니다.
 
@@ -487,24 +487,24 @@ UUID는 시스템이 충돌 없이 관계를 연결하기에는 적합했지만 
 
 여러 회원을 관리자 목록에 표시할 때는 중앙 회원 서버에 UUID 배열을 보내 로그인 정보를 한 번에 가져오는 Batch API도 추가했습니다. 서비스 DB의 읽기 모델만으로 충분한 화면은 로컬 값을 사용하고, 중앙 원본의 최신 정보가 필요한 목록은 Batch API로 보완했습니다.
 
-로그인 ID처럼 변경될 수 있는 값을 복제한다면 동기화 경계가 필요합니다. 이 프로젝트에서는 회원 조회·변경 API를 후속으로 추가했지만, 모든 변경 상황에서 로컬 읽기 모델의 즉시 일관성을 검증한 것은 아닙니다. 따라서 로그인 ID 복제를 완성된 동기화 체계로 주장하지 않습니다.
+로그인 ID처럼 변경될 수 있는 값을 복제한다면 동기화 경계가 필요합니다. 이 프로젝트에서는 회원 조회와 변경 API를 후속으로 추가했지만, 모든 변경 상황에서 로컬 읽기 모델의 즉시 일관성을 검증한 것은 아닙니다. 따라서 로그인 ID 복제를 완성된 동기화 체계로 주장하지 않습니다.
 
 ## UUID Soft FK와 읽기 모델을 함께 설계해야 한다
 
 \`\`\`text
 초기
-중앙 회원 DB(ID·비밀번호·UUID)
+중앙 회원 DB(ID, 비밀번호, UUID)
             │ UUID Soft FK
             ▼
-서비스 DB(UUID·도메인 데이터)
-            └─ 관리자·개발자가 UUID만으로 회원을 추적하기 어려움
+서비스 DB(UUID와 도메인 데이터)
+            └─ 관리자와 개발자가 UUID만으로 회원을 추적하기 어려움
 
 보완 이후
-중앙 회원 DB(ID·비밀번호·UUID)
+중앙 회원 DB(ID, 비밀번호, UUID)
       ├─ UUID Soft FK ──> 서비스 도메인 데이터
       └─ UUID Batch API ─> 관리자 목록
                            ▲
-서비스 user_tokens(UUID·로그인 ID) ─ 운영 읽기 모델
+서비스 user_tokens(UUID와 로그인 ID) ─ 운영 읽기 모델
 \`\`\`
 
 초기에는 중앙 회원 DB의 UUID만 서비스 데이터와 연결했습니다. 이후에는 서비스의 \`user_tokens\`에 조회용 로그인 ID를 함께 두고, 여러 UUID의 중앙 정보를 한 번에 조회하는 Batch API를 추가했습니다. 원본의 소유권은 중앙에 유지하면서도 운영 조회에 필요한 경계를 별도로 만든 변화입니다.
@@ -513,13 +513,13 @@ UUID는 시스템이 충돌 없이 관계를 연결하기에는 적합했지만 
 
 물리적으로 분리된 서비스가 중앙 회원을 참조한다면 식별자 선택만으로 설계를 끝내지 않습니다. 시스템이 관계를 연결하는 키, 운영자가 사람을 식별하는 읽기 모델, 원본의 최신 값이 필요한 조회 경로를 각각 구분해야 합니다.
 
-복제 값이 자주 바뀌거나 즉시 일관성이 중요하다면 변경 이벤트나 명시적인 동기화 계약이 필요합니다. 반대로 운영 조회에 필요한 최소 정보가 안정적이라면 서비스에 제한된 읽기 모델을 두고, 상세·최신 정보는 중앙 API로 조회하는 방식이 실용적일 수 있습니다. 핵심은 UUID Soft FK가 데이터 관계를 해결해도 운영 조회 문제까지 자동으로 해결하지는 않는다는 점입니다.`
+복제 값이 자주 바뀌거나 즉시 일관성이 중요하다면 변경 이벤트나 명시적인 동기화 계약이 필요합니다. 반대로 운영 조회에 필요한 최소 정보가 안정적이라면 서비스에 제한된 읽기 모델을 두고, 상세와 최신 정보는 중앙 API로 조회하는 방식이 실용적일 수 있습니다. 핵심은 UUID Soft FK가 데이터 관계를 해결해도 운영 조회 문제까지 자동으로 해결하지는 않는다는 점입니다.`
   },
   {
     slug: 'json-outbox-pattern-for-settlement',
     title: '정산 상태는 DB에, 재처리 입력은 JSON에 둔 이유',
     excerpt:
-      '하이패스 정산에서 지급 여부는 DB 상태로 판단하고, 복잡한 쿼리로 계산한 지급 입력과 실패 항목만 JSON에 남겼습니다. 단일 서버·단일 스케줄러 범위에서 성공 제거와 실패 보존, 재시도를 어떻게 운영했는지 설명합니다.',
+      '하이패스 정산에서 지급 여부는 DB 상태로 판단하고, 복잡한 쿼리로 계산한 지급 입력과 실패 항목만 JSON에 남겼습니다. 단일 서버와 단일 스케줄러 범위에서 성공 제거와 실패 보존, 재시도를 어떻게 운영했는지 설명합니다.',
     date: new Date('2026-09-04'),
     tags: ['Backend', 'Architecture', 'Settlement', 'Node.js', 'Operations'],
     readTime: '6 min',
@@ -530,10 +530,10 @@ UUID는 시스템이 충돌 없이 관계를 연결하기에는 적합했지만 
         decision: 'provided',
         kind: 'data-flow',
         rationale:
-          'DB의 지급 판단 상태와 JSON의 재처리 입력, 지급 성공·실패 이후의 서로 다른 변경을 한 흐름에서 구분합니다.',
-        question: '지급 판단 상태와 재처리 입력은 어디에 있고 성공·실패 뒤 어떻게 바뀌는가?',
+          'DB의 지급 판단 상태와 JSON의 재처리 입력, 지급 성공과 실패 이후의 서로 다른 변경을 한 흐름에서 구분합니다.',
+        question: '지급 판단 상태와 재처리 입력은 어디에 있고 성공과 실패 뒤 어떻게 바뀌는가?',
         textAlternative:
-          'DB의 PROCESSING 상태를 확인한 뒤 JSON 지급 입력으로 지급대행 API를 호출하고, 성공하면 DB를 COMPLETED로 바꾸고 JSON 항목을 제거하며, 실패하면 JSON에 남겨 매일 10시·14시에 DB 상태를 다시 확인한 뒤 재시도합니다.',
+          'DB의 PROCESSING 상태를 확인한 뒤 JSON 지급 입력으로 지급대행 API를 호출하고, 성공하면 DB를 COMPLETED로 바꾸고 JSON 항목을 제거하며, 실패하면 JSON에 남겨 매일 10시와 14시에 DB 상태를 다시 확인한 뒤 재시도합니다.',
         nonDuplicationReason:
           '작업물의 스윔레인은 주문 결제와 보상 취소를 다루고, 이 인사이트는 별도 정산 과정에서 DB 상태와 JSON 재처리 입력이 어떻게 나뉘는지만 보여 줍니다.'
       }
@@ -542,9 +542,9 @@ UUID는 시스템이 충돌 없이 관계를 연결하기에는 적합했지만 
       id: 'settlement-state-and-retry-input',
       variant: 'data-flow',
       title: '정산 상태와 재처리 입력의 흐름',
-      question: '지급 판단 상태와 재처리 입력은 어디에 있고 성공·실패 뒤 어떻게 바뀌는가?',
+      question: '지급 판단 상태와 재처리 입력은 어디에 있고 성공과 실패 뒤 어떻게 바뀌는가?',
       textAlternative:
-        'DB의 PROCESSING 상태를 확인한 뒤 JSON 지급 입력으로 지급대행 API를 호출하고, 성공하면 DB를 COMPLETED로 바꾸고 JSON 항목을 제거하며, 실패하면 JSON에 남겨 매일 10시·14시에 DB 상태를 다시 확인한 뒤 재시도합니다.',
+        'DB의 PROCESSING 상태를 확인한 뒤 JSON 지급 입력으로 지급대행 API를 호출하고, 성공하면 DB를 COMPLETED로 바꾸고 JSON 항목을 제거하며, 실패하면 JSON에 남겨 매일 10시와 14시에 DB 상태를 다시 확인한 뒤 재시도합니다.',
       nodes: [
         {
           id: 'db-processing',
@@ -566,7 +566,7 @@ UUID는 시스템이 충돌 없이 관계를 연결하기에는 적합했지만 
         },
         {
           id: 'payout-success',
-          label: 'DB COMPLETED·JSON 제거',
+          label: 'DB COMPLETED, JSON 제거',
           detail: '지급 성공 항목을 완료 처리',
           role: 'terminal'
         },
@@ -610,7 +610,7 @@ UUID는 시스템이 충돌 없이 관계를 연결하기에는 적합했지만 
           id: 'retry-schedule',
           from: 'payout-failure',
           to: 'db-processing',
-          label: '매일 10시·14시 재시도',
+          label: '매일 10시와 14시 재시도',
           outcome: 'retry'
         }
       ]
@@ -623,13 +623,13 @@ UUID는 시스템이 충돌 없이 관계를 연결하기에는 적합했지만 
 
 ## JSON에는 계산 결과와 재처리 입력을 남겼습니다
 
-정산 금액과 대상을 만들려면 여러 조건을 결합한 복잡한 쿼리와 계산이 필요했습니다. JSON 파일에는 그 결과인 정산 대상·금액·지급 입력을 저장했습니다. 실패 뒤 같은 계산 결과를 다시 사용할 수 있게 하는 보조 저장소였고, 정산 상태의 원본은 아니었습니다.
+정산 금액과 대상을 만들려면 여러 조건을 결합한 복잡한 쿼리와 계산이 필요했습니다. JSON 파일에는 그 결과인 정산 대상, 금액, 지급 입력을 저장했습니다. 실패 뒤 같은 계산 결과를 다시 사용할 수 있게 하는 보조 저장소였고, 정산 상태의 원본은 아니었습니다.
 
 이 분리는 두 저장소가 같은 책임을 갖는다는 뜻이 아닙니다. DB는 지급 가능 상태를 판단하고, JSON은 지급 호출에 필요한 계산 결과를 전달했습니다. 재시도에서도 JSON만 믿지 않고 DB 상태를 다시 확인했습니다.
 
 ## 성공은 제거하고 실패는 보존했습니다
 
-지급 성공 시 DB 상태를 \`COMPLETED\`로 바꾼 뒤 해당 항목을 JSON에서 제거했습니다. 지급 실패 시에는 JSON에 실패 항목을 남겼습니다. 남은 항목은 매일 10시·14시 스케줄에서 재시도하며, 호출 전에 DB 상태를 다시 확인했습니다.
+지급 성공 시 DB 상태를 \`COMPLETED\`로 바꾼 뒤 해당 항목을 JSON에서 제거했습니다. 지급 실패 시에는 JSON에 실패 항목을 남겼습니다. 남은 항목은 매일 10시와 14시 스케줄에서 재시도하며, 호출 전에 DB 상태를 다시 확인했습니다.
 
 따라서 파일이 남아 있다는 사실만으로 지급하지 않았습니다. \`PROCESSING\`인 건만 다시 호출했고, 이미 \`COMPLETED\`라면 건너뛰었습니다.
 
@@ -643,11 +643,11 @@ UUID는 시스템이 충돌 없이 관계를 연결하기에는 적합했지만 
 
 정산은 월 2회 실행됐습니다. 운영팀은 월말 보고서를 만들 때 내부 정산 내역과 지급대행사의 실제 지급 내역을 대조했습니다. 2026년 6월까지 반복한 대사 범위에서는 정산 금액 불일치와 중복 지급을 확인하지 못했습니다.
 
-같은 기간에 JSON 파일 유실·손상·중복 실행 문제도 확인하지 못했습니다. 다만 이는 단일 서버의 실제 운영과 월말 대사에서 관찰한 범위이며, 모든 장애 상황을 자동 검증했거나 무결성을 보장한다는 의미는 아닙니다.
+같은 기간에 JSON 파일 유실, 손상, 중복 실행 문제도 확인하지 못했습니다. 다만 이는 단일 서버의 실제 운영과 월말 대사에서 관찰한 범위이며, 모든 장애 상황을 자동 검증했거나 무결성을 보장한다는 의미는 아닙니다.
 
 ## 적용할 조건과 피해야 할 조건
 
-로컬 JSON을 재처리 입력으로 두는 방식은 단일 서버·단일 스케줄러·작은 정산 규모처럼 파일의 소유권과 실행 주체가 분명할 때 적용할 수 있습니다.
+로컬 JSON을 재처리 입력으로 두는 방식은 단일 서버, 단일 스케줄러, 작은 정산 규모처럼 파일의 소유권과 실행 주체가 분명할 때 적용할 수 있습니다.
 
 반대로 로드밸런싱이나 스케일 아웃이 필요한 환경에는 로컬 JSON을 그대로 적용하지 않습니다. 서버마다 파일이 갈라질 수 있고 어느 실행 주체가 처리할지 별도 경계가 필요하기 때문입니다.
 
@@ -657,9 +657,9 @@ UUID는 시스템이 충돌 없이 관계를 연결하기에는 적합했지만 
   },
   {
     slug: 'config-driven-architecture-react',
-    title: 'Config 이후의 경계: 멀티플랫폼 React를 core·rsConfig·platform으로 나눈 이유',
+    title: 'Config 이후의 경계: 멀티플랫폼 React를 core, rsConfig, platform으로 나눈 이유',
     excerpt:
-      '설정으로 값의 차이를 흡수한 뒤에도 남는 공통 동작과 화면·로직 차이를 core·rsConfig·platform 중 어디에 둘지 정한 기준을 설명합니다.',
+      '설정으로 값의 차이를 흡수한 뒤에도 남는 공통 동작, 화면과 로직 차이를 core, rsConfig, platform 중 어디에 둘지 정한 기준을 설명합니다.',
     date: new Date('2026-09-09'),
     tags: ['Frontend', 'Architecture', 'React', 'Config-driven'],
     readTime: '6 min',
@@ -670,33 +670,33 @@ UUID는 시스템이 충돌 없이 관계를 연결하기에는 적합했지만 
         decision: 'provided',
         kind: 'data-flow',
         rationale:
-          'Config 이후에 남는 차이를 core·rsConfig·platform으로 분류하는 기준은 세 갈래 관계를 한눈에 비교할 때 가장 명확합니다.',
-        question: '공통 동작, 값 차이, 화면·로직 차이는 각각 어디에 배치할 것인가?',
+          'Config 이후에 남는 차이를 core, rsConfig, platform으로 분류하는 기준은 세 갈래 관계를 한눈에 비교할 때 가장 명확합니다.',
+        question: '공통 동작, 값 차이, 화면과 로직 차이는 각각 어디에 배치할 것인가?',
         textAlternative:
-          '변경 요구를 분류해 모든 플랫폼의 공통 동작은 core, 값 차이는 rsConfig, 화면·로직 차이는 platform에 배치합니다.',
+          '변경 요구를 분류해 모든 플랫폼의 공통 동작은 core, 값 차이는 rsConfig, 화면과 로직 차이는 platform에 배치합니다.',
         nonDuplicationReason:
-          '작업물은 플랫폼화의 전체 연혁과 검증·배포 흐름을 보여 주고, 이 인사이트는 변경의 성격에 따른 코드 배치 기준만 설명합니다.'
+          '작업물은 플랫폼화의 전체 연혁, 검증과 배포 흐름을 보여 주고, 이 인사이트는 변경의 성격에 따른 코드 배치 기준만 설명합니다.'
       }
     },
     visual: {
       id: 'platform-code-placement',
       variant: 'data-flow',
       title: 'Config 이후의 코드 배치 기준',
-      question: '공통 동작, 값 차이, 화면·로직 차이는 각각 어디에 배치할 것인가?',
+      question: '공통 동작, 값 차이, 화면과 로직 차이는 각각 어디에 배치할 것인가?',
       textAlternative:
-        '변경 요구를 분류해 모든 플랫폼의 공통 동작은 core, 값 차이는 rsConfig, 화면·로직 차이는 platform에 배치합니다.',
+        '변경 요구를 분류해 모든 플랫폼의 공통 동작은 core, 값 차이는 rsConfig, 화면과 로직 차이는 platform에 배치합니다.',
       nodes: [
-        { id: 'change', label: '변경 요구', detail: '새 기능·정책·표현 차이', role: 'data' },
-        { id: 'classify', label: '차이 분류', detail: '동작·값·화면과 로직 판단', role: 'action' },
+        { id: 'change', label: '변경 요구', detail: '새 기능, 정책, 표현 차이', role: 'data' },
+        { id: 'classify', label: '차이 분류', detail: '동작, 값, 화면과 로직 판단', role: 'action' },
         { id: 'core', label: 'core', detail: '모든 플랫폼의 공통 동작', role: 'terminal' },
         { id: 'rsconfig', label: 'rsConfig', detail: '플랫폼마다 다른 값', role: 'terminal' },
-        { id: 'platform', label: 'platform', detail: '플랫폼 고유 화면·로직', role: 'terminal' }
+        { id: 'platform', label: 'platform', detail: '플랫폼 고유 화면과 로직', role: 'terminal' }
       ],
       edges: [
         { id: 'change-classify', from: 'change', to: 'classify', label: '변경 성격 확인', outcome: 'normal' },
         { id: 'classify-core', from: 'classify', to: 'core', label: '모든 플랫폼 공통', outcome: 'normal' },
         { id: 'classify-rsconfig', from: 'classify', to: 'rsconfig', label: '값만 다름', outcome: 'normal' },
-        { id: 'classify-platform', from: 'classify', to: 'platform', label: '화면·로직 차이', outcome: 'normal' }
+        { id: 'classify-platform', from: 'classify', to: 'platform', label: '화면과 로직 차이', outcome: 'normal' }
       ]
     },
     content: `## Config가 해결한 것과 남긴 것
@@ -705,7 +705,7 @@ UUID는 시스템이 충돌 없이 관계를 연결하기에는 적합했지만 
 
 그래서 다음 질문이 필요했습니다.
 
-> 공통 동작, 값 차이, 화면·로직 차이는 각각 어디에 배치할 것인가?
+> 공통 동작, 값 차이, 화면과 로직 차이는 각각 어디에 배치할 것인가?
 
 ## 세 종류의 차이를 서로 다른 경계에 둡니다
 
@@ -718,7 +718,7 @@ UUID는 시스템이 충돌 없이 관계를 연결하기에는 적합했지만 
 \`\`\`text
 모든 플랫폼의 공통 동작 → core
 값만 다른 차이           → rsConfig
-화면·로직 자체의 차이    → platform
+화면과 로직 자체의 차이    → platform
 \`\`\`
 
 ## 기준 소스와 배포 단위는 같은 개념이 아닙니다
@@ -729,9 +729,9 @@ UUID는 시스템이 충돌 없이 관계를 연결하기에는 적합했지만 
 
 ## 적용할 조건과 그대로 적용하지 않을 조건
 
-공통 예약 흐름을 공유하면서 호텔별 설정과 일부 화면·로직 차이를 유지해야 하고, 플랫폼별 빌드·배포가 필요한 경우에 이 경계를 적용할 수 있습니다. 차이의 성격을 세 범주로 설명할 수 있어야 합니다.
+공통 예약 흐름을 공유하면서 호텔별 설정과 일부 화면, 로직 차이를 유지해야 하고, 플랫폼별 빌드와 배포가 필요한 경우에 이 경계를 적용할 수 있습니다. 차이의 성격을 세 범주로 설명할 수 있어야 합니다.
 
-반대로 런타임에 tenant를 전환해야 하거나 플랫폼들이 공유하는 도메인 흐름이 거의 없다면 이 구조를 그대로 적용하지 않습니다. 전자는 runtime 설정·격리 설계가 더 필요하고, 후자는 공통 core가 억지 결합이 될 수 있습니다.
+반대로 런타임에 tenant를 전환해야 하거나 플랫폼들이 공유하는 도메인 흐름이 거의 없다면 이 구조를 그대로 적용하지 않습니다. 전자는 runtime 설정과 격리 설계가 더 필요하고, 후자는 공통 core가 억지 결합이 될 수 있습니다.
 
 ## 위임 경계에는 검증 비용이 남습니다
 
@@ -833,7 +833,7 @@ Provider를 예약 라우터에 두면 사용자가 예약 흐름에 들어올 �
 
 서로 관련된 여러 화면이 한 route subtree 안에서 같은 클라이언트 상태를 공유하고, 그 흐름을 벗어날 때 상태도 끝나야 한다면 route-scoped Context를 적용할 수 있습니다.
 
-반대로 관계없는 여러 route가 함께 써야 하는 전역 상태라면 더 넓은 소유 경계가 필요합니다. 최신 서버 응답이 기준인 데이터도 Context만으로 관리하기보다 서버 상태의 조회·동기화 방식을 별도로 정해야 합니다.
+반대로 관계없는 여러 route가 함께 써야 하는 전역 상태라면 더 넓은 소유 경계가 필요합니다. 최신 서버 응답이 기준인 데이터도 Context만으로 관리하기보다 서버 상태의 조회와 동기화 방식을 별도로 정해야 합니다.
 
 ## Hook은 사용 계약이지 권한 경계가 아닙니다
 
@@ -857,21 +857,20 @@ Context는 성능을 자동으로 보장하지도 않습니다. 값의 구성과
         kind: 'architecture',
         rationale:
           '당시 Middleware와 등급 Guard의 책임 배치, 현재 Global Auth Guard와 별도 권한 Guard의 책임 배치를 같은 요청 순서에서 비교해야 하므로 before/after 시각 자료를 제공합니다.',
-        question: '당시 인증·권한 책임과 현재의 개선 판단은 요청 생명주기에서 어떻게 다른가?',
+        question: '당시의 인증과 권한 책임은 현재의 개선 판단과 요청 생명주기에서 어떻게 다른가?',
         textAlternative:
-          '당시 요청은 AdminAuthMiddleware에서 토큰·쿠키·CSRF 확인과 req.user 주입을 거친 뒤 AdminLevelGuard에서 관리자 등급을 확인하고 Controller로 전달됐습니다. 현재 다시 설계한다면 요청은 공개 경로를 제외한 Global Auth Guard에서 기본 인증을 거친 뒤 별도 Permission Guard에서 관리자 등급을 확인하고 Controller로 전달됩니다.',
+          '당시 요청은 AdminAuthMiddleware에서 토큰, 쿠키, CSRF 확인과 req.user 주입을 거친 뒤 AdminLevelGuard에서 관리자 등급을 확인하고 Controller로 전달됐습니다. 현재 다시 설계한다면 요청은 공개 경로를 제외한 Global Auth Guard에서 기본 인증을 거친 뒤 별도 Permission Guard에서 관리자 등급을 확인하고 Controller로 전달됩니다.',
         nonDuplicationReason:
-          '작업물의 UAT workflow는 예약·결제의 사용자·시스템 순서를, Core Product 관계도는 데이터 관계를 설명합니다. 이 시각 자료는 관리자 요청에서 인증과 권한 책임이 놓이는 위치만 비교합니다.'
+          '작업물의 UAT workflow는 예약과 결제의 사용자와 시스템 순서를, Core Product 관계도는 데이터 관계를 설명합니다. 이 시각 자료는 관리자 요청에서 인증과 권한 책임이 놓이는 위치만 비교합니다.'
       }
     },
     visual: {
       id: 'nestjs-auth-boundary-before-after',
       variant: 'before-after',
-      showActorRoleLabels: false,
-      title: '관리자 요청의 인증·권한 책임 비교',
-      question: '당시 인증·권한 책임과 현재의 개선 판단은 요청 생명주기에서 어떻게 다른가?',
+      title: '관리자 요청의 인증과 권한 책임 비교',
+      question: '당시의 인증과 권한 책임은 현재의 개선 판단과 요청 생명주기에서 어떻게 다른가?',
       textAlternative:
-        '당시 요청은 AdminAuthMiddleware에서 토큰·쿠키·CSRF 확인과 req.user 주입을 거친 뒤 AdminLevelGuard에서 관리자 등급을 확인하고 Controller로 전달됐습니다. 현재 다시 설계한다면 요청은 공개 경로를 제외한 Global Auth Guard에서 기본 인증을 거친 뒤 별도 Permission Guard에서 관리자 등급을 확인하고 Controller로 전달됩니다.',
+        '당시 요청은 AdminAuthMiddleware에서 토큰, 쿠키, CSRF 확인과 req.user 주입을 거친 뒤 AdminLevelGuard에서 관리자 등급을 확인하고 Controller로 전달됐습니다. 현재 다시 설계한다면 요청은 공개 경로를 제외한 Global Auth Guard에서 기본 인증을 거친 뒤 별도 Permission Guard에서 관리자 등급을 확인하고 Controller로 전달됩니다.',
       panels: [
         {
           id: 'before',
@@ -888,7 +887,7 @@ Context는 성능을 자동으로 보장하지도 않습니다. 값의 구성과
               id: 'before-request-middleware',
               from: 'before-request',
               to: 'before-middleware',
-              label: '토큰·쿠키·CSRF 확인',
+              label: '토큰, 쿠키, CSRF 확인',
               scope: 'direct'
             },
             {
@@ -922,7 +921,7 @@ Context는 성능을 자동으로 보장하지도 않습니다. 값의 구성과
               id: 'after-request-auth',
               from: 'after-request',
               to: 'after-auth-guard',
-              label: '기본 인증·공개 경로 제외',
+              label: '기본 인증, 공개 경로 제외',
               scope: 'direct'
             },
             {
@@ -945,7 +944,7 @@ Context는 성능을 자동으로 보장하지도 않습니다. 값의 구성과
     },
     content: `## 익숙한 실행 지점에서 인증을 시작했습니다
 
-행사 호텔 예약·결제 플랫폼의 관리자 인증을 구현할 당시 저는 Node.js와 Express에는 익숙했지만 NestJS의 요청 생명주기와 권장 패턴을 충분히 비교해 본 상태는 아니었습니다. 그래서 Access·Refresh 토큰과 CSRF 값을 확인하고, 필요할 때 토큰과 쿠키를 갱신하며, 이후 로직에서 사용할 \`req.user\`를 주입하는 책임을 \`AdminAuthMiddleware\`에 두었습니다.
+행사 호텔 예약과 결제 플랫폼의 관리자 인증을 구현할 당시 저는 Node.js와 Express에는 익숙했지만 NestJS의 요청 생명주기와 권장 패턴을 충분히 비교해 본 상태는 아니었습니다. 그래서 Access Token, Refresh Token과 CSRF 값을 확인하고, 필요할 때 토큰과 쿠키를 갱신하며, 이후 로직에서 사용할 \`req.user\`를 주입하는 책임을 \`AdminAuthMiddleware\`에 두었습니다.
 
 관리자 등급은 별도 \`AdminLevelGuard\`에서 확인했습니다. 즉, 당시 구현은 인증과 요청 객체 준비를 Middleware가 맡고 엔드포인트별 등급 권한을 Guard가 맡는 구조였습니다.
 
@@ -971,7 +970,7 @@ Global Auth Guard 구조는 이 프로젝트에서 다시 구현하거나 운영
     slug: 'nextjs-nestjs-domain-separation-and-bff',
     title: '[Next.js x NestJS] 프론트엔드와 백엔드의 도메인 분리와 BFF 설계',
     excerpt:
-      'A-domain.com의 브라우저가 api.A-domain.com을 직접 호출할 때 인증 쿠키의 저장·전달 실패를 확인했습니다. Next.js reverse proxy로 요청 Origin을 맞춘 뒤 새로 드러난 Cloudflare 서버 요청 경계까지, 실제 구현과 스테이징 검증 범위로 정리했습니다.',
+      'A-domain.com의 브라우저가 api.A-domain.com을 직접 호출할 때 인증 쿠키의 저장과 전달 실패를 확인했습니다. Next.js reverse proxy로 요청 Origin을 맞춘 뒤 새로 드러난 Cloudflare 서버 요청 경계까지, 실제 구현과 스테이징 검증 범위로 정리했습니다.',
     date: new Date('2026-03-01'),
     tags: ['Architecture', 'Next.js', 'NestJS', 'Authentication', 'BFF'],
     readTime: '6 min',
@@ -985,26 +984,25 @@ Global Auth Guard 구조는 이 프로젝트에서 다시 구현하거나 운영
           '브라우저 직접 호출과 Next.js reverse proxy 이후에는 요청 주체, Origin과 Cloudflare 경계가 달라지므로 두 네트워크 구성을 before/after로 비교합니다.',
         question: '브라우저 직접 호출에서 reverse proxy 경계로 바뀌며 쿠키와 Cloudflare 문제는 어떻게 분리됐는가?',
         textAlternative:
-          '변경 전에는 A-domain.com의 브라우저가 api.A-domain.com을 직접 호출했고 인증 쿠키의 저장·전달 실패를 확인했습니다. 변경 후에는 브라우저가 A-domain.com의 /bff를 호출하고 Next.js reverse proxy가 Cloudflare를 거쳐 NestJS API로 요청했습니다. 서버 요청 차단은 BFF 서버의 고정 IP를 허용해 스테이징에서 복구했습니다.',
+          '변경 전에는 A-domain.com의 브라우저가 api.A-domain.com을 직접 호출했고 인증 쿠키의 저장과 전달 실패를 확인했습니다. 변경 후에는 브라우저가 A-domain.com의 /bff를 호출하고 Next.js reverse proxy가 Cloudflare를 거쳐 NestJS API로 요청했습니다. 서버 요청 차단은 BFF 서버의 고정 IP를 허용해 스테이징에서 복구했습니다.',
         nonDuplicationReason:
-          '작업물의 UAT workflow는 행사 설정부터 예약·PG 테스트 결제까지의 업무 순서를 보여 줍니다. 이 시각 자료는 브라우저 Origin, Next.js 서버 중계와 Cloudflare 허용이라는 네트워크 경계만 비교합니다.'
+          '작업물의 UAT workflow는 행사 설정부터 예약과 PG 테스트 결제까지의 업무 순서를 보여 줍니다. 이 시각 자료는 브라우저 Origin, Next.js 서버 중계와 Cloudflare 허용이라는 네트워크 경계만 비교합니다.'
       }
     },
     visual: {
       id: 'nextjs-nestjs-origin-boundary-before-after',
       variant: 'before-after',
-      showActorRoleLabels: false,
       title: '브라우저 직접 호출과 reverse proxy 경계 비교',
       question: '브라우저 직접 호출에서 reverse proxy 경계로 바뀌며 쿠키와 Cloudflare 문제는 어떻게 분리됐는가?',
       textAlternative:
-        '변경 전에는 A-domain.com의 브라우저가 api.A-domain.com을 직접 호출했고 인증 쿠키의 저장·전달 실패를 확인했습니다. 변경 후에는 브라우저가 A-domain.com의 /bff를 호출하고 Next.js reverse proxy가 Cloudflare를 거쳐 NestJS API로 요청했습니다. 서버 요청 차단은 BFF 서버의 고정 IP를 허용해 스테이징에서 복구했습니다.',
+        '변경 전에는 A-domain.com의 브라우저가 api.A-domain.com을 직접 호출했고 인증 쿠키의 저장과 전달 실패를 확인했습니다. 변경 후에는 브라우저가 A-domain.com의 /bff를 호출하고 Next.js reverse proxy가 Cloudflare를 거쳐 NestJS API로 요청했습니다. 서버 요청 차단은 BFF 서버의 고정 IP를 허용해 스테이징에서 복구했습니다.',
       panels: [
         {
           id: 'before',
           title: '브라우저의 API 직접 호출',
-          summary: '같은 기본 도메인의 서로 다른 Origin을 직접 오가며 인증 쿠키 저장·전달 실패를 확인했습니다.',
+          summary: '같은 기본 도메인의 서로 다른 Origin을 직접 오가며 인증 쿠키 저장과 전달 실패를 확인했습니다.',
           actors: [
-            { id: 'before-browser', label: 'Browser · A-domain.com', role: 'source' },
+            { id: 'before-browser', label: 'Browser(A-domain.com)', role: 'source' },
             { id: 'before-api-origin', label: 'api.A-domain.com', role: 'server' },
             { id: 'before-nest-api', label: 'NestJS API', role: 'consumer' }
           ],
@@ -1013,7 +1011,7 @@ Global Auth Guard 구조는 이 프로젝트에서 다시 구현하거나 운영
               id: 'before-browser-api-origin',
               from: 'before-browser',
               to: 'before-api-origin',
-              label: '직접 호출 · 쿠키 저장·전달 실패 확인',
+              label: '직접 호출, 쿠키 저장과 전달 실패 확인',
               scope: 'direct'
             },
             {
@@ -1031,7 +1029,7 @@ Global Auth Guard 구조는 이 프로젝트에서 다시 구현하거나 운영
           summary: '브라우저 Origin을 프론트엔드로 맞추고 서버 요청의 Cloudflare 허용 경계를 분리했습니다.',
           actors: [
             { id: 'after-browser', label: 'Browser', role: 'source' },
-            { id: 'after-next-bff', label: 'A-domain.com · /bff', role: 'relay' },
+            { id: 'after-next-bff', label: 'A-domain.com의 /bff', role: 'relay' },
             { id: 'after-cloudflare', label: 'Cloudflare', role: 'boundary' },
             { id: 'after-nest-api', label: 'NestJS API', role: 'consumer' }
           ],
@@ -1047,7 +1045,7 @@ Global Auth Guard 구조는 이 프로젝트에서 다시 구현하거나 운영
               id: 'after-bff-cloudflare',
               from: 'after-next-bff',
               to: 'after-cloudflare',
-              label: '서버 요청 · 고정 IP 허용',
+              label: '서버 요청, 고정 IP 허용',
               scope: 'direct'
             },
             {
@@ -1063,7 +1061,7 @@ Global Auth Guard 구조는 이 프로젝트에서 다시 구현하거나 운영
     },
     content: `## 같은 기본 도메인에서도 브라우저의 호출 Origin은 달랐습니다
 
-행사 호텔 예약·결제 플랫폼에서 프론트엔드는 \`A-domain.com\`, API는 \`api.A-domain.com\`에 배치했습니다. 두 주소는 같은 기본 도메인을 사용하지만 브라우저 기준으로는 서로 다른 Origin이었습니다.
+행사 호텔 예약과 결제 플랫폼에서 프론트엔드는 \`A-domain.com\`, API는 \`api.A-domain.com\`에 배치했습니다. 두 주소는 같은 기본 도메인을 사용하지만 브라우저 기준으로는 서로 다른 Origin이었습니다.
 
 처음에는 브라우저가 API Origin을 직접 호출했습니다. 이 구조에서 인증 쿠키가 저장되거나 다음 요청에 전달되지 않는 상황을 실제로 확인했습니다. 다만 당시 브라우저 설정과 네트워크 조건을 모두 분리해 정확한 실패 원인까지 기록한 것은 아니므로, 특정 브라우저 정책 하나를 원인으로 단정하지 않습니다.
 
@@ -1085,7 +1083,7 @@ Global Auth Guard 구조는 이 프로젝트에서 다시 구현하거나 운영
 
 현재 이 구조를 설명할 때는 “BFF를 도입했다”는 이름보다 실제로 어디까지 책임졌는지를 먼저 밝히는 편이 정확하다고 판단합니다. 이 프로젝트의 BFF 경계는 브라우저의 Origin을 맞추고 서버가 API 요청을 중계한 범위입니다. 이 사례만으로 모든 외부 API 호출에 BFF가 필수라고 일반화하지 않습니다.
 
-인증 쿠키와 서버 요청 경계를 함께 다뤄야 하는 이 프로젝트에서는 reverse proxy가 문제를 분리하는 데 필요했습니다. 반면 응답 조합·가공이나 프론트 전용 권한까지 수행하지 않았다면, 그 기능까지 완성한 BFF처럼 설명해서는 안 됩니다.`
+인증 쿠키와 서버 요청 경계를 함께 다뤄야 하는 이 프로젝트에서는 reverse proxy가 문제를 분리하는 데 필요했습니다. 반면 응답 조합과 가공이나 프론트 전용 권한까지 수행하지 않았다면, 그 기능까지 완성한 BFF처럼 설명해서는 안 됩니다.`
   },
   {
     slug: 'https-and-plaintext-password-transmission',
@@ -1126,7 +1124,7 @@ Global Auth Guard 구조는 이 프로젝트에서 다시 구현하거나 운영
 
 현재의 판단은 개발자 도구에서 값이 보이는지보다 데이터가 어느 경계를 지날 때 어떤 보호를 받는지 먼저 확인해야 한다는 것입니다. 이 프로젝트에서는 HTTPS가 적용된 전송 구간과 서버 bcrypt 저장을 기준으로 삼았고, 브라우저에 함께 배포되는 키로 비밀번호를 한 번 더 감싸는 방식은 유지하지 않았습니다.
 
-다만 이 경험만으로 모든 애플리케이션 계층 암호화가 불필요하다고 일반화하지 않습니다. 여기서 확인하고 제거한 것은 브라우저에 키가 함께 배포되던 비밀번호 전송용 추가 암호화입니다. 과거 구현 이력은 사용자 경험에 근거한 보고값이며 현재 저장소에서는 제거 전 커밋을 다시 확인하지 못했습니다.`
+다만 이 경험만으로 모든 애플리케이션 계층 암호화가 불필요하다고 일반화하지 않습니다. 여기서 확인하고 제거한 것은 브라우저에 키가 함께 배포되던 비밀번호 전송용 추가 암호화입니다. 과거 구현은 제 경험을 바탕으로 적었고, 제거하기 전의 커밋은 현재 저장소에서 다시 확인하지 못했습니다.`
   },
   {
     slug: 'ai-vibe-coding',
@@ -1204,7 +1202,7 @@ Certbot 패키지를 리눅스(Ubuntu/Rocky 등)에 설치하는 순간, 패키�
         rationale: '공용 Room과 화원별 User Room에서 이벤트 수신 대상이 어떻게 달라지는지 전후 구조로 비교합니다.',
         question: '공용 Room에서 화원별 User Room으로 바꾸자 주문 이벤트의 수신 대상은 어떻게 달라졌는가?',
         textAlternative:
-          '변경 전에는 서버가 공용 Room을 통해 주문·수주 화원뿐 아니라 관계없는 사용자에게도 주문 이벤트를 보낼 수 있었고, 변경 후에는 주문 화원과 수주 화원의 화원별 User Room에만 이벤트를 보냈습니다.',
+          '변경 전에는 서버가 공용 Room을 통해 주문과 수주 화원뿐 아니라 관계없는 사용자에게도 주문 이벤트를 보낼 수 있었고, 변경 후에는 주문 화원과 수주 화원의 화원별 User Room에만 이벤트를 보냈습니다.',
         nonDuplicationReason:
           '작업물은 주문 결제와 보상 취소의 서버 흐름을 보여 주고, 이 인사이트는 Socket.io Room 변경 전후의 전달 대상만 비교합니다.'
       }
@@ -1215,7 +1213,7 @@ Certbot 패키지를 리눅스(Ubuntu/Rocky 등)에 설치하는 순간, 패키�
       title: 'Socket.io Room 전달 범위 변화',
       question: '공용 Room에서 화원별 User Room으로 바꾸자 주문 이벤트의 수신 대상은 어떻게 달라졌는가?',
       textAlternative:
-        '변경 전에는 서버가 공용 Room을 통해 주문·수주 화원뿐 아니라 관계없는 사용자에게도 주문 이벤트를 보낼 수 있었고, 변경 후에는 주문 화원과 수주 화원의 화원별 User Room에만 이벤트를 보냈습니다.',
+        '변경 전에는 서버가 공용 Room을 통해 주문과 수주 화원뿐 아니라 관계없는 사용자에게도 주문 이벤트를 보낼 수 있었고, 변경 후에는 주문 화원과 수주 화원의 화원별 User Room에만 이벤트를 보냈습니다.',
       panels: [
         {
           id: 'before',
@@ -1331,7 +1329,7 @@ User Room으로 바꾼 뒤에는 같은 유실 조건을 재현하는 방법을 
 
 ## 적용 기준
 
-특정 사용자·조직의 상태를 다루는 이벤트는 사용자별 Room으로 제한합니다. 반대로 모두에게 같은 정보가 필요한 공지성 이벤트라면 공용 Room을 사용할 수 있습니다.
+특정 사용자와 조직의 상태를 다루는 이벤트는 사용자별 Room으로 제한합니다. 반대로 모두에게 같은 정보가 필요한 공지성 이벤트라면 공용 Room을 사용할 수 있습니다.
 
 어떤 Room을 선택하든 수신 대상 설계와 메시지 도달 보장은 별도로 검토해야 합니다. 이 프로젝트에서 확인한 것은 관련 화원만 수신하도록 범위를 바꾼 결과까지이며, 연결 단절과 재연결 사이의 복구 방식은 구현하거나 검증하지 않았습니다.`
   },
@@ -1339,7 +1337,7 @@ User Room으로 바꾼 뒤에는 같은 유실 조건을 재현하는 방법을 
     slug: 'vercel-team-plan-bypass-and-serverless-cost-analysis',
     title: 'Vercel Developer Seat 비용 조건과 Custom CI 배포 검증',
     excerpt:
-      '2026-08 Vercel Pro의 Developer Seat·Viewer·usage credit 공개 조건과 GitHub Actions + Vercel CLI 직접 실험을 분리해, Custom CI가 맞는 범위와 사용량 비용을 더 검증해야 하는 조건을 정리했습니다.',
+      '2026-08 Vercel Pro의 Developer Seat, Viewer, usage credit 공개 조건과 GitHub Actions + Vercel CLI 직접 실험을 분리해, Custom CI가 맞는 범위와 사용량 비용을 더 검증해야 하는 조건을 정리했습니다.',
     date: new Date('2026-04-23'),
     tags: ['DevOps', 'Vercel', 'GitHub Actions', 'Cost Optimization', 'Serverless'],
     readTime: '8 min',
@@ -1397,21 +1395,21 @@ Vercel 서버의 빌드 리소스를 쓰지 않고, GitHub Actions 환경에서 
 
 | 판단 항목 | Custom CI가 맞는 조건 | 다시 검토할 조건 |
 | --- | --- | --- |
-| 프로젝트 권한 | 소수의 배포 주체만 Vercel 권한 필요 | 여러 사람이 프로젝트 설정·운영을 함께 담당 |
-| 배포 흐름 | GitHub Actions가 검증과 배포의 단일 진입점 | Git Integration의 preview·권한 흐름이 더 중요 |
-| 사용량 비용 | 실제 요청·전송·컴퓨트 사용량을 관찰 가능 | BFF 지연이나 트래픽 편차가 크고 비용 입력이 불명확 |
+| 프로젝트 권한 | 소수의 배포 주체만 Vercel 권한 필요 | 여러 사람이 프로젝트 설정과 운영을 함께 담당 |
+| 배포 흐름 | GitHub Actions가 검증과 배포의 단일 진입점 | Git Integration의 preview와 권한 흐름이 더 중요 |
+| 사용량 비용 | 실제 요청, 전송, 컴퓨트 사용량을 관찰 가능 | BFF 지연이나 트래픽 편차가 크고 비용 입력이 불명확 |
 
 BFF가 외부 API 응답을 기다리는 시간은 컴퓨트 사용량 판단에 영향을 줄 수 있습니다. 그러나 과거의 호출 수와 응답 시간 가정을 현재 가격에 대입해 실제 비용처럼 제시할 근거는 없습니다. 운영에 적용할 때는 [limits and pricing](https://vercel.com/docs/limits)의 현재 metric을 기준으로 실제 사용량을 먼저 수집해야 합니다.
 
 ## Result & Retrospective
 
-직접 실험으로 확인한 결론은 Custom CI가 배포 권한을 소수 주체에 모을 수 있다는 점입니다. 반면 공개 문서에서 확인한 plan·seat·credit 조건만으로 workload 비용까지 결론 내릴 수는 없었습니다. 따라서 권한이 필요한 인원, preview 협업 방식, 요청·전송·컴퓨트 사용량을 함께 측정한 뒤 Vercel과 다른 실행 환경을 비교하는 것이 적용 기준입니다.`
+직접 실험으로 확인한 결론은 Custom CI가 배포 권한을 소수 주체에 모을 수 있다는 점입니다. 반면 공개 문서에서 확인한 plan, seat, credit 조건만으로 workload 비용까지 결론 내릴 수는 없었습니다. 따라서 권한이 필요한 인원, preview 협업 방식, 요청, 전송, 컴퓨트 사용량을 함께 측정한 뒤 Vercel과 다른 실행 환경을 비교하는 것이 적용 기준입니다.`
   },
   {
     slug: 'infisical-centralized-secrets-and-spof-defense',
     title: '환경변수 중앙화는 저장보다 경계 설계다: Infisical Self-Hosted 도입기',
     excerpt:
-      '여러 호텔 프로젝트의 환경변수가 Jenkins UI·로컬 .env·Slack에 흩어져 있던 구조에서 다른 호텔의 값이 운영 배포에 섞이는 장애가 발생했습니다. Infisical을 프로젝트·환경·실행 목적별 단일 원천으로 구성하고, 배포와 복구의 장애 경계를 나눈 경험입니다.',
+      '여러 호텔 프로젝트의 환경변수가 Jenkins UI, 로컬 .env, Slack에 흩어져 있던 구조에서 다른 호텔의 값이 운영 배포에 섞이는 장애가 발생했습니다. Infisical을 프로젝트, 환경, 실행 목적별 단일 원천으로 구성하고, 배포와 복구의 장애 경계를 나눈 경험입니다.',
     date: new Date('2026-04-23'),
     tags: ['DevOps', 'Infisical', 'Security', 'SSOT', 'High-Availability'],
     readTime: '7 min',
@@ -1427,16 +1425,16 @@ BFF가 외부 API 응답을 기다리는 시간은 컴퓨트 사용량 판단에
         textAlternative:
           '도입 전의 분산된 관리에서 도입 후의 Infisical 단일 원천으로 전환하고, 새 배포 실패와 기존 서비스의 동작을 분리했지만 백업은 같은 인스턴스에 남아 있습니다.',
         nonDuplicationReason:
-          '작업물의 CI/CD 스윔레인은 변경 감지부터 배포 확인까지의 실행 순서를 보여 주고, 인사이트의 architecture는 환경변수 소유권과 배포·복구 실패 경계만 비교합니다.'
+          '작업물의 CI/CD 스윔레인은 변경 감지부터 배포 확인까지의 실행 순서를 보여 주고, 인사이트의 architecture는 환경변수 소유권, 배포와 복구 실패 경계만 비교합니다.'
       }
     },
     content: `## 다른 호텔의 환경변수가 운영 배포에 섞였다
 
-Infisical을 도입하기 전에는 데이터베이스 접속 정보, 외부 API 인증값과 배포용 시크릿을 Jenkins UI·로컬 \`.env\`·Slack을 통해 나누어 관리했습니다.
+Infisical을 도입하기 전에는 데이터베이스 접속 정보, 외부 API 인증값과 배포용 시크릿을 Jenkins UI, 로컬 \`.env\`, Slack을 통해 나누어 관리했습니다.
 
 가장 큰 문제는 보관 장소가 여러 곳이라는 사실 자체가 아니었습니다. 여러 호텔을 배포하는 과정에서 다른 호텔의 환경변수가 포함된 상태로 운영 배포가 완료되는 문제가 발생했습니다.
 
-배포 직후 운영 사이트를 직접 점검하면서 예약·조회 요청이 실패하고, 화면과 기능 설정도 다른 호텔 기준으로 표시되는 것을 확인했습니다. 환경변수를 바로잡고 다시 배포해 정상화하기까지 약 10분이 걸렸으며, 이 시간은 운영 서비스 장애로 판단했습니다.
+배포 직후 운영 사이트를 직접 점검하면서 예약과 조회 요청이 실패하고, 화면과 기능 설정도 다른 호텔 기준으로 표시되는 것을 확인했습니다. 환경변수를 바로잡고 다시 배포해 정상화하기까지 약 10분이 걸렸으며, 이 시간은 운영 서비스 장애로 판단했습니다.
 
 다만 환경변수가 섞인 정확한 원인은 끝까지 규명하지 못했습니다. 여러 배포가 같은 Jenkins 대기열에 있던 상황에서 발생했지만 Jenkins 자체 오류라고 단정할 근거는 없었고, 사람이 다른 프로젝트의 값을 잘못 등록했을 가능성도 배제할 수 없었습니다.
 
@@ -1463,9 +1461,9 @@ Infisical Cloud와 Self-Hosted를 정식 비교한 뒤 선택한 것은 아니�
 | \`Shared-Secrets/slack\` | 여러 프로젝트가 공통으로 사용하는 Slack 값 |
 | \`Shared-Secrets/vercel\` | 여러 프로젝트가 공통으로 사용하는 Vercel 값 |
 
-각 프로젝트 안에서는 \`dev\`와 \`prod\` 환경을 분리했습니다. GitHub Secrets에는 Infisical에 접근하기 위한 Client ID와 Client Secret만 남기고, 실제 런타임·배포 변수의 원본은 Infisical에서 관리했습니다.
+각 프로젝트 안에서는 \`dev\`와 \`prod\` 환경을 분리했습니다. GitHub Secrets에는 Infisical에 접근하기 위한 Client ID와 Client Secret만 남기고, 실제 런타임과 배포 변수의 원본은 Infisical에서 관리했습니다.
 
-공용 Slack·Vercel 키는 \`Shared-Secrets\` 한곳에서 갱신하면 이를 사용하는 프로젝트들이 같은 원본을 조회합니다. 신규 프로젝트는 정해진 경로와 Machine Identity를 연결해 시크릿 원문을 다시 전달하지 않고 구성할 수 있습니다.
+공용 Slack과 Vercel 키는 \`Shared-Secrets\` 한곳에서 갱신하면 이를 사용하는 프로젝트들이 같은 원본을 조회합니다. 신규 프로젝트는 정해진 경로와 Machine Identity를 연결해 시크릿 원문을 다시 전달하지 않고 구성할 수 있습니다.
 
 ## 로컬 개발과 배포의 조회 시점을 다르게 두었다
 
@@ -1527,15 +1525,15 @@ Infisical DB + 같은 인스턴스의 백업 파일
                └─ 함께 손실되면 현재 복구 불가
 \`\`\`
 
-연결된 작업물의 CI/CD 스윔레인은 변경 감지부터 배포 확인까지의 실행 순서를 다룹니다. 이 인사이트의 architecture는 같은 흐름을 반복하지 않고, 환경변수의 소유권과 배포·복구 실패 경계를 비교합니다.
+연결된 작업물의 CI/CD 스윔레인은 변경 감지부터 배포 확인까지의 실행 순서를 다룹니다. 이 인사이트의 architecture는 같은 흐름을 반복하지 않고, 환경변수의 소유권, 배포와 복구 실패 경계를 비교합니다.
 
 ## 동일 유형의 혼입은 다시 발견하지 못했다
 
 Infisical로 전환한 뒤 2026년 8월 현재까지 유지보수하는 동안 환경변수가 다른 호텔의 운영 배포에 섞이는 동일 유형 문제는 다시 발견하지 못했습니다.
 
-이는 시스템 전수 집계나 장애율 통계가 아닙니다. 운영 과정에서 관찰한 범위이며, 배포 시간 단축이나 온보딩 시간 개선처럼 측정하지 않은 효과도 주장하지 않습니다.
+전체를 조사한 통계가 아니라 제가 운영하면서 본 범위입니다. 배포 시간이나 온보딩 시간이 줄었는지는 측정하지 않았습니다.
 
-실제로 확인한 변화는 공용 Slack·Vercel 키를 한곳에서 갱신하고, 신규 프로젝트가 정해진 경로와 Machine Identity를 통해 같은 원본을 사용하게 된 점입니다.
+실제로 확인한 변화는 공용 Slack과 Vercel 키를 한곳에서 갱신하고, 신규 프로젝트가 정해진 경로와 Machine Identity를 통해 같은 원본을 사용하게 된 점입니다.
 
 ## 중앙화했다고 복구 가능성이 생기는 것은 아니다
 
@@ -1560,7 +1558,7 @@ Infisical로 전환한 뒤 2026년 8월 현재까지 유지보수하는 동안 �
         decision: 'provided',
         kind: 'data-flow',
         rationale:
-          '2026년 4월의 WAF·connector 실패에서 5월의 공용 Bastion과 서버별 권한 분리로 발전한 관계를 하나의 data-flow로 제공합니다.',
+          '2026년 4월의 WAF와 connector 실패에서 5월의 공용 Bastion과 서버별 권한 분리로 발전한 관계를 하나의 data-flow로 제공합니다.',
         question: '초기 실패 뒤 외부 진입 인증과 내부 배포 대상 권한을 어떻게 분리했는가?',
         textAlternative:
           '2026년 4월에는 GitHub Actions 요청이 WAF에서 차단되고 같은 hostname의 connector가 의도하지 않은 방향으로 연결돼 SSH 단계에서 실패했습니다. 2026년 5월부터는 Cloudflare Access와 Bastion을 공용 진입점으로 두고 PermitOpen과 프로젝트×서버 SSH 키로 대상을 분리했으며, 2026-08-27 기준 9개 프로젝트가 5대 서버로 배포됩니다.',
@@ -1570,7 +1568,7 @@ Infisical로 전환한 뒤 2026년 8월 현재까지 유지보수하는 동안 �
     },
     content: `## 22번 포트를 열지 않는 것만으로는 충분하지 않았다
 
-사내 하네스의 PM2·Docker 배포에서 Cloudflare Tunnel 기반 접근 경로와 Bastion
+사내 하네스의 PM2와 Docker 배포에서 Cloudflare Tunnel 기반 접근 경로와 Bastion
 구조를 직접 설계하고 구현했습니다.
 
 GitHub Actions에서 사내 서버로 바로 SSH 연결하려면 두 가지 부담이 있었습니다.
@@ -1700,8 +1698,8 @@ SSH 키가 다른 서버의 배포 권한으로 이어지지 않도록 최종 �
 Bastion 구조로 전환한 뒤 현재까지 요청이 의도하지 않은 connector 또는 서버 방향으로
 연결되는 동일 유형 문제는 다시 발견하지 못했습니다.
 
-이는 운영 과정에서 확인한 사용자 보고값과 관찰 범위입니다. 시스템 전체의 장애율을
-집계한 결과나 Cloudflare Tunnel의 보안·가용성을 보장하는 수치는 아닙니다.
+제가 운영하면서 확인한 범위입니다. 시스템 전체의 장애율을
+집계한 결과나 Cloudflare Tunnel의 보안과 가용성을 보장하는 수치는 아닙니다.
 
 ## Bastion도 새로운 운영 경계가 됐다
 
@@ -1755,7 +1753,7 @@ Bastion 이중화, 대체 배포 경로와 실제 복구 절차를 검증하려�
 
 Jenkins slave나 executor를 늘리는 방안은 별도로 검토하지 않았습니다. 기존 Jenkins 설정을 직접 담당하지 않았던 데다, 다른 프로젝트의 마이그레이션을 진행하면서 비용과 운영 측면에서 GitHub Actions가 더 적합하다고 판단한 뒤에는 Jenkins 확장을 대안으로 두지 않았습니다.
 
-전환 배경에는 Jenkins 서버를 별도로 유지하는 비용도 있었습니다. 포트폴리오에서 사용하는 월 \`$151.84\`는 과거 실제 청구액이 아니라, 2026-08-20 AWS 서울 리전 Linux On-Demand \`t3.large\` 2대와 월 730시간의 공개 가격으로 다시 계산한 컴퓨팅 추정치입니다. 스토리지·네트워크·세금은 포함하지 않습니다. 같은 시점의 사용자 보고에서는 GitHub Actions 무료 티어를 초과하지 않았지만, 앞으로도 비용이 발생하지 않는다는 의미는 아닙니다.
+전환 배경에는 Jenkins 서버를 별도로 유지하는 비용도 있었습니다. 포트폴리오에서 사용하는 월 \`$151.84\`는 과거 실제 청구액이 아니라, 2026-08-20 AWS 서울 리전 Linux On-Demand \`t3.large\` 2대와 월 730시간의 공개 가격으로 다시 계산한 컴퓨팅 추정치입니다. 스토리지, 네트워크, 세금은 포함하지 않습니다. 같은 시점에 GitHub Actions는 무료 티어를 넘지 않았지만, 앞으로도 비용이 들지 않는다는 뜻은 아닙니다.
 
 ## 구조가 복잡한 프로젝트를 거의 마지막에 이전했다
 
@@ -1788,7 +1786,7 @@ GitHub Actions matrix
 코드 변경
    ↓
 변경 범위 계산
-   ├─ 공통 코드 → 호텔 A·B·C·D·E
+   ├─ 공통 코드 → 호텔 A, B, C, D, E
    └─ 호텔 코드 → 해당 호텔
                       ↓
               대상별 matrix job

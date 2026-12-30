@@ -17,26 +17,26 @@ const WAYS = [
   },
   {
     title: '운영을 고려한 구조 설계',
-    body: '당장의 기능 동작보다 운영 중 문제가 드러나는 지점을 먼저 생각합니다. 장애가 발생했을 때 원인을 추적할 수 있는지, 실패한 작업을 다시 처리할 수 있는지, 환경변수와 배포 권한이 명확히 분리되어 있는지 같은 기준을 설계 초기에 확인하려고 합니다. 최근에는 배포와 환경 관리가 개인의 기억에 의존하지 않도록 사내 하네스를 만들며, 팀이 같은 기준으로 개발·배포할 수 있는 흐름을 정리했습니다.'
+    body: '당장의 기능 동작보다 운영 중 문제가 드러나는 지점을 먼저 생각합니다. 장애가 발생했을 때 원인을 추적할 수 있는지, 실패한 작업을 다시 처리할 수 있는지, 환경변수와 배포 권한이 명확히 분리되어 있는지 같은 기준을 설계 초기에 확인하려고 합니다. 최근에는 배포와 환경 관리가 개인의 기억에 의존하지 않도록 사내 하네스를 만들며, 팀이 같은 기준으로 개발하고 배포할 수 있는 흐름을 정리했습니다.'
   }
 ] as const;
 
 const CAREER_ITEMS: { text: string; link?: { href: string; label: string } }[] = [
   {
-    text: '7개 프로젝트 백엔드 개발 주도, 일부 프로젝트에서 PM/PL을 겸임하며 요구사항 정의부터 배포·운영까지 수행',
+    text: '7개 프로젝트 백엔드 개발 주도, 일부 프로젝트에서 PM/PL을 겸임하며 요구사항 정의부터 배포와 운영까지 수행',
     link: { href: '/projects', label: '작업물 보기' }
   },
   {
-    text: 'NestJS 기반 SSO 통합 인증 서버 단독 설계·구축, 초기 서비스 연동까지 적용',
-    link: { href: '/projects/integrated-sso-server', label: '중앙 회원 관리·인증 서버' }
+    text: 'NestJS 기반 SSO 통합 인증 서버 단독 설계와 구축, 초기 서비스 연동까지 적용',
+    link: { href: '/projects/integrated-sso-server', label: '중앙 회원 관리와 인증 서버' }
   },
-  { text: 'PG 연동(토스, 나이스페이) 결제·정산 시스템 설계, 운영 중 확인된 결제·정산 데이터 불일치 0건' },
+  { text: 'PG 연동(토스, 나이스페이) 결제와 정산 시스템 설계' },
   {
-    text: 'MySQL FULLTEXT 기반 검색 최적화로 응답 시간 1500ms → 400ms 개선, 외부 API 통신 로그를 업무 DB에서 시스템 로그로 분리',
+    text: 'MySQL FULLTEXT 기반 검색 최적화로 응답 시간 1500ms에서 400ms로 개선, 외부 API 통신 로그를 업무 DB에서 시스템 로그로 분리',
     link: { href: '/projects/hanmaum-science-institute', label: '법문검색 엔진' }
   },
   {
-    text: 'Jenkins 기반 배포 환경을 GitHub Actions·Infisical 중심의 사내 DX 하네스로 전환',
+    text: 'Jenkins 기반 배포 환경을 GitHub Actions와 Infisical 중심의 사내 DX 하네스로 전환',
     link: { href: '/projects/codi-harness-dx-platform', label: '사내 DX 하네스 v2' }
   }
 ];
@@ -113,12 +113,12 @@ export default function AboutPage() {
           <div>
             <p className='text-[22px] font-bold leading-[1.4] tracking-[-0.02em]'>코디웍스</p>
             <p className='mt-0.5 text-[15px] text-muted-foreground'>Full Stack Developer</p>
-            <p className='mt-2 text-[13px] text-muted-foreground'>2023년 4월 – 현재</p>
+            <p className='mt-2 text-[13px] text-muted-foreground'>2023년 4월 ~ 현재</p>
           </div>
           <div className='min-w-0'>
             <p className='leading-[1.85]'>
               백엔드 개발을 주도하고, 필요한 경우 프론트엔드와 운영 도구까지 함께 구현했습니다. 1인 백엔드 개발자로 여러
-              프로젝트의 서버 구조, 외부 연동, 배포·운영 흐름을 설계하고 개선했습니다.
+              프로젝트의 서버 구조, 외부 연동, 배포와 운영 흐름을 설계하고 개선했습니다.
             </p>
             <ul className='mt-6'>
               {CAREER_ITEMS.map(({ text, link }) => (
@@ -144,7 +144,7 @@ export default function AboutPage() {
           {STACK.map(({ field, skills }) => (
             <div key={field} className='border-t py-4'>
               <dt className='text-[13px] text-muted-foreground'>{field}</dt>
-              <dd className='mt-1 font-mono text-sm leading-[1.7]'>{skills.join(' · ')}</dd>
+              <dd className='mt-1 font-mono text-sm leading-[1.7]'>{skills.join(', ')}</dd>
             </div>
           ))}
         </dl>

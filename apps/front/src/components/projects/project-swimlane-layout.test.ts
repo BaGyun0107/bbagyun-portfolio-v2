@@ -167,7 +167,7 @@ describe('시에나 예약 요청·예외 흐름 geometry', () => {
     const flow = getFeatureDetailBySlug('the-siena-golf-reservation')?.swimlanes?.find(
       ({ id }) => id === 'reservation-request-and-exception-flow'
     );
-    if (!flow) throw new Error('시에나 예약 요청·예외 스윔레인을 찾을 수 없습니다.');
+    if (!flow) throw new Error('시에나 예약 요청과 예외 스윔레인을 찾을 수 없습니다.');
 
     const layout = calculateSwimlaneLayout(flow, { width: 252, minimumFontSize: 10 });
     const labels = layout.edges.flatMap(({ label }) => (label ? [label] : []));
@@ -784,7 +784,7 @@ describe('viewport 기반 스윔레인 layout', () => {
   it('CI/CD 실패 분기는 배포 중단 node의 오른쪽, 시크릿 불일치는 아래쪽으로 도착한다', () => {
     const detail = getFeatureDetailBySlug('codi-harness-dx-platform');
     const swimlane = detail?.swimlanes?.find(({ id }) => id === 'cicd-secrets-deployment');
-    if (!swimlane) throw new Error('CI/CD·시크릿·배포 스윔레인을 찾을 수 없습니다.');
+    if (!swimlane) throw new Error('CI/CD, 시크릿, 배포 스윔레인을 찾을 수 없습니다.');
 
     expect(swimlane.edges.find(({ id }) => id === 'quality-stop')?.toAnchor).toBe('right');
     expect(swimlane.edges.find(({ id }) => id === 'secrets-stop')?.toAnchor).toBe('bottom');
@@ -793,7 +793,7 @@ describe('viewport 기반 스윔레인 layout', () => {
   it('시크릿 불일치 경로는 배포 중단 node를 가로지르지 않고 아래쪽 변으로 진입한다', () => {
     const detail = getFeatureDetailBySlug('codi-harness-dx-platform');
     const swimlane = detail?.swimlanes?.find(({ id }) => id === 'cicd-secrets-deployment');
-    if (!swimlane) throw new Error('CI/CD·시크릿·배포 스윔레인을 찾을 수 없습니다.');
+    if (!swimlane) throw new Error('CI/CD, 시크릿, 배포 스윔레인을 찾을 수 없습니다.');
 
     const layout = calculateSwimlaneLayout(swimlane, { width: 766.7, minimumFontSize: 10 });
     const stopped = layout.nodes.find(({ step }) => step.id === 'stopped');
@@ -831,7 +831,7 @@ describe('viewport 기반 스윔레인 layout', () => {
   it.each([252, 307, 684, 766.7])('블랙스톤 결과 분기를 목적지 좌→우 순서의 계단형 통로로 구분한다: %spx', (width) => {
     const detail = getFeatureDetailBySlug('blackstone-belleforet-resort');
     const swimlane = detail?.swimlanes?.find(({ id }) => id === 'payment-and-compensation');
-    if (!swimlane) throw new Error('결제·보상취소 흐름 스윔레인을 찾을 수 없습니다.');
+    if (!swimlane) throw new Error('결제와 보상취소 흐름 스윔레인을 찾을 수 없습니다.');
 
     const layout = calculateSwimlaneLayout(swimlane, { width, minimumFontSize: 10 });
     const getLongestHorizontalChannelY = (edgeId: string): number => {
@@ -1031,7 +1031,7 @@ describe('행사 호텔 예약·결제 UAT fallback geometry RED 계약', () => 
     const flow = getFeatureDetailBySlug('integrated-reservation-platform')?.swimlanes?.find(
       ({ id }) => id === 'uat-booking-payment-flow'
     );
-    if (!flow) throw new Error('행사 호텔 예약·결제 UAT 스윔레인이 등록되지 않았습니다.');
+    if (!flow) throw new Error('행사 호텔 예약과 결제 UAT 스윔레인이 등록되지 않았습니다.');
     return flow;
   };
 

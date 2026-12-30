@@ -1,22 +1,22 @@
 import { expect, test, type Page, type Route } from '@playwright/test';
 
 const TARGETS = [
-  { slug: 'codi-harness-dx-platform', title: '설계·개발·검증', file: 'design-development-verification' },
-  { slug: 'codi-harness-dx-platform', title: 'CI/CD·시크릿·배포', file: 'cicd-secrets-deployment' },
+  { slug: 'codi-harness-dx-platform', title: '설계, 개발, 검증', file: 'design-development-verification' },
+  { slug: 'codi-harness-dx-platform', title: 'CI/CD, 시크릿, 배포', file: 'cicd-secrets-deployment' },
   { slug: 'hanmaum-science-institute', title: '원문 적재와 실패 복구', file: 'ingestion-and-recovery' },
   { slug: 'hanmaum-science-institute', title: '검색 요청 처리', file: 'search-request-flow' },
-  { slug: 'blackstone-belleforet-resort', title: '결제·보상취소 흐름', file: 'payment-and-compensation' },
-  { slug: 'hipass-b2b-platform', title: '주문·결제·보상 취소 흐름', file: 'order-payment-compensation' },
+  { slug: 'blackstone-belleforet-resort', title: '결제와 보상취소 흐름', file: 'payment-and-compensation' },
+  { slug: 'hipass-b2b-platform', title: '주문, 결제, 보상 취소 흐름', file: 'order-payment-compensation' },
   {
     slug: 'hotel-reservation-platform',
-    title: '플랫폼 변경·검증·배포 흐름',
+    title: '플랫폼 변경, 검증, 배포 흐름',
     file: 'platform-change-verification-deployment'
   },
   { slug: 'integrated-sso-server', title: '중앙 회원 인증과 서비스 로컬 검증', file: 'central-account-auth-flow' },
-  { slug: 'integrated-reservation-platform', title: '고객사 UAT 예약·결제 흐름', file: 'uat-booking-payment-flow' },
+  { slug: 'integrated-reservation-platform', title: '고객사 UAT 예약과 결제 흐름', file: 'uat-booking-payment-flow' },
   {
     slug: 'the-siena-golf-reservation',
-    title: '예약 요청·중복 방어·외부 장애 안내 흐름',
+    title: '예약 요청, 중복 방어, 외부 장애 안내 흐름',
     file: 'reservation-request-and-exception-flow'
   }
 ] as const;
@@ -58,8 +58,8 @@ test.describe('크게 보기 뷰어', () => {
         await expect(content.locator('.toolbar')).toBeHidden();
         for (const legend of await content.locator('[data-legend]').all()) await expect(legend).toBeHidden();
         await expect(dialog.locator('[data-swimlane-line-legend-item]')).toHaveText([
-          '일반 진행·검증 통과',
-          '예외 발견·복구 및 재검증'
+          '일반 진행과 검증 통과',
+          '예외 발견, 복구 및 재검증'
         ]);
 
         const transcript = dialog.locator('[data-swimlane-mobile-transcript]');
@@ -67,7 +67,7 @@ test.describe('크게 보기 뷰어', () => {
           await expect(transcript).toBeVisible();
           for (const edge of await transcript.locator('[data-swimlane-transcript-edge-kind="exception"]').all()) {
             const outcome = await edge.getAttribute('data-swimlane-transcript-edge-outcome');
-            await expect(edge).toContainText(outcome === 'recover' ? '예외·복구 흐름' : '예외·중단 흐름');
+            await expect(edge).toContainText(outcome === 'recover' ? '예외와 복구 흐름' : '예외와 중단 흐름');
           }
         } else await expect(transcript).toBeHidden();
 

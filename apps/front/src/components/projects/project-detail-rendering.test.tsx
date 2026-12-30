@@ -37,7 +37,7 @@ const detailFixture: FeatureDetailDto = {
   swimlanes: [
     {
       id: 'delivery',
-      title: '설계·개발·검증',
+      title: '설계, 개발, 검증',
       purpose: '요구부터 검증까지의 책임을 설명한다.',
       summary: '사용자가 요청하면 계획을 세우고 검증한 뒤 완료한다.',
       lanes: [{ id: 'developer', label: '개발자' }],
@@ -187,13 +187,13 @@ describe('작업물 상세 렌더링', () => {
     expect(html).not.toContain('연결된 인사이트가 없습니다.');
   });
 
-  it('reported 지표를 사용자 보고값으로 표시한다', () => {
+  it('지표에는 기준 시점만 적고 내부 분류 이름을 드러내지 않는다', () => {
     const html = renderToStaticMarkup(
       <ProjectDetailContent overview='개요' detail={detailFixture} relatedInsights={[]} />
     );
 
-    expect(html).toContain('사용자 보고값');
-    expect(html).not.toContain('운영 확인값');
+    expect(html).toContain('2026년 8월 20일 · ');
+    expect(html).not.toMatch(/사용자 보고값|측정값|추정값/);
   });
 
   it('시스템 흐름을 번호 목록으로 보이고 그림은 크게 보기에만 둔다', () => {
@@ -205,7 +205,7 @@ describe('작업물 상세 렌더링', () => {
     expect(list.match(/<li/g)).toHaveLength(2);
     expect(list.indexOf('승인된 계획을 작성한다.')).toBeLessThan(list.indexOf('결과를 확인한다.'));
     expect(html).toContain('사용자가 요청하면 계획을 세우고 검증한 뒤 완료한다.');
-    expect(html).toContain('aria-label="설계·개발·검증 크게 보기"');
+    expect(html).toContain('aria-label="설계, 개발, 검증 크게 보기"');
     expect(html).not.toContain('data-swimlane-preview');
     expect(html).not.toContain('<iframe');
   });
@@ -309,18 +309,18 @@ describe('작업물 상세 렌더링', () => {
       expect(html.match(/data-swimlane-transcript-edge-kind="exception"/g) ?? []).toHaveLength(
         swimlane.edges.filter(({ kind, label }) => kind === 'exception' && label).length
       );
-      expect(html.match(/>예외·복구 흐름</g) ?? []).toHaveLength(
+      expect(html.match(/>예외와 복구 흐름</g) ?? []).toHaveLength(
         swimlane.edges.filter(({ kind, label, outcome }) => kind === 'exception' && outcome === 'recover' && label)
           .length
       );
-      expect(html.match(/>예외·중단 흐름</g) ?? []).toHaveLength(
+      expect(html.match(/>예외와 중단 흐름</g) ?? []).toHaveLength(
         swimlane.edges.filter(({ kind, label, outcome }) => kind === 'exception' && outcome === 'stop' && label).length
       );
       for (const edge of swimlane.edges.filter(({ kind, label }) => kind === 'exception' && label)) {
         const transcriptEdge = html.match(
           new RegExp(`<li(?=[^>]*data-swimlane-transcript-edge="${edge.id}")[\\s\\S]*?</li>`)
         )?.[0];
-        const expectedBadge = edge.outcome === 'recover' ? '예외·복구 흐름' : '예외·중단 흐름';
+        const expectedBadge = edge.outcome === 'recover' ? '예외와 복구 흐름' : '예외와 중단 흐름';
 
         expect(transcriptEdge).toContain(`data-swimlane-transcript-edge-outcome="${edge.outcome}"`);
         expect(transcriptEdge).toContain(`>${expectedBadge}<`);
@@ -396,10 +396,10 @@ describe('작업물 상세 렌더링', () => {
       'aria-describedby="cicd-secrets-deployment-dialog-diagram-description cicd-secrets-deployment-dialog-summary"'
     );
     expect(html).toContain(
-      '요청·맥락 전달에서 시작해 문제 정의, 명세·계획, 승인, 테스트·구현, 리뷰·검증 순서로 진행하며 검증을 통과하면 완료합니다.'
+      '요청과 맥락 전달에서 시작해 문제 정의, 명세와 계획, 승인, 테스트와 구현, 리뷰와 검증 순서로 진행하며 검증을 통과하면 완료합니다.'
     );
     expect(html).toContain(
-      '변경 감지에서 시작해 품질 검사, 환경·대상 결정, 시크릿 조회, 병렬 배포, 결과 확인 순서로 진행합니다.'
+      '변경 감지에서 시작해 품질 검사, 환경과 대상 결정, 시크릿 조회, 병렬 배포, 결과 확인 순서로 진행합니다.'
     );
     expect(html.match(/예외 상황과 대응/g)).toHaveLength(2);
 
@@ -489,7 +489,7 @@ describe('작업물 상세 렌더링', () => {
     for (const sentence of [
       '사용자에게 추가 질문한 뒤 문제 정의를 다시 진행합니다.',
       '명세와 계획을 보강한 뒤 다시 승인을 요청합니다.',
-      '테스트·구현 단계로 돌아가 수정한 뒤 다시 검증합니다.',
+      '테스트와 구현 단계로 돌아가 수정한 뒤 다시 검증합니다.',
       '시크릿 조회와 배포를 시작하지 않습니다.',
       '배포를 중단하고 설정을 수정한 뒤 workflow를 처음부터 다시 실행합니다.'
     ]) {
@@ -615,8 +615,8 @@ describe('작업물 상세 렌더링', () => {
 
     expect(html.match(/data-swimlane-card/g)).toHaveLength(2);
     expect(html.match(/>크게 보기</g)).toHaveLength(2);
-    expect(html).toContain('aria-label="설계·개발·검증 크게 보기"');
-    expect(html).toContain('aria-label="CI/CD·시크릿·배포 크게 보기"');
+    expect(html).toContain('aria-label="설계, 개발, 검증 크게 보기"');
+    expect(html).toContain('aria-label="CI/CD, 시크릿, 배포 크게 보기"');
   });
 
   it('inline과 dialog 다이어그램을 고유한 설명 관계와 비포커스 정적 도형으로 구분한다', () => {
@@ -647,7 +647,7 @@ describe('작업물 상세 렌더링', () => {
     expect(new Set(ids).size).toBe(ids.length);
     for (const instanceKey of ['inline', 'dialog'] as const) {
       const accessibleName =
-        instanceKey === 'inline' ? '설계·개발·검증 전체 흐름 미리보기' : '설계·개발·검증 전체 흐름 크게 보기';
+        instanceKey === 'inline' ? '설계, 개발, 검증 전체 흐름 미리보기' : '설계, 개발, 검증 전체 흐름 크게 보기';
 
       expect(html).toContain(`id="delivery-${instanceKey}-diagram-title"`);
       expect(html).toContain(`id="delivery-${instanceKey}-diagram-description"`);
@@ -740,10 +740,8 @@ describe('작업물 상세 렌더링', () => {
       />
     );
 
-    expect(html).toContain('산정 범위');
-    expect(html).toContain('측정 범위');
-    expect(html).toContain('관찰 범위');
-    expect(html.match(/(?:산정|측정|관찰) 범위/g)).toHaveLength(3);
+    expect(html).toContain('향후 발생 가능성이 0이라는 뜻은 아닙니다.');
+    expect(html).not.toMatch(/(?:산정|측정|관찰) 범위/);
     expect(html).toContain('$151.84/월');
     expect(html).toContain('약 3분');
     expect(html).toContain('11개');
@@ -867,7 +865,7 @@ describe('행사 호텔 예약·결제 통합 플랫폼 상세 렌더링 RED 계
       .filter(({ featureSlug }) => featureSlug === 'integrated-reservation-platform')
       .map(({ slug, title, excerpt }) => ({ slug, title, excerpt }));
 
-    if (!detail) throw new Error('행사 호텔 예약·결제 통합 플랫폼 detail이 아직 등록되지 않았습니다.');
+    if (!detail) throw new Error('행사 호텔 예약과 결제 통합 플랫폼 detail이 아직 등록되지 않았습니다.');
     return {
       html: renderToStaticMarkup(
         <ProjectDetailContent overview={feature?.overview ?? ''} detail={detail} relatedInsights={relatedInsights} />
@@ -926,7 +924,7 @@ describe('행사 호텔 예약·결제 통합 플랫폼 상세 렌더링 RED 계
     ['integrated-reservation-platform', '정식 운영 전 보류'],
     ['the-siena-golf-reservation', '운영 중'],
     ['hipass-b2b-platform', '신규 거래 운영 종료']
-  ])('%s의 첫 화면은 기간·팀·상태를 한 줄로 보인다', async (slug, status) => {
+  ])('%s의 첫 화면은 기간, 팀, 상태를 한 줄로 보인다', async (slug, status) => {
     const page = await FeatureDetailPage({ params: Promise.resolve({ slug }) });
     const facts = renderToStaticMarkup(page).match(/<p data-project-facts[^>]*>([^<]*)<\/p>/)?.[1] ?? '';
 
@@ -935,6 +933,6 @@ describe('행사 호텔 예약·결제 통합 플랫폼 상세 렌더링 RED 계
   });
 
   it('보류 사유는 결과와 근거의 공개 상태에서 읽을 수 있다', () => {
-    expect(renderIntegratedReservationDetail().html).toContain('고객사 측 사업 여건으로 개발 보류');
+    expect(renderIntegratedReservationDetail().html).toContain('고객사의 사업 여건으로 보류됐습니다');
   });
 });

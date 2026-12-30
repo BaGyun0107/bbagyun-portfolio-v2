@@ -4,8 +4,6 @@ import type { FeatureDto, FeatureMetric } from '@/data/portfolio';
 import { getFeatureDisplay } from '@/data/portfolio/feature-display';
 import { formatKoreanPeriod } from '@/lib/format-date';
 
-import { getMetricNote } from './metric-labels';
-
 interface ProjectHeroProps {
   feature: Pick<FeatureDto, 'slug' | 'title' | 'description' | 'period' | 'team' | 'status'>;
   highlights: FeatureMetric[];
@@ -22,7 +20,7 @@ export function ProjectHero({ feature, highlights }: ProjectHeroProps) {
         id,
         label: metric.label,
         value: formatKoreanPeriod(value ?? metric.value),
-        note: [getMetricNote(metric), note].filter(Boolean).join(' · ')
+        note: [formatKoreanPeriod(metric.asOf), note].filter(Boolean).join(' · ')
       }
     ];
   });

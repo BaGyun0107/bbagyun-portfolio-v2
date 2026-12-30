@@ -5,7 +5,7 @@ const SIENA_PROJECT_PATH = '/projects/the-siena-golf-reservation';
 const LOGGING_INSIGHT_PATH = '/insights/logging-decoupling-and-buffering-in-external-api-systems';
 const SIENA_PROJECT_TITLE = '골프 예약 시스템 구축';
 const LOGGING_INSIGHT_TITLE = '로그는 남기는 것보다 조회할 수 있어야 한다: 외부 API 로그 분리기';
-const SIENA_FLOW_TITLE = '예약 요청·중복 방어·외부 장애 안내 흐름';
+const SIENA_FLOW_TITLE = '예약 요청, 중복 방어, 외부 장애 안내 흐름';
 const SIENA_ARTIFACT_URL = '/diagrams/the-siena-golf-reservation/reservation-request-and-exception-flow.html';
 
 const CORE_EDGE_IDS = [

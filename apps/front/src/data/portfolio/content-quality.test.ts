@@ -2,6 +2,8 @@ import { readFileSync } from 'node:fs';
 
 import { describe, expect, it } from 'vitest';
 
+import { getFeatureDisplay } from './feature-display';
+
 import { getAllFeatures, getAllInsights, getAllStudies, getFeatureBySlug, getFeatureDetailBySlug } from './index';
 
 const CANONICAL_HARNESS_HEADINGS = [
@@ -229,7 +231,7 @@ describe('상세 콘텐츠 품질 계약', () => {
     expect(outcomes).toContain('실행 화면 기준');
     expect(outcomes).toContain('현재까지 다시 관찰되지 않았습니다');
     expect(outcomes).toContain('공개 가격으로 계산한 월 $151.84 컴퓨팅 추정치');
-    expect(outcomes).toContain('스토리지·네트워크·세금은 포함하지 않습니다');
+    expect(outcomes).toContain('스토리지, 네트워크, 세금은 포함하지 않습니다');
     expect(outcomes).not.toContain('성공률 100%');
     expect(outcomes).not.toContain('향후 발생 가능성이 0입니다');
     expect(outcomes).not.toContain('완전 무결점');
@@ -246,7 +248,7 @@ describe('상세 콘텐츠 품질 계약', () => {
     expect(content.trim().length).toBeGreaterThan(6500);
     expect(content).not.toContain('전적으로 혼자 구성하고 설계했습니다');
     expect(content).toContain(
-      '공통 정책과 소유권 경계, `./harness` CLI와 doctor, Claude Code·Codex의 규칙 집행 방식, 회귀 검증과 패키징 구조까지 직접 설계하고 구현했습니다'
+      '공통 정책과 소유권 경계, `./harness` CLI와 doctor, Claude Code와 Codex의 규칙 집행 방식, 회귀 검증과 패키징 구조까지 직접 설계하고 구현했습니다'
     );
     expect(content).toContain('제가 만든 도구가 아닙니다');
     expect(content).toContain('Jenkins 서버와 플러그인을 직접 관리해야 하는 부담');
@@ -298,18 +300,18 @@ describe('행사 호텔 예약·결제 통합 플랫폼 공개 콘텐츠 RED 계
   it('승인된 제목·기간·팀·On Hold와 legacy 본문 제거를 제공한다', () => {
     const target = feature();
     expect(target, '승인된 카드 메타와 legacy 본문 제거 계약이 필요합니다.').toMatchObject({
-      title: '행사 호텔 예약·결제 통합 플랫폼',
-      period: '2025.12 – 2026.03',
-      team: 'FE 3명 / BE 1명 (본인) / PM·PL 겸임',
+      title: '행사 호텔 예약과 결제 통합 플랫폼',
+      period: '2025.12 ~ 2026.03',
+      team: 'FE 3명 / BE 1명 (본인) / PM과 PL 겸임',
       status: 'On Hold',
       content: undefined
     });
-    expect(target?.description).toBe('행사별 호텔 예약·결제 운영을 위해 신규 구축한 시스템입니다.');
+    expect(target?.description).toBe('행사별 호텔 예약과 결제 운영을 위해 신규 구축한 시스템입니다.');
     expect(target?.overview).toBe(
-      '행사별 호텔 예약·결제 운영을 위해 신규 구축한 시스템입니다. 고객사는 스테이징에서 핵심 객실 예약 흐름과 PG 테스트 결제를 UAT로 확인했으며, 정식 운영 전 고객사 측 사업 여건으로 개발이 보류됐습니다.'
+      '행사별 호텔 예약과 결제 운영을 위해 신규 구축한 시스템입니다. 고객사는 스테이징에서 핵심 객실 예약 흐름과 PG 테스트 결제를 UAT로 확인했으며, 정식 운영 전 고객사 측 사업 여건으로 개발이 보류됐습니다.'
     );
     expect(detail()?.alternatives).toBe(
-      '당시 별도의 대안을 비교한 기록은 남아 있지 않습니다. 구현에서는 Products를 공통 상품 부모로 두고 객실과 관광 세부 모델을 연결했으며, 주문 항목이 공통 productId를 참조하도록 구성했습니다. 외부 PG가 내부 데이터베이스 트랜잭션에 포함되지 않는 경계를 고려해 주문·재고 사전 기록, PG 승인, 주문·결제 확정을 단계별로 나눴습니다. 브라우저의 API 직접 호출에서 쿠키 저장·전달 실패를 확인한 뒤에는 Next.js reverse proxy로 요청 Origin을 프론트엔드에 맞췄습니다.'
+      '당시 별도의 대안을 비교한 기록은 남아 있지 않습니다. 구현에서는 Products를 공통 상품 부모로 두고 객실과 관광 세부 모델을 연결했으며, 주문 항목이 공통 productId를 참조하도록 구성했습니다. 외부 PG가 내부 데이터베이스 트랜잭션에 포함되지 않는 경계를 고려해 주문과 재고 사전 기록, PG 승인, 주문과 결제 확정을 단계별로 나눴습니다. 브라우저의 API 직접 호출에서 쿠키 저장과 전달 실패를 확인한 뒤에는 Next.js reverse proxy로 요청 Origin을 프론트엔드에 맞췄습니다.'
     );
   });
 
@@ -319,11 +321,11 @@ describe('행사 호텔 예약·결제 통합 플랫폼 공개 콘텐츠 RED 계
       {
         id: 'backend-leadership',
         label: '역할 범위',
-        value: '1인 백엔드 · PM/PL',
+        value: '1인 백엔드, PM/PL',
         kind: 'reported',
         asOf: '2026-03',
-        evidence: '사용자 인터뷰에서 백엔드 전반과 PM·PL 책임을 확인한 보고값입니다.',
-        caveat: 'FE 3명과 협업했고 프론트엔드 개발자의 일시적 관리자 목록 API 기여 1건이 있었습니다.'
+        evidence: '백엔드 전반과 PM, PL을 맡았습니다.',
+        caveat: 'FE 3명과 협업했고, 관리자 목록 API 1건에는 프론트엔드 개발자가 잠시 참여했습니다.'
       },
       {
         id: 'customer-uat',
@@ -331,8 +333,8 @@ describe('행사 호텔 예약·결제 통합 플랫폼 공개 콘텐츠 RED 계
         value: '핵심 객실 예약 흐름 UAT',
         kind: 'reported',
         asOf: '2026-03',
-        evidence: '고객사가 스테이징에서 행사 생성부터 관리자 예약 취소까지 확인한 사용자 보고값입니다.',
-        caveat: '핵심 객실 예약 흐름의 확인이며 전체 기능 완성이나 운영 검증은 아닙니다.'
+        evidence: '고객사가 스테이징에서 행사 생성부터 관리자 예약 취소까지 확인했습니다.',
+        caveat: '핵심 객실 예약 흐름만 확인했고, 전체 기능이나 운영 환경을 검증한 것은 아닙니다.'
       },
       {
         id: 'payment-scope',
@@ -340,18 +342,18 @@ describe('행사 호텔 예약·결제 통합 플랫폼 공개 콘텐츠 RED 계
         value: 'PG 테스트 환경',
         kind: 'reported',
         asOf: '2026-03',
-        evidence: '고객사 UAT에서 결제 승인과 취소를 PG 테스트 환경으로 확인한 사용자 보고값입니다.',
-        caveat: '실제 운영 결제가 아니라 테스트 승인·취소 범위입니다.'
+        evidence: '고객사 UAT에서 PG 테스트 환경으로 결제 승인과 취소를 확인했습니다.',
+        caveat: '실제 결제가 아니라 테스트 승인과 취소입니다.'
       },
       {
         id: 'delivery-status',
-        label: '공개 상태',
+        label: '진행 상태',
         value: '정식 운영 전 보류',
         kind: 'reported',
         asOf: '2026-03',
         evidence:
-          '정식 운영을 시작하기 전에 프로젝트가 멈춘 상태를 기록한 사용자 보고값이며, 현재 개발 중이거나 기술 실패했다는 의미가 아닙니다.',
-        caveat: '고객사 측 사업 여건으로 개발 보류'
+          '정식 운영을 시작하기 전에 프로젝트가 멈췄습니다. 기술 문제로 실패한 것은 아니며, 지금은 개발하고 있지 않습니다.',
+        caveat: '고객사의 사업 여건으로 보류됐습니다.'
       }
     ]);
   });
@@ -360,8 +362,8 @@ describe('행사 호텔 예약·결제 통합 플랫폼 공개 콘텐츠 RED 계
     const publicText = publicCorpus();
 
     expect(publicText, '1인 백엔드 책임을 축소하거나 공동 백엔드처럼 표현하면 안 됩니다.').toMatch(/1인 백엔드/);
-    expect(publicText, 'PM·PL로 고객사와 FE 3명의 우선순위·분담·API 계약을 조율한 범위가 필요합니다.').toMatch(
-      /PM.?PL[^.\n]*(?:FE 3명|고객사)|(?:FE 3명|고객사)[^.\n]*PM.?PL/
+    expect(publicText, 'PM과 PL로 고객사와 FE 3명의 우선순위, 분담, API 계약을 조율한 범위가 필요합니다.').toMatch(
+      /PM과 PL[^.\n]*(?:FE 3명|고객사)|(?:FE 3명|고객사)[^.\n]*PM과 PL/
     );
     expect(publicText, 'FE의 일시적 관리자 목록 API 기여 1건을 협업 경계로 밝혀야 합니다.').toMatch(
       /(?:FE|프론트엔드)[^.\n]*(?:일시적|일시적으로)[^.\n]*(?:API|백엔드)[^.\n]*1건/
@@ -387,13 +389,13 @@ describe('행사 호텔 예약·결제 통합 플랫폼 공개 콘텐츠 RED 계
     const publicDomains = [...publicText.matchAll(/\b(?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,}\b/g)].map(([domain]) => domain);
     const approvedDotTokens = new Set(['A-domain.com', 'api.A-domain.com', 'Next.js', 'req.user']);
 
-    expect(publicText).toMatch(/고객사 측 사업 여건[^.\n]*개발 보류/);
-    expect(claimSentences.filter((sentence) => /고객사 측 사업 여건/.test(sentence))).toEqual([
+    expect(publicText).toMatch(/고객사의 사업 여건[^.\n]*보류/);
+    expect(claimSentences.filter((sentence) => /고객사(?: 측|의) 사업 여건/.test(sentence))).toEqual([
       '고객사는 스테이징에서 핵심 객실 예약 흐름과 PG 테스트 결제를 UAT로 확인했으며, 정식 운영 전 고객사 측 사업 여건으로 개발이 보류됐습니다',
-      '고객사 측 사업 여건으로 개발 보류'
+      '고객사의 사업 여건으로 보류됐습니다'
     ]);
     expect(publicText).toMatch(/정식 운영[^.\n]*(없|아니)/);
-    expect(publicText).toMatch(/실제 운영 결제[^.\n]*(없|아니)/);
+    expect(publicText).toMatch(/실제 결제[^.\n]*(없|아니)/);
     expect(publicDomains.filter((domain) => !approvedDotTokens.has(domain))).toEqual([]);
     expect(claimSentences.filter((sentence) => /고객사[^.\n]*(?:자금|재정|예산|사업 자금)/.test(sentence))).toEqual([]);
     expect(findForbiddenOperationClaimSentences(publicText)).toEqual([]);
@@ -502,7 +504,7 @@ describe('하이패스 구조화 콘텐츠 계약', () => {
 
   it('legacy 본문을 제거하고 코드 작업 기간·거래 운영 종료·현재 보존 상태를 구분한다', () => {
     expect(feature()?.content).toBeUndefined();
-    expect(feature()?.period).toBe('2024.08 – 2025.08');
+    expect(feature()?.period).toBe('2024.08 ~ 2025.08');
     expect(feature()?.status).toBe('Archived');
     expect(`${feature()?.description}\n${feature()?.overview}`).toMatch(/전화|팩스|카카오톡|계좌이체/);
     expect(`${feature()?.description}\n${feature()?.overview}`).toMatch(/2026년 6월|2026-06/);
@@ -514,7 +516,7 @@ describe('하이패스 구조화 콘텐츠 계약', () => {
 
     expect(role).toMatch(/백엔드[^.\n]*(혼자|단독)/);
     expect(role).toMatch(/프론트엔드[^.\n]*2명/);
-    expect(role).toMatch(/기능[^.\n]*페이지[^.\n]*디렉터리|기능·페이지 단위/);
+    expect(role).toMatch(/기능[^.\n]*페이지[^.\n]*디렉터리|기능과 페이지 단위/);
     expect(role).toMatch(/전역 상태/);
     expect(role).not.toMatch(/생산성[^.\n]*(향상|개선)[^.\n]*%/);
   });
@@ -530,7 +532,7 @@ describe('하이패스 구조화 콘텐츠 계약', () => {
     ]);
     expect(highlights.find(({ id }) => id === 'monthly-settlement-orders')?.evidence).toMatch(/완료 주문/);
     expect(highlights.find(({ id }) => id === 'monthly-paid-gardens')?.evidence).toMatch(/등록[^.\n]*약 50곳/);
-    for (const metric of highlights) expect(metric.caveat, metric.id).toMatch(/근사|전수|평균|관찰/);
+    for (const metric of highlights) expect(metric.caveat, metric.id).toMatch(/대략적|평균/);
   });
 
   it('대사·결제 보상 결과를 검증 범위 안에서만 공개한다', () => {
@@ -658,7 +660,7 @@ describe('하이패스 Socket.io 인사이트 사실 계약', () => {
   it('사용자별 Room과 공용 Room의 적용 기준을 구분한다', () => {
     const text = `${insight()?.excerpt ?? ''}\n${insight()?.content ?? ''}`;
 
-    expect(text).toMatch(/특정 사용자·조직[^.\n]*사용자별 Room/);
+    expect(text).toMatch(/특정 사용자와 조직[^.\n]*사용자별 Room/);
     expect(text).toMatch(/모두에게 같은 정보[^.\n]*공지성 이벤트[^.\n]*공용 Room/);
   });
 });
@@ -805,17 +807,17 @@ describe('블랙스톤 구조화 콘텐츠 계약', () => {
         value: '10건 미만',
         kind: 'reported',
         asOf: '2026-08',
-        evidence: '고객 컴플레인으로 접수된 결제·예약 불일치 기준이며 시스템 전수 집계가 아닙니다.',
-        caveat: '시스템 전수 집계가 아니며 실제 불일치 건수의 하한입니다.'
+        evidence: '고객 컴플레인으로 접수된 결제와 예약 불일치만 센 수입니다.',
+        caveat: '전체를 조사한 값이 아니라서 실제로는 더 많을 수 있습니다.'
       },
       {
         id: 'operating-observation-period',
         label: '운영 관찰 기간',
         value: '2024년 오픈 ~ 현재 진행 중',
         kind: 'reported',
-        asOf: '현재 진행 중',
-        evidence: '2024년 오픈 이후 현재까지 유지보수하면서 같은 유형의 문제를 파악하지 못했다는 인터뷰 회고입니다.',
-        caveat: '시스템 전수 집계가 아니라 유지보수 과정에서 확인한 관찰 범위입니다.'
+        asOf: '현재 기준',
+        evidence: '2024년 오픈부터 지금까지 유지보수하면서 같은 유형의 문제를 발견하지 못했습니다.',
+        caveat: '전체를 조사한 결과가 아니라 유지보수하면서 확인한 내용입니다.'
       }
     ]);
   });
@@ -827,12 +829,12 @@ describe('블랙스톤 구조화 콘텐츠 계약', () => {
 
     expect(complaint).toMatchObject({ kind: 'reported', value: '10건 미만', asOf: '2026-08' });
     expect(`${complaint?.evidence ?? ''} ${complaint?.caveat ?? ''}`).toContain('고객 컴플레인');
-    expect(`${complaint?.evidence ?? ''} ${complaint?.caveat ?? ''}`).toContain('시스템 전수 집계가 아니');
-    expect(`${complaint?.evidence ?? ''} ${complaint?.caveat ?? ''}`).toContain('하한');
+    expect(`${complaint?.evidence ?? ''} ${complaint?.caveat ?? ''}`).toContain('전체를 조사한 값이 아니');
+    expect(`${complaint?.evidence ?? ''} ${complaint?.caveat ?? ''}`).toContain('더 많을 수 있습니다');
     expect(observation).toMatchObject({
       kind: 'reported',
       value: '2024년 오픈 ~ 현재 진행 중',
-      asOf: '현재 진행 중'
+      asOf: '현재 기준'
     });
     expect(highlights.map(({ id }) => id)).not.toContain('pms-average-response');
     expect(highlights.map(({ id }) => id)).not.toContain('pms-outage-duration');
@@ -850,10 +852,10 @@ describe('블랙스톤 구조화 콘텐츠 계약', () => {
     const publicText = `${feature()?.description ?? ''}\n${feature()?.overview ?? ''}\n${JSON.stringify(detail())}\n${linkedInsight()?.excerpt ?? ''}\n${linkedInsight()?.content ?? ''}`;
 
     expect(role).toBe(
-      '모든 설계를 혼자 맡았고, 1인 백엔드 겸 프론트엔드 개발자로서 기존 그누보드 자산 위의 PHP·React 공존 구조와 인증, 결제·예약 연동, 보상취소, API Key 프록시를 설계·구현하며 프로젝트 전반을 주도했습니다.'
+      '모든 설계를 혼자 맡았고, 1인 백엔드 겸 프론트엔드 개발자로서 기존 그누보드 자산 위의 PHP와 React 공존 구조, 인증, 결제와 예약 연동, 보상취소, API Key 프록시를 설계하고 구현하며 프로젝트 전반을 주도했습니다.'
     );
     expect(feature()?.description).toBe(
-      '기존 그누보드 자산 위에 PHP와 React를 결합해 신규 리조트 서비스를 구축하고, 결제·예약 불일치와 API Key 노출 문제를 원인별로 보강한 프로젝트입니다.'
+      '기존 그누보드 자산 위에 PHP와 React를 결합해 신규 리조트 서비스를 구축하고, 결제와 예약 불일치, API Key 노출 문제를 원인별로 보강한 프로젝트입니다.'
     );
     expect(publicText).not.toMatch(/무중단|운영 중 서비스|중단하지 않고|단계적 전환|점진적 전환/);
   });
@@ -864,9 +866,9 @@ describe('블랙스톤 구조화 콘텐츠 계약', () => {
 
     expect(text).toContain('10건 미만');
     expect(text).toContain('고객 컴플레인');
-    expect(text).toContain('하한');
+    expect(text).toContain('더 많을 수 있습니다');
     expect(detail()?.outcomes).toContain(
-      '고객 컴플레인으로 접수된 결제·예약 불일치는 2026-08 기준 10건 미만이었습니다. 이는 시스템 전수 집계가 아니라 실제 불일치의 하한입니다.'
+      '고객 컴플레인으로 접수된 결제와 예약 불일치는 2026-08 기준 10건 미만이었습니다. 접수된 것만 센 수라서 실제로는 더 많을 수 있습니다.'
     );
   });
 
@@ -940,7 +942,7 @@ describe('골프 예약 작업물과 연결 인사이트 사실 계약', () => {
       detail()?.retrospective
     ].join('\n');
 
-    expect(golf()?.period).toBe('2023.05 – 현재');
+    expect(golf()?.period).toBe('2023.05 ~ 현재');
     expect(golf()?.content).toBeUndefined();
     expect(detail()).not.toBeNull();
     expect(text).toContain('첫 프로젝트');
@@ -1062,8 +1064,8 @@ describe('한마음 구조화 상세 계약', () => {
     expect(metric?.value).toContain('400ms');
     expect(metric?.evidence).toContain('네트워크');
     expect(metric?.evidence).toContain('같은 검색어');
-    expect(metric?.evidence).toContain('전량 적재');
-    expect(metric?.evidence).toContain('여러 차례');
+    expect(metric?.evidence).toContain('데이터를 모두 넣은 상태');
+    expect(metric?.evidence).toContain('여러 번');
   });
 
   it('적재 소요는 측정값으로 주장하지 않고 계측 기록 부재를 밝힌다', () => {
@@ -1209,9 +1211,9 @@ describe('feature 007 연결 콘텐츠 사실 계약 RED', () => {
     expect(text).toMatch(
       /2026-08-20[^.\n]*AWS 서울 리전[^.\n]*`t3\.large` 2대[^.\n]*월 730시간[^.\n]*공개 가격[^.\n]*컴퓨팅 추정치/
     );
-    expect(text).toContain('스토리지·네트워크·세금은 포함하지 않습니다.');
+    expect(text).toContain('스토리지, 네트워크, 세금은 포함하지 않습니다.');
     expect(text).toMatch(
-      /GitHub Actions 무료 티어를 초과하지 않았지만[^.\n]*앞으로도 비용이 발생하지 않는다는 의미는 아닙니다/
+      /GitHub Actions는 무료 티어를 넘지 않았지만[^.\n]*앞으로도 비용이 들지 않는다는 뜻은 아닙니다/
     );
 
     const falseClaimGuards = [
@@ -1246,7 +1248,7 @@ describe('feature 007 연결 콘텐츠 사실 계약 RED', () => {
         ]
       },
       {
-        label: '실제 비용·절감',
+        label: '실제 비용과 절감',
         pattern:
           /(?:과거 실제 청구액(?:은|이)?\s*`?\$151\.84`?\s*(?:였습니다|였다|입니다|이다|으로 확인)|(?:월\s*)?`?\$151\.84`?(?!\s*(?:는|은|이|가)?\s*(?:과거 실제 청구액|실제 절감액)[^.\n]*(?:아니|않|없))[^.\n]*(?:비용\s*(?:절감|감소)|절감 효과|절감(?:했|하여)|줄였|아꼈))/i,
         prohibited: [
@@ -1344,7 +1346,7 @@ describe('feature 007 연결 콘텐츠 사실 계약 RED', () => {
     const text = `${insight?.excerpt ?? ''}\n${insight?.content ?? ''}`;
     const visual = insight?.editorial?.visualAssessment;
 
-    expect(text).toMatch(/Jenkins 제거와 배포 자동화[^#]*v1 공통 파일 복사·동기화[^#]*멀티 세션 실행 격리 실험/);
+    expect(text).toMatch(/Jenkins 제거와 배포 자동화[^#]*v1 공통 파일 복사와 동기화[^#]*멀티 세션 실행 격리 실험/);
     expect(visual?.decision).toBe('provided');
     if (visual?.decision !== 'provided') return;
     expect(visual.kind).toBe('timeline');
@@ -1367,9 +1369,9 @@ describe('feature 007 연결 콘텐츠 사실 계약 RED', () => {
       '[환경변수 중앙화는 저장보다 경계 설계다: Infisical Self-Hosted 도입기](/insights/infisical-centralized-secrets-and-spof-defense)'
     );
     expect(study?.content).not.toContain('Infisical 도입기: 환경변수 중앙화와 단일 장애점');
-    expect(text).toContain('Jenkins UI·로컬 `.env`·Slack');
+    expect(text).toContain('Jenkins UI, 로컬 `.env`, Slack');
     expect(text).toMatch(/다른 호텔[^.\n]*환경변수[^.\n]*운영 배포/);
-    expect(text).toMatch(/예약·조회 요청[^.\n]*실패/);
+    expect(text).toMatch(/예약과 조회 요청[^.\n]*실패/);
     expect(text).toMatch(/화면과 기능 설정[^.\n]*다른 호텔/);
     expect(text).toMatch(/약 10분[^.\n]*운영 서비스 장애/);
     expect(text).toMatch(/정확한 원인[^.\n]*규명하지 못/);
@@ -1384,7 +1386,7 @@ describe('feature 007 연결 콘텐츠 사실 계약 RED', () => {
     expect(text).toMatch(/GitHub Actions[^.\n]*시크릿 조회 단계[^.\n]*실패/);
     expect(text).toMatch(/기존에 실행 중이던 테스트 서비스[^.\n]*정상적으로 동작/);
     expect(text).toMatch(/2026년 8월 현재까지[^.\n]*동일 유형 문제[^.\n]*다시 발견하지 못/);
-    expect(text).toMatch(/시스템 전수 집계나 장애율 통계[^.\n]*아닙니다/);
+    expect(text).toMatch(/전체를 조사한 통계가 아니라/);
     expect(text).toMatch(/백업 파일[^.\n]*같은 인스턴스 서버/);
     expect(text).toMatch(/데이터베이스와 백업 파일[^.\n]*함께 삭제[^.\n]*복구할 방법[^.\n]*없/);
     expect(text).toMatch(/Self-Hosted 선택은 유지/);
@@ -1476,10 +1478,10 @@ describe('feature 007 연결 콘텐츠 사실 계약 RED', () => {
 
     expect(normalizedText).toMatch(/2026-08-27 기준[^.\n]*9개 프로젝트[^.\n]*5대 서버/);
     expect(normalizedText).toMatch(/동일 유형 문제[^.\n]*(?:다시 발견하지 못|재발하지 않)/);
-    expect(normalizedText).toMatch(/(?:사용자 보고값|사용자 보고)[^.\n]*(?:관찰 범위|운영 과정)/);
+    expect(normalizedText).toMatch(/제가 운영하면서 확인한 범위/);
     expect(normalizedText).toMatch(/(?:시스템 전체|전체 시스템)[^.\n]*장애율[^.\n]*집계한 결과[^.\n]*(?:아닙|아니|않)/);
     expect(normalizedText).toMatch(
-      /Cloudflare Tunnel[^.\n]*(?:보안·가용성|보안과 가용성)[^.\n]*보장(?:하는 수치(?:는|가)? ?(?:아닙|아니)|하지 않|할 수 없)/i
+      /Cloudflare Tunnel[^.\n]*보안과 가용성[^.\n]*보장(?:하는 수치(?:는|가)? ?(?:아닙|아니)|하지 않|할 수 없)/i
     );
     for (const { pattern, example } of forbiddenClaimGuards) {
       expect(normalizedText).not.toMatch(pattern);
@@ -1535,7 +1537,7 @@ describe('feature 007 연결 콘텐츠 사실 계약 RED', () => {
     const text = `${insight?.excerpt ?? ''}\n${insight?.content ?? ''}`;
     const visual = insight?.editorial?.visualAssessment;
 
-    expect(insight?.title).toBe('LIKE에서 FULLTEXT·토큰 검증까지: RDBMS 검색을 단계적으로 개선한 과정');
+    expect(insight?.title).toBe('LIKE에서 FULLTEXT와 토큰 검증까지: RDBMS 검색을 단계적으로 개선한 과정');
     expect(text).toMatch(/2023년[^#]*LIKE 기반[^#]*약 1500ms[^#]*약 400ms/);
     expect(text).toMatch(/2025년[^#]*FULLTEXT/);
     expect(text).toMatch(/2026년[^#]*FULLTEXT[^#]*LIKE/);
@@ -1574,9 +1576,9 @@ describe('feature 007 연결 콘텐츠 사실 계약 RED', () => {
     expect(text).toContain('JWT 쿠키 검증은 PHP 미들웨어');
     expect(text).toContain('원본 응답을 그대로 React에 전달');
     expect(text).toContain('당시 구현을 BFF였다고 소급해 부르지는 않습니다');
-    expect(text).toMatch(/API Key·Secret·인증 헤더[^#]*반드시 서버/);
+    expect(text).toMatch(/API Key, Secret, 인증 헤더[^#]*반드시 서버/);
     expect(text).toMatch(/공개 정보[^#]*별도 인증 정보가 없다면[^#]*브라우저의 직접 호출/);
-    expect(text).toMatch(/응답 조합·가공|권한 통제|여러 API 취합/);
+    expect(text).toMatch(/응답 조합과 가공|권한 통제|여러 API 취합/);
     expect(text).toMatch(/public API[^.\n]*private API/);
     expect(text).not.toContain('블랙스톤 작업물 전체');
     expect(text).not.toMatch(/모든 외부 API[^.\n]*반드시 BFF|BFF를 구현했습니다|BFF로 전환했습니다/);
@@ -1631,5 +1633,27 @@ describe('feature 007 연결 콘텐츠 사실 계약 RED', () => {
       expect(text, label).toMatch(/제외/);
       expect(text, label).toMatch(/실제 (?:청구|비용).*(?:아닙니다|뜻하지 않습니다)/);
     }
+  });
+});
+
+describe('사람이 쓴 글로 읽히는 공개 문장', () => {
+  const records = [
+    ...getAllFeatures().map((feature) => ({
+      slug: feature.slug,
+      text: JSON.stringify([feature, getFeatureDetailBySlug(feature.slug), getFeatureDisplay(feature.slug)])
+    })),
+    ...getAllInsights().map(({ slug, title, excerpt, content, visual }) => ({
+      slug,
+      text: JSON.stringify([title, excerpt, content, visual])
+    })),
+    ...getAllStudies().map((study) => ({ slug: study.slug, text: JSON.stringify(study) }))
+  ];
+
+  it.each(records)('$slug는 키보드로 치기 어려운 기호로 낱말을 잇지 않는다', ({ text }) => {
+    expect(text.match(/.{0,20}(?:[·—]|\d – ).{0,20}/g) ?? []).toEqual([]);
+  });
+
+  it.each(records)('$slug는 자료를 모을 때 쓰던 분류 이름을 드러내지 않는다', ({ text }) => {
+    expect(text.match(/.{0,20}(?:사용자 보고|보고값|인터뷰 확인|사용자 인터뷰|전수 집계).{0,20}/g) ?? []).toEqual([]);
   });
 });

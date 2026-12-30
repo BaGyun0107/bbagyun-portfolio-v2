@@ -200,9 +200,9 @@ export const validateRetrospectiveSet = ({
   return errors;
 };
 
-/** `2026-04`~`2026-05`는 `2026.04 – 2026.05`, 한 달이면 `2026.05`로 쓴다. */
+/** `2026-04`~`2026-05`는 `2026.04 ~ 2026.05`, 한 달이면 `2026.05`로 쓴다. */
 export const formatRetrospectivePeriod = ({ start, end }: { start: string; end: string }): string => {
   const toLabel = (yearMonth: string) => yearMonth.replace('-', '.');
 
-  return start === end ? toLabel(start) : `${toLabel(start)} – ${toLabel(end)}`;
+  return start === end ? toLabel(start) : `${toLabel(start)} ~ ${toLabel(end)}`;
 };

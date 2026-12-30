@@ -13,7 +13,7 @@
       "id": "products",
       "type": "database",
       "label": "Products",
-      "sublabel": "객실·관광 공통 상품 부모",
+      "sublabel": "객실과 관광 공통 상품 부모",
       "tag": "parent",
       "pos": [425, 72],
       "size": [190, 76]

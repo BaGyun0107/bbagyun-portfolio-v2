@@ -510,8 +510,8 @@ describe('회고 집합 검사: 연결·연재·시기', () => {
 
 describe('회고 대상 시기 표기', () => {
   it.each([
-    [{ start: '2031-01', end: '2031-02' }, '2031.01 – 2031.02'],
-    [{ start: '2030-11', end: '2031-02' }, '2030.11 – 2031.02'],
+    [{ start: '2031-01', end: '2031-02' }, '2031.01 ~ 2031.02'],
+    [{ start: '2030-11', end: '2031-02' }, '2030.11 ~ 2031.02'],
     [{ start: '2031-03', end: '2031-03' }, '2031.03']
   ])('%j는 %s로 쓴다', (period, expected) => {
     const format = retrospectiveModule?.formatRetrospectivePeriod;
@@ -547,7 +547,7 @@ const FIXTURE_EPISODES: EpisodeSummary[] = [
     slug: 'fixture-retro-1',
     title: '합성 1편: 시작한 달',
     episode: 1,
-    periodLabel: '2031.01 – 2031.02',
+    periodLabel: '2031.01 ~ 2031.02',
     readTimeLabel: '4분',
     feature: FIXTURE_FEATURE_A
   },
@@ -563,7 +563,7 @@ const FIXTURE_EPISODES: EpisodeSummary[] = [
     slug: 'fixture-retro-3',
     title: FIXTURE_LONG_TITLE,
     episode: 3,
-    periodLabel: '2031.04 – 2031.05',
+    periodLabel: '2031.04 ~ 2031.05',
     readTimeLabel: '3분',
     feature: FIXTURE_FEATURE_A
   },
@@ -579,7 +579,7 @@ const FIXTURE_EPISODES: EpisodeSummary[] = [
     slug: 'fixture-retro-5',
     title: '합성 5편: 마지막 편',
     episode: 5,
-    periodLabel: '2031.06 – 2031.07',
+    periodLabel: '2031.06 ~ 2031.07',
     readTimeLabel: '2분',
     feature: FIXTURE_FEATURE_B
   }
