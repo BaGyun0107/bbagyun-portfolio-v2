@@ -40,8 +40,7 @@ export function TechnicalArticle({ insight, feature, study, prev, next }: Techni
             {formatReadTime(insight.readTime)}
             {kindLabel ? (
               <>
-                {' '}
-                · <span>{kindLabel}</span>
+                , <span>{kindLabel}</span>
               </>
             ) : null}
           </>
