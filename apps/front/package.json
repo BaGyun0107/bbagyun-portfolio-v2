@@ -12,6 +12,8 @@
     "test:watch": "vitest"
   },
   "dependencies": {
+    "@fontsource/ibm-plex-sans-kr": "6.0.0",
+    "@fontsource/jetbrains-mono": "6.0.1",
     "@radix-ui/react-dialog": "1.1.6",
     "@radix-ui/react-slot": "1.1.2",
     "class-variance-authority": "0.7.1",
