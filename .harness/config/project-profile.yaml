@@ -11,7 +11,7 @@
 #
 # Change this file deliberately during project initialization or architecture review.
 
-mode: split-front-back
+mode: frontend-only
 
 apps:
   front:
@@ -23,7 +23,7 @@ apps:
       - next
   back:
     path: apps/back
-    enabled: true
+    enabled: false
     owns:
       - api
       - backend
